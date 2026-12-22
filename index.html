@@ -161,14 +161,14 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 18px;
+    gap: 14px;
   }
   .step-dots::before {
     content: "";
     position: absolute;
-    left: 10px;
-    right: 10px;
-    top: 50%;
+    left: 11px;
+    right: 11px;
+    top: 52%;
     height: 1px;
     background: var(--line);
     z-index: 0;
@@ -176,15 +176,18 @@
   .step-dot {
     position: relative;
     z-index: 1;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    border: 1px solid var(--line);
-    background: #ffffff;
-    transition: background 0.2s, transform 0.2s;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .step-dot.done { background: var(--blush); }
-  .step-dot.now { background: var(--cherry); transform: scale(1.18); }
+  .step-dot svg { width: 22px; height: 22px; display: block; }
+  .step-dot svg path { fill: #ffffff; stroke: var(--line); stroke-width: 1.7; stroke-linejoin: round; transition: fill 0.2s, stroke 0.2s; }
+  .step-dot.done svg path { fill: var(--blush); stroke: var(--cherry); }
+  .step-dot.now { transform: scale(1.22); }
+  .step-dot.now svg path { fill: var(--cherry); stroke: var(--line); }
 
   .stage-card {
     background: #fff8fb;
@@ -286,20 +289,20 @@
     margin-bottom: 4px;
   }
 
-  /* Connected 5-circle rating bar */
+  /* Connected 5-star rating bar */
   .stars-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 16px 0 8px 0; }
   .stars {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 26px;
+    gap: 18px;
   }
   .stars::before {
     content: "";
     position: absolute;
-    left: 16px;
-    right: 16px;
-    top: 50%;
+    left: 18px;
+    right: 18px;
+    top: 52%;
     height: 1px;
     background: var(--line);
     z-index: 0;
@@ -307,22 +310,34 @@
   .star-btn {
     position: relative;
     z-index: 1;
-    background: #ffffff;
-    border: 1px solid var(--line);
-    color: transparent;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
+    background: transparent;
+    border: none;
+    padding: 0;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .star-btn:hover { transform: scale(1.16); background: var(--butter); }
+  .star-btn svg { width: 36px; height: 36px; display: block; }
+  .star-btn svg path {
+    fill: #ffffff;
+    stroke: var(--line);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    transition: fill 0.18s, stroke 0.18s;
+  }
+  .star-btn:hover { transform: scale(1.16) rotate(-4deg); }
+  .star-btn:hover svg path { fill: var(--butter); }
   .star-btn.lit {
-    background: var(--blush);
-    color: var(--cherry);
-    font-size: 0.78rem;
-    font-weight: 700;
-    animation: dotPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: dotPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .star-btn.lit svg path {
+    fill: var(--blush);
+    stroke: var(--cherry);
+    stroke-width: 1.75;
   }
   .star-hint { font-size: 0.88rem; font-weight: 600; color: var(--cherry); }
 
@@ -478,10 +493,10 @@
   <div class="progress-bar-wrap" id="progressWrap">
     <div class="progress-label" id="progressText">Step 1 of 4</div>
     <div class="step-dots" id="stepDots">
-      <span class="step-dot now"></span>
-      <span class="step-dot"></span>
-      <span class="step-dot"></span>
-      <span class="step-dot"></span>
+      <span class="step-dot now"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5L2.6 9.2l6.5-.9z"/></svg></span>
+      <span class="step-dot"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5L2.6 9.2l6.5-.9z"/></svg></span>
+      <span class="step-dot"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5L2.6 9.2l6.5-.9z"/></svg></span>
+      <span class="step-dot"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5L2.6 9.2l6.5-.9z"/></svg></span>
     </div>
   </div>
 
@@ -560,13 +575,13 @@
 
     <div class="stars-wrap">
       <div class="stars" id="starRow">
-        <button class="star-btn" onclick="setStars(1)" aria-label="1 out of 5">&#10003;</button>
-        <button class="star-btn" onclick="setStars(2)" aria-label="2 out of 5">&#10003;</button>
-        <button class="star-btn" onclick="setStars(3)" aria-label="3 out of 5">&#10003;</button>
-        <button class="star-btn" onclick="setStars(4)" aria-label="4 out of 5">&#10003;</button>
-        <button class="star-btn" onclick="setStars(5)" aria-label="5 out of 5">&#10003;</button>
+        <button class="star-btn" onclick="setStars(1)" aria-label="1 out of 5"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5L2.6 9.2l6.5-.9z"/></svg></button>
+        <button class="star-btn" onclick="setStars(2)" aria-label="2 out of 5"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5L2.6 9.2l6.5-.9z"/></svg></button>
+        <button class="star-btn" onclick="setStars(3)" aria-label="3 out of 5"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5L2.6 9.2l6.5-.9z"/></svg></button>
+        <button class="star-btn" onclick="setStars(4)" aria-label="4 out of 5"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5L2.6 9.2l6.5-.9z"/></svg></button>
+        <button class="star-btn" onclick="setStars(5)" aria-label="5 out of 5"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5L2.6 9.2l6.5-.9z"/></svg></button>
       </div>
-      <span class="star-hint" id="starLabel">Tap a circle (1 to 5)</span>
+      <span class="star-hint" id="starLabel">Tap a star (1 to 5)</span>
     </div>
 
     <div class="btn-row">
@@ -904,12 +919,12 @@ function setStars(n) {
     b.classList.remove("lit");
     if (idx < n) setTimeout(() => b.classList.add("lit"), idx * 45);
   });
-  const labels = ["Tap a circle (1 to 5)", "1/5 Totally chill", "2/5 A little emotional", "3/5 Clearly hurt", "4/5 Very dramatic", "5/5 Way over the top"];
+  const labels = ["Tap a star (1 to 5)", "1/5 Totally chill", "2/5 A little emotional", "3/5 Clearly hurt", "4/5 Very dramatic", "5/5 Way over the top"];
   document.getElementById("starLabel").textContent = labels[n];
 }
 
 function nextFromQ1() {
-  if (!curStars) { alert("Tap a circle (1 to 5) first!"); return; }
+  if (!curStars) { alert("Tap a star (1 to 5) first!"); return; }
   goStep(3);
 }
 
@@ -1003,7 +1018,7 @@ function playNextRound() {
   mcqState = { invent: "", feel: "" };
   document.querySelectorAll("#starRow .star-btn").forEach(b => b.classList.remove("lit"));
   document.querySelectorAll(".q-opt").forEach(b => b.classList.remove("selected"));
-  document.getElementById("starLabel").textContent = "Tap a circle (1 to 5)";
+  document.getElementById("starLabel").textContent = "Tap a star (1 to 5)";
   document.getElementById("savedBanner").style.display = "none";
   document.getElementById("roundBadge").innerHTML = `Round ${roundNum} &bull; Read &amp; Compare`;
   selectExample((exIdx + 1) % EXAMPLES.length);
