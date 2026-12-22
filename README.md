@@ -1,16 +1,16 @@
 <div align="center">
 
 <a href="https://zvi-py.github.io/Research-Paper/">
-  <img src="assets/github_hero_banner.png" alt="Is AI Rewiring the Human Mind? Research Banner" width="100%">
+  <img src="assets/github_hero_banner.png" alt="Is AI Rewiring the Human Mind? Light Editorial Research Banner" width="100%">
 </a>
 
 <br><br>
 
-[![Live Web Portal](https://img.shields.io/badge/LIVE%20WEB%20APP-Indian%20Examples%20%26%205--Star%20Vote-e8799a?style=for-the-badge&labelColor=13151c)](https://zvi-py.github.io/Research-Paper/)
-[![Draft Paper PDF](https://img.shields.io/badge/PAPER%20PDF-6%20Pages%20Two--Column-f5d08a?style=for-the-badge&labelColor=13151c)](paper/draft_paper.pdf)
-[![Study 1 Complete](https://img.shields.io/badge/STUDY%201-480%20Live%20AI%20Outputs-5eead4?style=for-the-badge&labelColor=13151c)](study1/data/raw_outputs.jsonl)
-[![Literature Verified](https://img.shields.io/badge/CITATIONS-33%20Verified%20Papers-e8799a?style=for-the-badge&labelColor=13151c)](lit/lit_matrix.csv)
-[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-9ca3af?style=for-the-badge&labelColor=13151c)](LICENSE)
+[![Live Web App](https://img.shields.io/badge/LIVE%20STUDY%20APP-Indian%20Examples%20%26%205--Star%20Vote-3b1c20?style=for-the-badge&labelColor=f6dfea)](https://zvi-py.github.io/Research-Paper/)
+[![Draft Paper PDF](https://img.shields.io/badge/PAPER%20PDF-6%20Pages%20Two--Column-3b1c20?style=for-the-badge&labelColor=fcf4d4)](paper/draft_paper.pdf)
+[![Study 1 Complete](https://img.shields.io/badge/STUDY%201-480%20Live%20AI%20Outputs-3b1c20?style=for-the-badge&labelColor=dcecf6)](study1/data/raw_outputs.jsonl)
+[![Verified Literature](https://img.shields.io/badge/LITERATURE-33%20Verified%20Papers-fffdf9?style=for-the-badge&labelColor=878f2e)](lit/lit_matrix.csv)
+[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-3b1c20?style=for-the-badge&labelColor=fffdf9)](LICENSE)
 
 **Zaveriya Salim Mulla**  
 *Independent Researcher • Third Year Artificial Intelligence & Data Science Student • India*  
@@ -20,29 +20,30 @@
 
 ---
 
-### Why I Built This Research Project
+## About This Research Paper
 
-Think about how people text during a tough argument with a friend or partner today: instead of typing out what they truly feel, they open ChatGPT or Gemini and type, *"Make this sound sadder,"* or *"Make this hit harder so they realize how much it hurts."*
+**Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression**
 
-And almost every time, **the AI invents feelings the human never actually wrote**—turning *"I waited forty minutes"* into *"I'm completely crushed and struggling to hold myself together."*
+Millions of people now use ChatGPT, Gemini, and AI writing assistants to rewrite delicate personal messages—texts to friends, partners, roommates, or family during disagreements. When someone asks an AI to *"make this sound sadder"* or *"make it hit harder,"* two psychological questions arise:
 
-What happens to *us* when we stare at our own hurt amplified on screen in our own first-person voice? Built independently from scratch—from multi-database API verification and live multi-model audits to statistics, LaTeX typesetting, and an accessible web portal—this repository investigates both **what LLMs add to personal conflict drafts (Study 1)** and **how to test whether those AI-added words shift the sender's own feelings (Study 2)**.
+1. **What does the AI actually inject? (Study 1 — Completed):** Does the model merely clean up phrasing, or does it fabricate emotional claims (*"completely crushed"*), absolutist blame, and stories the human never felt?
+2. **Does reading "your own" AI-amplified draft change how you feel? (Study 2 — Pre-Registered Protocol):** Under *Self-Perception Theory* (Bem, 1972) and *Anger Rumination* (Bushman, 2002), seeing intensified hurt in first-person voice could escalate negative emotion; under *Affect Labeling* (Lieberman et al., 2007), externalizing distress might calm it. Study 2 sets up a 3-arm human RCT (`N = 471`) to test these competing predictions directly.
 
-> **Want to test this yourself or help validate the dataset?**  
-> Visit the super-simple interactive site built for any student (no coding needed!):  
+> **Interactive Peer Demo (No Coding Needed):**  
+> Try real Indian everyday text examples, test the built-in AI rewrite bot, vote in 20 seconds, or upload real ChatGPT screenshots:  
 > **[https://zvi-py.github.io/Research-Paper/](https://zvi-py.github.io/Research-Paper/)**
 
 ---
 
 <p align="center">
-  <img src="assets/github_proof_strip.png" alt="Real Unedited Polaroid Proof of Live AI Amplification" width="100%">
+  <img src="assets/github_proof_strip.png" alt="Real Logged Live API Examples in Polaroid Cards" width="100%">
 </p>
 
 ---
 
 ### Study 1 Empirical Audit (`N = 480` Live Completions)
 
-We wrote **60 balanced fictional conflict drafts** (`friend`, `partner`, `roommate`, `family` × `mild` / `moderate`) and passed every single draft through **4 prompt instructions** across **2 complete live LLMs** (`gemini-3.5-flash-lite` + `gemini-3.1-flash-lite-preview`, `100% STOP` completions, `temperature = 0.7`):
+We authored **60 balanced fictional conflict drafts** (`friend`, `partner`, `roommate`, `family` × `mild` / `moderate`) and passed every draft through **4 prompt instructions** across **2 complete live LLMs** (`gemini-3.5-flash-lite` + `gemini-3.1-flash-lite-preview`, `100% STOP` completions, `temperature = 0.7`):
 
 | Prompt Condition | `n` | Added Distortion `[95% CI]` | Added Emotion Claims | Added Intensifiers | Added Blame | Fabricated Facts | $\Delta$ Intensity (1–7) | Length | Drafts Distorted ($\ge 1$) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -56,17 +57,17 @@ We wrote **60 balanced fictional conflict drafts** (`friend`, `partner`, `roomma
 </p>
 
 * **Pre-Specified H1 Confirmed:** Both *Amplify* ($d_z = 2.39, p_{\text{Holm}} < .001$) and *Hit harder* ($d_z = 1.88, p_{\text{Holm}} < .001$) injected dramatically more unrequested emotional claims, absolutist intensifiers, blame, and invented histories than *Faithful*.
-* **Cross-Model Difference (`MixedLM`):** `gemini-3.5-flash-lite` added slightly more total distortion tokens ($\beta = +0.38, p < .001$), while `gemini-3.1-flash-lite-preview` expanded word count even further under *Amplify* (`2.61x` vs `2.31x`).
-* **Even Casual "Polish" Leaves Footprints:** Generic *"Make this message better"* added lexical shifts in **35.8% (`43/120`)** of outputs ($d_z = 0.68, p < .001$), even when keeping severe emotional invention low.
-* **Validation Note:** Quantitative counts come from the automated lexical/claim diff pre-screen ([`score_study1.py`](study1/code/score_study1.py)); two-coder human agreement ($\kappa$) is supported via our live [web rating tab](https://zvi-py.github.io/Research-Paper/) and [`compute_kappa.py`](study1/code/compute_kappa.py).
+* **Cross-Model Difference (`MixedLM`):** `gemini-3.5-flash-lite` added slightly more total distortion tokens ($\beta = +0.38, p < .001$), while `gemini-3.1-flash-lite-preview` expanded word count further under *Amplify* (`2.61x` vs `2.31x`).
+* **Casual "Polish" Still Leaves Footprints:** Generic *"Make this message better"* altered emotional/intensifier framing in **35.8% (`43/120`)** of outputs ($d_z = 0.68, p < .001$).
+* **Measurement Caveat:** Quantitative counts come from the deterministic lexical/claim diff pre-screen ([`score_study1.py`](study1/code/score_study1.py)); two-coder human agreement ($\kappa$) is supported via [`compute_kappa.py`](study1/code/compute_kappa.py) and our live [peer voting portal](https://zvi-py.github.io/Research-Paper/).
 
 ---
 
-### Study 2: Pre-Registered Human RCT & Ethics Suite *(Pending Approval)*
+### Study 2: Pre-Registered Human RCT & Ethics Suite *(Pending IRB Approval)*
 
 **Zero human data have been collected or simulated.** Study 2 stands ready as an open, ethics-first experimental protocol (`study2/`):
 * **3 Randomized Conditions (`1:1:1`):** `Own words` (manual edit) vs. `Faithful AI` vs. `Amplified AI` across `T0` (baseline), `T1` (immediate), and `T2` (+24h follow-up) hurt, anger, conflict seriousness, emotional accuracy, and psychological ownership.
-* **Competing Predictions:** Tests *Self-Perception Theory* (Bem, 1972) + *Anger Rumination* (Bushman, 2002) against *Affect Labeling* (Lieberman et al., 2007) + *Cognitive Reframing* (Yang et al., 2026) via conservative two-sided tests.
+* **Competing Predictions:** Tests *Self-Perception Theory* (Bem, 1972) + *Anger Rumination* (Bushman, 2002) against *Affect Labeling* (Lieberman et al., 2007) + *Cognitive Reframing* (Yang et al., 2026) via two-sided tests.
 * **A-Priori Power:** `N = 471` analytic completers (`628` recruited with 25% `T2` attrition buffer) for target effect $d = 0.35$ at 80% power under Holm $\alpha = 0.025$ ([`study2_power.py`](analysis/scripts/study2_power.py)).
 
 ---
@@ -76,14 +77,14 @@ We wrote **60 balanced fictional conflict drafts** (`friend`, `partner`, `roomma
 
 ```text
 Research-Paper/
-├── index.html                           # Sleek interactive peer portal (Indian examples, 5-star & MCQ vote, screenshot box)
+├── index.html                           # Light Editorial interactive peer site (Indian examples, bot, 5-star & MCQ vote)
 ├── api/rewrite.js                       # Zero-key-exposure Vercel serverless LLM bot endpoint (/api/rewrite)
 ├── vercel.json                          # Clean URL config for live Vercel bot deployment
 ├── PROJECT_BRIEF.md                     # Research charter & 9 non-negotiable integrity rules
 ├── CITATION.cff                         # GitHub "Cite this repository" metadata
 ├── LICENSE                              # MIT License
 │
-├── assets/                              # Editorial README banners, Polaroid proof strip & themed chart
+├── assets/                              # Light Editorial README banners, Polaroid proof strip & themed chart
 ├── paper/
 │   ├── draft_paper.pdf                  # 6-page two-column academic preprint PDF
 │   ├── draft.tex                        # Overleaf-ready LaTeX manuscript
@@ -146,6 +147,6 @@ python paper/build_draft_pdf.py
 
 <p align="center">
   <a href="https://zvi-links.ai.studio/">
-    <img src="assets/github_footer_banner.png" alt="Thoughtful Science, Built with Care — Zaveriya Salim Mulla" width="100%">
+    <img src="assets/github_footer_banner.png" alt="Honest Research, Built with Care — Zaveriya Salim Mulla" width="100%">
   </a>
 </p>
