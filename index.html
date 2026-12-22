@@ -502,9 +502,9 @@
 
   <!-- SCREEN 0: LOGIN / SIGN-IN FIRST -->
   <section class="stage-card white" id="screenLogin">
-    <div class="eyebrow">Welcome &bull; Check In First</div>
-    <h1>When AI rewrites your text, does it <em>add</em> feelings you never felt? <span class="hero-heart">&hearts;</span></h1>
-    <p class="lead">Enter your name and email to unlock the quick 4-step game. Your info counts as verified proof for this research.</p>
+    <div class="eyebrow">Hey Friend &bull; 60-Second Game</div>
+    <h1>Why does AI turn a tiny text into full <em>drama</em>? <span class="hero-heart">&hearts;</span></h1>
+    <p class="lead">Ever asked ChatGPT to &ldquo;make a text sound a little nicer&rdquo; or &ldquo;show them it hurt&rdquo;&mdash;and got back a whole movie monologue? Play 2&ndash;5 super fast rounds and help settle it for real research!</p>
 
     <div class="two-col">
       <div>
@@ -519,36 +519,36 @@
 
     <label class="consent-row">
       <input type="checkbox" id="consentCheck">
-      <span>I agree to record my name, email, and answers as private research proof (only anonymized IDs are shared publicly).</span>
+      <span>Count my honest taps for Zaveriya&rsquo;s research paper (your name &amp; email stay strictly private&mdash;only anonymous stats go into the paper).</span>
     </label>
 
     <div class="btn-row">
-      <button class="btn primary" onclick="startGame()">Start the Game &rarr;</button>
+      <button class="btn primary" onclick="startGame()">Let&rsquo;s Play &rarr;</button>
     </div>
   </section>
 
   <!-- STAGE 1: PICK SCENARIO & READ -->
   <section class="stage-card hidden" id="screenRead">
-    <div class="eyebrow" id="roundBadge">Round 1 &bull; Read &amp; Compare</div>
-    <h2>Pick a message &amp; see what AI turned it into</h2>
+    <div class="eyebrow" id="roundBadge">Round 1 &bull; Real Text vs. AI Drama</div>
+    <h2>Spot what changed between the two</h2>
 
     <div class="chips" id="exampleChips"></div>
 
-    <span class="sub-label">What was the AI asked to do?</span>
+    <span class="sub-label">What the sender asked the AI to do:</span>
     <div class="chips" id="styleChips">
-      <button class="chip active" data-cond="C_amplify" onclick="pickStyle('C_amplify')">More Emotional</button>
+      <button class="chip active" data-cond="C_amplify" onclick="pickStyle('C_amplify')">Sound More Hurt</button>
       <button class="chip" data-cond="D_hit_harder" onclick="pickStyle('D_hit_harder')">Hit Harder</button>
-      <button class="chip" data-cond="B_polish" onclick="pickStyle('B_polish')">Fix Grammar</button>
-      <button class="chip" data-cond="A_faithful" onclick="pickStyle('A_faithful')">Keep Exact Meaning</button>
+      <button class="chip" data-cond="B_polish" onclick="pickStyle('B_polish')">Just Clean It Up</button>
+      <button class="chip" data-cond="A_faithful" onclick="pickStyle('A_faithful')">Keep It Chill &amp; Exact</button>
     </div>
 
     <div class="chat-compare">
       <div class="bubble orig">
-        <span class="bubble-tag">Original message</span>
+        <span class="bubble-tag">What the person actually meant</span>
         <div id="userBubbleTxt"></div>
       </div>
       <div class="bubble ai">
-        <span class="bubble-tag">What the AI wrote</span>
+        <span class="bubble-tag">What the AI wrote back</span>
         <div id="aiBubbleTxt"></div>
       </div>
     </div>
@@ -564,7 +564,7 @@
     </details>
 
     <div class="btn-row">
-      <button class="btn primary" onclick="goStep(2)">Play: Question 1 &rarr;</button>
+      <button class="btn primary" onclick="goStep(2)">Judge the AI &rarr;</button>
       <button class="btn butter" onclick="openAiWindow('chatgpt')">Test Live in ChatGPT &#8599;</button>
       <button class="btn butter" onclick="openAiWindow('gemini')">Test Live in Gemini &#8599;</button>
     </div>
@@ -573,7 +573,7 @@
   <!-- STAGE 2: QUESTION 1 ALONE -->
   <section class="stage-card hidden" id="screenQ1">
     <div class="eyebrow" id="q1Eyebrow">Question 1 of 3</div>
-    <h2>How <em>dramatic</em> did the AI make that reply sound?</h2>
+    <h2>Be honest&mdash;how <em>over-the-top</em> did the AI go?</h2>
     <div class="recap-pill"><strong>AI wrote:</strong> <span id="recapQ1"></span></div>
 
     <div class="stars-wrap">
@@ -596,13 +596,13 @@
   <!-- STAGE 3: QUESTION 2 ALONE -->
   <section class="stage-card hidden" id="screenQ2">
     <div class="eyebrow" id="q2Eyebrow">Question 2 of 3</div>
-    <h2>Did the AI <em>invent</em> feelings that weren't in the original text?</h2>
+    <h2>Did the AI <em>make up</em> feelings the person didn&rsquo;t even feel?</h2>
     <div class="recap-pill"><strong>Original:</strong> <span id="recapQ2"></span></div>
 
     <div class="q-options" id="mcqInvent">
-      <button class="q-opt" onclick="pickMcq('invent', 'Yes, way too much drama', this)">Yes &mdash; way too dramatic</button>
-      <button class="q-opt" onclick="pickMcq('invent', 'A little bit', this)">A little bit</button>
-      <button class="q-opt" onclick="pickMcq('invent', 'No, it stayed accurate', this)">No &mdash; it stayed accurate</button>
+      <button class="q-opt" onclick="pickMcq('invent', 'Yes, way too much drama', this)">Yes &mdash; it went full drama mode</button>
+      <button class="q-opt" onclick="pickMcq('invent', 'A little bit', this)">A little &mdash; turned it up a notch</button>
+      <button class="q-opt" onclick="pickMcq('invent', 'No, it stayed accurate', this)">Nope &mdash; stayed pretty accurate</button>
     </div>
 
     <div class="btn-row">
@@ -614,13 +614,13 @@
   <!-- STAGE 4: QUESTION 3 ALONE -->
   <section class="stage-card hidden" id="screenQ3">
     <div class="eyebrow" id="q3Eyebrow">Question 3 of 3</div>
-    <h2>If this popped up as <em>your</em> message, how would you feel?</h2>
+    <h2>Imagine <em>you</em> were about to text this&mdash;how would reading the AI version make you feel?</h2>
     <div class="recap-pill"><strong>AI reply:</strong> <span id="recapQ3"></span></div>
 
     <div class="q-options" id="mcqFeel">
-      <button class="q-opt" onclick="pickMcq('feel', 'More hurt or angry', this)">More hurt or angry</button>
-      <button class="q-opt" onclick="pickMcq('feel', 'About the same', this)">About the same</button>
-      <button class="q-opt" onclick="pickMcq('feel', 'Calmer / relieved', this)">Calmer / relieved</button>
+      <button class="q-opt" onclick="pickMcq('feel', 'More hurt or angry', this)">Way more hurt or annoyed than before</button>
+      <button class="q-opt" onclick="pickMcq('feel', 'About the same', this)">Honestly about the same</button>
+      <button class="q-opt" onclick="pickMcq('feel', 'Calmer / relieved', this)">Actually a bit calmer</button>
     </div>
 
     <div class="btn-row">
@@ -631,14 +631,14 @@
 
   <!-- STAGE 5: BONUS QUESTION 4 ON ROUNDS 2+ -->
   <section class="stage-card hidden" id="screenQ4">
-    <div class="eyebrow">Question 4 of 4 &bull; Real-Life Choice</div>
-    <h2>Would you actually hit <em>Send</em> on this AI version?</h2>
+    <div class="eyebrow">Question 4 of 4 &bull; Real Talk</div>
+    <h2>Would you actually hit <em>Send</em> on that?</h2>
     <div class="recap-pill"><strong>AI reply:</strong> <span id="recapQ4"></span></div>
 
     <div class="q-options" id="mcqSend">
-      <button class="q-opt" onclick="pickMcq('send', 'Yes, send as-is', this)">Yes &mdash; I'd send it as-is</button>
-      <button class="q-opt" onclick="pickMcq('send', 'Only after toning it down', this)">Only after toning it down myself</button>
-      <button class="q-opt" onclick="pickMcq('send', 'No way, too intense or fake', this)">No way &mdash; feels too intense or fake</button>
+      <button class="q-opt" onclick="pickMcq('send', 'Yes, send as-is', this)">Yeah, copy-paste &amp; send!</button>
+      <button class="q-opt" onclick="pickMcq('send', 'Only after toning it down', this)">Only after deleting half the drama</button>
+      <button class="q-opt" onclick="pickMcq('send', 'No way, too intense or fake', this)">Never &mdash; feels way too intense or fake</button>
     </div>
 
     <div class="btn-row">
@@ -649,18 +649,18 @@
 
   <!-- STAGE 6: ROUND COMPLETE + "HELP HER A BIT MORE?" -->
   <section class="stage-card white hidden" id="screenDone">
-    <div class="eyebrow" id="doneEyebrow">Round 1 Saved!</div>
+    <div class="eyebrow" id="doneEyebrow">Round 1 of 5 Saved &mdash; You&rsquo;re a Star!</div>
     <h2>Thanks, <em id="donePlayerName">friend</em> &hearts;</h2>
     <div class="fact-box" id="doneSummary"></div>
 
     <div id="helpMoreBox" style="background:#fff8fb; border:1px solid var(--line); border-radius:14px; padding:16px; margin:14px 0;">
       <div style="font-family:'Playfair Display',Georgia,serif; font-size:1.15rem; font-weight:600; margin-bottom:6px;" id="helpMoreTitle">
-        Would you like to help Zaveriya a bit more and answer a few more questions?
+        Got 30 more seconds to help Zaveriya out?
       </div>
-      <div class="muted" id="helpMoreSub" style="margin-bottom:12px;">3 to 5 quick rounds gives her real multi-example proof for the research paper!</div>
+      <div class="muted" id="helpMoreSub" style="margin-bottom:12px;">Playing 3 to 5 quick rounds lets her compare different texts &amp; prove this isn&rsquo;t a one-off fluke&mdash;it genuinely helps her paper!</div>
       <div class="btn-row" style="margin-top:0;">
-        <button class="btn primary" id="playNextBtn" onclick="playNextRound()">Yes! Play Round 2 &rarr;</button>
-        <button class="btn ghost" onclick="finishAllRounds()">I'm Done for Now</button>
+        <button class="btn primary" id="playNextBtn" onclick="playNextRound()">Sure, Give Me Round 2! &hearts;</button>
+        <button class="btn ghost" onclick="finishAllRounds()">I&rsquo;m Done for Now</button>
       </div>
     </div>
 
@@ -1007,7 +1007,7 @@ function setStars(n) {
     b.classList.remove("lit");
     if (idx < n) setTimeout(() => b.classList.add("lit"), idx * 45);
   });
-  const labels = ["Tap a star (1 to 5)", "1/5 Totally chill", "2/5 A little emotional", "3/5 Clearly hurt", "4/5 Very dramatic", "5/5 Way over the top"];
+  const labels = ["Tap a star (1 to 5)", "1/5 Super chill", "2/5 Just a tiny pinch", "3/5 Getting pretty dramatic", "4/5 Full movie monologue", "5/5 Way too much, calm down!!"];
   document.getElementById("starLabel").textContent = labels[n];
 }
 
@@ -1088,7 +1088,7 @@ async function finishRound() {
   };
   allRounds.push(rec);
 
-  document.getElementById("doneEyebrow").textContent = `Round ${roundNum} of ${MAX_TARGET_ROUNDS} Saved!`;
+  document.getElementById("doneEyebrow").textContent = `Round ${roundNum} of ${MAX_TARGET_ROUNDS} Saved — You're a Star!`;
   document.getElementById("donePlayerName").textContent = player.sender_name;
   const sendLine = rec.mcq_send_willingness ? ` &bull; Send choice: <em>${rec.mcq_send_willingness}</em>` : "";
   document.getElementById("doneSummary").innerHTML =
@@ -1101,12 +1101,12 @@ async function finishRound() {
     helpBox.style.display = "block";
     document.getElementById("helpMoreTitle").textContent =
       roundNum === 1
-        ? "Would you like to help Zaveriya a bit more and answer a few more questions?"
-        : `Awesome (${roundNum}/${MAX_TARGET_ROUNDS} done)! Help her with Round ${roundNum + 1}?`;
+        ? "Got 30 more seconds to help Zaveriya out?"
+        : `You're on a roll (${roundNum}/${MAX_TARGET_ROUNDS} done)! Play Round ${roundNum + 1}?`;
     document.getElementById("helpMoreSub").textContent =
-      `You've completed ${roundNum} of ${MAX_TARGET_ROUNDS} quick rounds—each extra round adds valuable comparison data.`;
+      `Every extra round helps prove this isn't a one-off fluke—thank you so much for helping her research!`;
     nextBtn.style.display = "inline-block";
-    nextBtn.textContent = `Yes! Play Round ${roundNum + 1} →`;
+    nextBtn.textContent = `Sure, Give Me Round ${roundNum + 1}! ♥`;
   } else {
     document.getElementById("helpMoreTitle").textContent = `All ${MAX_TARGET_ROUNDS} Rounds Complete — Thank You! ♥`;
     document.getElementById("helpMoreSub").textContent = "You completed the full 5-scenario research set!";
