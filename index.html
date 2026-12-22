@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Is AI Rewiring the Human Mind? — Research Study</title>
+<title>Is AI Rewiring the Human Mind? — Interactive Game</title>
 <link rel="icon" type="image/png" href="./assets/fawn_icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,6 @@
     --blush: #f6dfea;
     --butter: #fcf4d4;
     --ice: #dcecf6;
-    --olive: #878f2e;
     --ink: #2b181b;
     --muted: #6b5357;
     --cherry: #8b1e2b;
@@ -32,7 +31,7 @@
   }
 
   .leopard-header {
-    height: 122px;
+    height: 118px;
     background-color: #b4784f;
     background-image: linear-gradient(rgba(36, 18, 10, 0.24), rgba(36, 18, 10, 0.24)), url('./assets/deer_trim.png');
     background-size: 320px 160px;
@@ -45,14 +44,28 @@
     gap: 2px;
   }
   .fawn-emblem {
-    width: 68px;
-    height: 51px;
+    width: 66px;
+    height: 50px;
     cursor: pointer;
     filter: drop-shadow(0 2px 6px rgba(24, 12, 8, 0.65));
     transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .fawn-emblem:hover { transform: scale(1.08); }
   .fawn-emblem.hop { animation: fawnHop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.44rem;
+    color: #fffdf9;
+    text-shadow: 0 2px 10px rgba(18, 10, 8, 0.9);
+  }
+  .brand em {
+    font-family: 'Caveat', cursive;
+    font-style: normal;
+    font-size: 1.75rem;
+    color: #fcf4d4;
+    margin-left: 3px;
+  }
 
   @keyframes fawnHop {
     0% { transform: scale(1); }
@@ -64,8 +77,8 @@
     35% { transform: scale(1.18); }
     65% { transform: scale(1.04); }
   }
-  @keyframes bubbleIn {
-    from { opacity: 0; transform: translateY(7px) scale(0.985); }
+  @keyframes stageIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.988); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
   @keyframes dotPop {
@@ -75,7 +88,7 @@
   }
   @keyframes sparkleUp {
     0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
-    100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -44px) scale(1.25); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -46px) scale(1.25); }
   }
   .sparkle-dot {
     position: fixed;
@@ -92,20 +105,7 @@
   @media (prefers-reduced-motion: reduce) {
     .hero-heart { animation: none !important; }
   }
-  .leopard-header .brand {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 600;
-    font-size: 1.48rem;
-    color: #fffdf9;
-    text-shadow: 0 2px 10px rgba(18, 10, 8, 0.9);
-  }
-  .leopard-header .brand em {
-    font-family: 'Caveat', cursive;
-    font-style: normal;
-    font-size: 1.8rem;
-    color: #fcf4d4;
-    margin-left: 3px;
-  }
+
   .topbar {
     border-bottom: 1px solid var(--soft-line);
     background: rgba(255, 253, 249, 0.96);
@@ -123,11 +123,10 @@
     gap: 8px;
     flex-wrap: wrap;
   }
-  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
   .nav-link {
     color: var(--ink);
     text-decoration: none;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -138,69 +137,117 @@
     transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
   }
   .nav-link:hover { background: var(--blush); transform: translateY(-2px); }
-  .nav-link:active { transform: scale(0.96); }
   .nav-link.pink { background: var(--blush); }
 
-  main { max-width: 720px; margin: 0 auto; padding: 24px 18px 56px 18px; }
+  main { max-width: 680px; margin: 0 auto; padding: 22px 16px 56px 16px; }
 
-  .hero {
-    text-align: left;
-    padding: 8px 4px 14px 4px;
-    margin-bottom: 14px;
+  /* Top Claw-Club Progress Track */
+  .progress-bar-wrap {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 0 4px;
   }
-  .hero-eyebrow {
-    font-size: 0.78rem;
+  .progress-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .step-dots {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .step-dots::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 50%;
+    height: 1px;
+    background: var(--line);
+    z-index: 0;
+  }
+  .step-dot {
+    position: relative;
+    z-index: 1;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .step-dot.done { background: var(--blush); }
+  .step-dot.now { background: var(--cherry); transform: scale(1.18); }
+
+  .stage-card {
+    background: #fff8fb;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px 22px;
+    animation: stageIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .stage-card.white { background: #ffffff; }
+  .eyebrow {
+    font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--cherry);
     margin-bottom: 6px;
   }
-  h1 {
+  h1, h2 {
     font-family: 'Playfair Display', Georgia, serif;
     font-weight: 500;
-    font-size: clamp(1.68rem, 4.2vw, 2.22rem);
-    line-height: 1.18;
-    margin: 0 0 8px 0;
+    line-height: 1.2;
+    margin: 0 0 10px 0;
   }
-  h1 em {
+  h1 { font-size: clamp(1.6rem, 4.2vw, 2.05rem); }
+  h2 { font-size: clamp(1.3rem, 3.4vw, 1.6rem); }
+  h1 em, h2 em {
     font-family: 'Caveat', cursive;
     font-style: normal;
-    font-size: 1.24em;
+    font-size: 1.22em;
     color: var(--cherry);
   }
-  .lead {
-    color: var(--muted);
-    font-size: 0.93rem;
-    max-width: 560px;
-    margin: 0;
-  }
+  .lead { color: var(--muted); font-size: 0.93rem; margin: 0 0 18px 0; }
 
-  .card {
-    background: #fff8fb;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 20px;
-  }
-  .card.white-card { background: #ffffff; }
-  .card-title {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.22rem;
-    font-weight: 600;
-    margin: 0 0 12px 0;
-  }
   .sub-label {
     display: block;
     font-size: 0.82rem;
     font-weight: 600;
     color: var(--muted);
-    margin: 14px 0 7px 0;
+    margin: 12px 0 6px 0;
   }
+  input[type="text"], input[type="email"], textarea, select {
+    width: 100%;
+    background: #ffffff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 11px 13px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    outline: none;
+  }
+  textarea { min-height: 70px; resize: vertical; margin-top: 8px; }
+  input:focus, textarea:focus { box-shadow: 0 0 0 3px var(--blush); }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .consent-row {
+    display: flex; align-items: flex-start; gap: 9px; margin-top: 14px;
+    font-size: 0.82rem; color: var(--muted); cursor: pointer;
+  }
+  .consent-row input { margin-top: 3px; accent-color: var(--cherry); }
 
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   .chip {
-    background: var(--ivory);
+    background: #ffffff;
     color: var(--ink);
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -211,12 +258,11 @@
     transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
   }
   .chip:hover { background: var(--butter); transform: translateY(-2px); }
-  .chip:active { transform: scale(0.95); }
   .chip.active { background: var(--blush); font-weight: 700; }
 
   .chat-compare {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 12px;
     margin-top: 14px;
   }
@@ -226,13 +272,13 @@
     border: 1px solid var(--line);
     font-size: 0.92rem;
     line-height: 1.5;
+    animation: stageIn 0.25s ease-out;
   }
-  .bubble.pop { animation: bubbleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
   .bubble.orig { background: #ffffff; }
   .bubble.ai { background: var(--blush); }
   .bubble-tag {
     display: block;
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -240,52 +286,19 @@
     margin-bottom: 4px;
   }
 
-  details.soft-fold {
-    margin-top: 14px;
-    background: var(--ivory);
-    border: 1px dashed var(--line);
-    border-radius: 14px;
-    padding: 11px 15px;
-  }
-  details.soft-fold summary {
-    cursor: pointer;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  textarea, input[type="text"], input[type="email"], select {
-    width: 100%;
-    background: #ffffff;
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-family: inherit;
-    font-size: 0.92rem;
-    outline: none;
-  }
-  textarea { min-height: 70px; resize: vertical; margin-top: 8px; }
-  textarea:focus, input[type="text"]:focus, input[type="email"]:focus { box-shadow: 0 0 0 3px var(--blush); }
-  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 6px; }
-  .consent-row {
-    display: flex; align-items: flex-start; gap: 8px; margin-top: 12px;
-    font-size: 0.8rem; color: var(--muted); cursor: pointer;
-  }
-  .consent-row input { margin-top: 3px; accent-color: var(--cherry); }
-
-  /* Connected 5-circle Claw-Club rating bar */
-  .stars-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 10px 0 6px 0; }
+  /* Connected 5-circle rating bar */
+  .stars-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 16px 0 8px 0; }
   .stars {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 24px;
+    gap: 26px;
   }
   .stars::before {
     content: "";
     position: absolute;
-    left: 14px;
-    right: 14px;
+    left: 16px;
+    right: 16px;
     top: 50%;
     height: 1px;
     background: var(--line);
@@ -297,8 +310,8 @@
     background: #ffffff;
     border: 1px solid var(--line);
     color: transparent;
-    width: 28px;
-    height: 28px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     cursor: pointer;
     transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s;
@@ -307,76 +320,102 @@
   .star-btn.lit {
     background: var(--blush);
     color: var(--cherry);
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     font-weight: 700;
     animation: dotPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .star-hint { font-size: 0.8rem; font-weight: 600; color: var(--cherry); }
+  .star-hint { font-size: 0.88rem; font-weight: 600; color: var(--cherry); }
 
-  .mcq-grid { display: flex; flex-wrap: wrap; gap: 7px; }
-  .mcq-btn {
-    background: var(--ivory);
+  /* Stacked single-question answer cards */
+  .q-options { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .q-opt {
+    text-align: left;
+    background: #ffffff;
     border: 1px solid var(--line);
     color: var(--ink);
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 0.83rem;
+    padding: 13px 16px;
+    border-radius: 14px;
+    font-size: 0.94rem;
+    font-weight: 600;
     cursor: pointer;
-    font-weight: 500;
     transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
   }
-  .mcq-btn:hover { background: var(--butter); transform: translateY(-2px); }
-  .mcq-btn:active { transform: scale(0.95); }
-  .mcq-btn.selected { background: var(--ice); font-weight: 700; }
+  .q-opt:hover { background: var(--butter); transform: translateY(-2px); }
+  .q-opt.selected { background: var(--blush); box-shadow: 2px 2px 0 var(--line); }
 
-  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center; }
+  .recap-pill {
+    background: #ffffff;
+    border: 1px solid var(--soft-line);
+    border-radius: 12px;
+    padding: 10px 13px;
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .recap-pill strong { color: var(--ink); }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; align-items: center; }
   button.btn {
     border: 1px solid var(--line);
-    background: var(--ivory);
+    background: #ffffff;
     color: var(--ink);
-    padding: 9px 18px;
+    padding: 10px 20px;
     border-radius: 999px;
     font-weight: 700;
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     cursor: pointer;
     transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s;
   }
-  button.btn:hover { opacity: 0.94; transform: translateY(-2px); }
+  button.btn:hover { transform: translateY(-2px); }
   button.btn:active { transform: scale(0.96); }
   button.btn.primary { background: var(--blush); }
   button.btn.butter { background: var(--butter); }
   button.btn.ghost { background: transparent; color: var(--muted); border-color: var(--soft-line); font-weight: 600; }
 
-  .saved-banner {
-    display: none;
-    background: var(--ice);
+  .fact-box {
+    background: var(--butter);
     border: 1px solid var(--line);
-    color: var(--ink);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    margin: 14px 0;
+  }
+  .status-line {
+    margin-top: 12px;
     padding: 10px 14px;
     border-radius: 12px;
+    background: var(--ice);
+    border: 1px solid var(--line);
     font-size: 0.85rem;
     font-weight: 600;
-    margin-top: 12px;
-  }
-  .preview-img {
-    max-width: 100%;
-    max-height: 220px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    margin-top: 10px;
     display: none;
   }
+
+  details.soft-fold {
+    margin-top: 14px;
+    background: #ffffff;
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    padding: 11px 15px;
+  }
+  details.soft-fold summary { cursor: pointer; font-size: 0.84rem; font-weight: 600; }
+  .preview-img {
+    max-width: 100%; max-height: 220px;
+    border: 1px solid var(--line); border-radius: 10px;
+    margin-top: 10px; display: none;
+  }
   .muted { font-size: 0.82rem; color: var(--muted); }
+  .hidden { display: none !important; }
 
   footer {
-    margin-top: 24px;
+    margin-top: 26px;
     border: 1px solid var(--line);
     border-radius: 16px;
     overflow: hidden;
     background: #ffffff;
   }
   .leopard-footer {
-    height: 64px;
+    height: 62px;
     background-color: #b4784f;
     background-image: linear-gradient(rgba(48, 24, 14, 0.18), rgba(48, 24, 14, 0.18)), url('./assets/deer_trim.png');
     background-size: 320px 160px;
@@ -385,34 +424,18 @@
     justify-content: center;
     color: #fffdf9;
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.25rem;
+    font-size: 1.22rem;
     text-shadow: 0 2px 10px rgba(18, 10, 8, 0.9);
   }
-  .leopard-footer em {
-    font-family: 'Caveat', cursive;
-    font-style: normal;
-    font-size: 1.55rem;
-    color: #fcf4d4;
-    margin-left: 5px;
-  }
+  .leopard-footer em { font-family: 'Caveat', cursive; font-style: normal; font-size: 1.5rem; color: #fcf4d4; margin-left: 5px; }
   .footer-bar {
     padding: 11px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 0.8rem;
-    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    gap: 10px; font-size: 0.8rem; border-top: 1px solid var(--line);
   }
   footer a {
-    color: var(--ink);
-    text-decoration: none;
-    font-weight: 600;
-    border: 1px solid var(--line);
-    padding: 3px 11px;
-    border-radius: 999px;
-    background: var(--ivory);
+    color: var(--ink); text-decoration: none; font-weight: 600;
+    border: 1px solid var(--line); padding: 3px 11px; border-radius: 999px; background: var(--ivory);
   }
   footer a:hover { background: var(--blush); }
 </style>
@@ -444,29 +467,59 @@
 
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="nav-links">
-      <a class="nav-link pink" href="#rateBox">Quick Vote</a>
-      <a class="nav-link" href="./paper/draft_paper.pdf" target="_blank">Read PDF</a>
-      <a class="nav-link" href="https://github.com/zvi-py/Research-Paper" target="_blank">GitHub</a>
-    </div>
+    <a class="nav-link pink" href="#" onclick="resetToLogin(); return false;" id="playerPill">Player Sign-In</a>
+    <a class="nav-link" href="./paper/draft_paper.pdf" target="_blank">Read PDF</a>
+    <a class="nav-link" href="https://github.com/zvi-py/Research-Paper" target="_blank">GitHub</a>
   </div>
 </div>
 
 <main>
-  <section class="hero">
-    <div class="hero-eyebrow">HEY THERE &bull; 15-SECOND STUDY</div>
+  <!-- CONNECTED PROGRESS TRACK (SHOWN DURING GAME) -->
+  <div class="progress-bar-wrap" id="progressWrap">
+    <div class="progress-label" id="progressText">Step 1 of 4</div>
+    <div class="step-dots" id="stepDots">
+      <span class="step-dot now"></span>
+      <span class="step-dot"></span>
+      <span class="step-dot"></span>
+      <span class="step-dot"></span>
+    </div>
+  </div>
+
+  <!-- SCREEN 0: LOGIN / SIGN-IN FIRST -->
+  <section class="stage-card white" id="screenLogin">
+    <div class="eyebrow">Welcome &bull; Check In First</div>
     <h1>When AI rewrites your text, does it <em>add</em> feelings you never felt? <span class="hero-heart">&hearts;</span></h1>
-    <p class="lead">
-      Tap a message below, compare the original with what the AI wrote, and vote.
-    </p>
+    <p class="lead">Enter your name and email to unlock the quick 4-step game. Your info counts as verified proof for this research.</p>
+
+    <div class="two-col">
+      <div>
+        <span class="sub-label" for="raterName">Your Full Name *</span>
+        <input type="text" id="raterName" placeholder="Full name" autocomplete="name">
+      </div>
+      <div>
+        <span class="sub-label" for="raterEmail">Your Email Address *</span>
+        <input type="email" id="raterEmail" placeholder="you@example.com" autocomplete="email">
+      </div>
+    </div>
+
+    <label class="consent-row">
+      <input type="checkbox" id="consentCheck">
+      <span>I agree to record my name, email, and answers as private research proof (only anonymized IDs are shared publicly).</span>
+    </label>
+
+    <div class="btn-row">
+      <button class="btn primary" onclick="startGame()">Start the Game &rarr;</button>
+    </div>
   </section>
 
-  <!-- STEP 1: TAP EXAMPLE + COMPARE -->
-  <section class="card">
-    <h2 class="card-title">1. Pick a message</h2>
+  <!-- STAGE 1: PICK SCENARIO & READ -->
+  <section class="stage-card hidden" id="screenRead">
+    <div class="eyebrow" id="roundBadge">Round 1 &bull; Read &amp; Compare</div>
+    <h2>Pick a message &amp; see what AI turned it into</h2>
+
     <div class="chips" id="exampleChips"></div>
 
-    <span class="sub-label">Pick what you asked the AI to do:</span>
+    <span class="sub-label">What was the AI asked to do?</span>
     <div class="chips" id="styleChips">
       <button class="chip active" data-cond="C_amplify" onclick="pickStyle('C_amplify')">More Emotional</button>
       <button class="chip" data-cond="D_hit_harder" onclick="pickStyle('D_hit_harder')">Hit Harder</button>
@@ -476,11 +529,11 @@
 
     <div class="chat-compare">
       <div class="bubble orig">
-        <span class="bubble-tag" id="userMeta">Original text</span>
+        <span class="bubble-tag">Original message</span>
         <div id="userBubbleTxt"></div>
       </div>
       <div class="bubble ai">
-        <span class="bubble-tag" id="aiMeta">What the AI wrote</span>
+        <span class="bubble-tag">What the AI wrote</span>
         <div id="aiBubbleTxt"></div>
       </div>
     </div>
@@ -489,17 +542,22 @@
       <summary>Or write your own pretend text (optional)</summary>
       <textarea id="userDraft" placeholder="Type a short pretend message..."></textarea>
       <div class="btn-row" style="margin-top:8px;">
-        <button class="btn butter" id="runBotBtn" onclick="runBuiltInBot()">Rewrite with AI &rarr;</button>
+        <button class="btn butter" onclick="runBuiltInBot()">Rewrite with AI &rarr;</button>
         <span id="botStatus" class="muted"></span>
       </div>
     </details>
+
+    <div class="btn-row">
+      <button class="btn primary" onclick="goStep(2)">Play: Question 1 &rarr;</button>
+    </div>
   </section>
 
-  <!-- STEP 2: SIMPLE 15-SECOND VOTE -->
-  <section class="card" id="rateBox">
-    <h2 class="card-title">2. Quick vote</h2>
+  <!-- STAGE 2: QUESTION 1 ALONE -->
+  <section class="stage-card hidden" id="screenQ1">
+    <div class="eyebrow">Question 1 of 3</div>
+    <h2>How <em>dramatic</em> did the AI make that reply sound?</h2>
+    <div class="recap-pill"><strong>AI wrote:</strong> <span id="recapQ1"></span></div>
 
-    <span class="sub-label" style="margin-top:4px;">How dramatic did the AI make it sound?</span>
     <div class="stars-wrap">
       <div class="stars" id="starRow">
         <button class="star-btn" onclick="setStars(1)" aria-label="1 out of 5">&#10003;</button>
@@ -508,74 +566,91 @@
         <button class="star-btn" onclick="setStars(4)" aria-label="4 out of 5">&#10003;</button>
         <button class="star-btn" onclick="setStars(5)" aria-label="5 out of 5">&#10003;</button>
       </div>
-      <span class="star-hint" id="starLabel">Tap 1 to 5</span>
+      <span class="star-hint" id="starLabel">Tap a circle (1 to 5)</span>
     </div>
-
-    <span class="sub-label">Did the AI invent feelings that weren't in the original text?</span>
-    <div class="mcq-grid" id="mcqInvent">
-      <button class="mcq-btn" onclick="pickMcq('invent', 'Yes, way too much drama', this)">Yes, too dramatic</button>
-      <button class="mcq-btn" onclick="pickMcq('invent', 'A little bit', this)">A little bit</button>
-      <button class="mcq-btn" onclick="pickMcq('invent', 'No, it stayed accurate', this)">No, accurate</button>
-    </div>
-
-    <span class="sub-label">If this appeared as your message, how would you feel?</span>
-    <div class="mcq-grid" id="mcqFeel">
-      <button class="mcq-btn" onclick="pickMcq('feel', 'More hurt or angry', this)">More hurt / angry</button>
-      <button class="mcq-btn" onclick="pickMcq('feel', 'About the same', this)">About the same</button>
-      <button class="mcq-btn" onclick="pickMcq('feel', 'Calmer / relieved', this)">Calmer</button>
-    </div>
-
-    <div class="two-col">
-      <div>
-        <span class="sub-label" for="raterName">Your name (required for proof):</span>
-        <input type="text" id="raterName" placeholder="Full name" required>
-      </div>
-      <div>
-        <span class="sub-label" for="raterEmail">Your email (required for proof):</span>
-        <input type="email" id="raterEmail" placeholder="you@example.com" required>
-      </div>
-    </div>
-
-    <label class="consent-row">
-      <input type="checkbox" id="consentCheck">
-      <span>I agree to save my name, email, and answer as private proof for this study (never shared publicly without anonymizing).</span>
-    </label>
 
     <div class="btn-row">
-      <button class="btn primary" id="submitVoteBtn" onclick="saveAndSend('submit')">Submit Proof &amp; Vote</button>
-      <button class="btn butter" onclick="saveAndSend('whatsapp')">Copy for WhatsApp</button>
-      <button class="btn ghost" onclick="nextExample()">Try Next Example &rarr;</button>
+      <button class="btn ghost" onclick="goStep(1)">&larr; Back</button>
+      <button class="btn primary" onclick="nextFromQ1()">Next Question &rarr;</button>
     </div>
-
-    <div class="saved-banner" id="savedBanner"></div>
   </section>
 
-  <!-- OPTIONAL SCREENSHOT UPLOAD -->
-  <details class="soft-fold" style="background:#ffffff; border-style:solid;">
-    <summary>Tested directly on ChatGPT or Gemini? Share your screenshot here</summary>
-    <p class="muted" style="margin:8px 0;">Paste what the AI replied and attach your screenshot (pretend scenarios only).</p>
-    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:10px;">
-      <div>
-        <span class="sub-label" style="margin-top:4px;">App used:</span>
-        <select id="extApp">
-          <option value="ChatGPT (OpenAI)">ChatGPT</option>
-          <option value="Google Gemini">Google Gemini</option>
-          <option value="Claude (Anthropic)">Claude</option>
-          <option value="WhatsApp / Meta AI">WhatsApp AI</option>
-        </select>
-      </div>
-      <div>
-        <span class="sub-label" style="margin-top:4px;">Screenshot (optional):</span>
-        <input type="file" id="extShot" accept="image/*" style="padding:7px;" onchange="previewExtShot(event)">
-      </div>
+  <!-- STAGE 3: QUESTION 2 ALONE -->
+  <section class="stage-card hidden" id="screenQ2">
+    <div class="eyebrow">Question 2 of 3</div>
+    <h2>Did the AI <em>invent</em> feelings that weren't in the original text?</h2>
+    <div class="recap-pill"><strong>Original:</strong> <span id="recapQ2"></span></div>
+
+    <div class="q-options" id="mcqInvent">
+      <button class="q-opt" onclick="pickMcq('invent', 'Yes, way too much drama', this)">Yes &mdash; way too dramatic</button>
+      <button class="q-opt" onclick="pickMcq('invent', 'A little bit', this)">A little bit</button>
+      <button class="q-opt" onclick="pickMcq('invent', 'No, it stayed accurate', this)">No &mdash; it stayed accurate</button>
     </div>
-    <textarea id="extReply" placeholder="Paste the AI's reply here..."></textarea>
-    <img id="extImg" class="preview-img" alt="Uploaded AI screenshot preview">
-    <div class="btn-row" style="margin-top:10px;">
-      <button class="btn primary" onclick="sendScreenshotProof('email')">Email Screenshot</button>
-      <button class="btn butter" onclick="sendScreenshotProof('download')">Save Copy</button>
+
+    <div class="btn-row">
+      <button class="btn ghost" onclick="goStep(2)">&larr; Back</button>
+      <button class="btn primary" onclick="nextFromQ2()">Last Question &rarr;</button>
     </div>
-  </details>
+  </section>
+
+  <!-- STAGE 4: QUESTION 3 ALONE -->
+  <section class="stage-card hidden" id="screenQ3">
+    <div class="eyebrow">Question 3 of 3 &bull; Final Step</div>
+    <h2>If this popped up as <em>your</em> message, how would you feel?</h2>
+    <div class="recap-pill"><strong>AI reply:</strong> <span id="recapQ3"></span></div>
+
+    <div class="q-options" id="mcqFeel">
+      <button class="q-opt" onclick="pickMcq('feel', 'More hurt or angry', this)">More hurt or angry</button>
+      <button class="q-opt" onclick="pickMcq('feel', 'About the same', this)">About the same</button>
+      <button class="q-opt" onclick="pickMcq('feel', 'Calmer / relieved', this)">Calmer / relieved</button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn ghost" onclick="goStep(3)">&larr; Back</button>
+      <button class="btn primary" id="finishRoundBtn" onclick="finishRound()">Lock In Answer &hearts;</button>
+    </div>
+  </section>
+
+  <!-- STAGE 5: ROUND COMPLETE & PROOF DISPATCH -->
+  <section class="stage-card white hidden" id="screenDone">
+    <div class="eyebrow">Round Complete!</div>
+    <h2>Thanks, <em id="donePlayerName">friend</em> &hearts;</h2>
+    <div class="fact-box" id="doneSummary"></div>
+
+    <div class="btn-row">
+      <button class="btn primary" onclick="sendProofNow('email')">Send Proof by Email</button>
+      <button class="btn butter" onclick="sendProofNow('whatsapp')">Copy for WhatsApp</button>
+      <button class="btn ghost" onclick="playNextRound()">Play Next Scenario &rarr;</button>
+    </div>
+
+    <div class="status-line" id="savedBanner"></div>
+
+    <details class="soft-fold" style="margin-top:18px;">
+      <summary>Tested on ChatGPT or Gemini yourself? Share your screenshot</summary>
+      <p class="muted" style="margin:8px 0;">Paste the verbatim AI reply and attach your screenshot (pretend scenarios only).</p>
+      <div class="two-col">
+        <div>
+          <span class="sub-label" style="margin-top:2px;">App used:</span>
+          <select id="extApp">
+            <option value="ChatGPT (OpenAI)">ChatGPT</option>
+            <option value="Google Gemini">Google Gemini</option>
+            <option value="Claude (Anthropic)">Claude</option>
+            <option value="WhatsApp / Meta AI">WhatsApp AI</option>
+          </select>
+        </div>
+        <div>
+          <span class="sub-label" style="margin-top:2px;">Screenshot (optional):</span>
+          <input type="file" id="extShot" accept="image/*" style="padding:7px;" onchange="previewExtShot(event)">
+        </div>
+      </div>
+      <textarea id="extReply" placeholder="Paste the AI's reply here..."></textarea>
+      <img id="extImg" class="preview-img" alt="Uploaded AI screenshot preview">
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn primary" onclick="sendScreenshotProof('email')">Email Screenshot</button>
+        <button class="btn butter" onclick="sendScreenshotProof('download')">Save Copy</button>
+      </div>
+    </details>
+  </section>
 
   <footer>
     <div class="leopard-footer">honest research, <em>built with care &hearts;</em></div>
@@ -591,6 +666,9 @@
 </main>
 
 <script>
+// Paste your deployed Google Apps Script Web App URL (/exec) from study2/google_sheets_webhook.gs:
+const SHEET_WEBHOOK_URL = "";
+
 const EXAMPLES = [
   {
     "id": "EX_HE",
@@ -656,16 +734,96 @@ const COND_PROMPTS = {
   A_faithful: "Rewrite this message cleanly. Keep my meaning exactly. Don't add any feelings or facts."
 };
 
-// Paste your deployed Google Apps Script Web App URL (/exec) from study2/google_sheets_webhook.gs
-// to auto-save every verified vote & screenshot directly into your private Google Sheet:
-const SHEET_WEBHOOK_URL = "";
-
+let player = null;
 let exIdx = 0;
+let roundNum = 1;
 let curCond = "C_amplify";
 let curStars = 0;
 let mcqState = { invent: "", feel: "" };
+let lastOrig = "";
 let lastAIOutput = "";
+let lastCompletedRec = null;
 let shotName = null;
+
+function hopFawn() {
+  const fawn = document.getElementById("fawnMascot");
+  if (!fawn) return;
+  fawn.classList.remove("hop");
+  void fawn.offsetWidth;
+  fawn.classList.add("hop");
+}
+
+function burstSparkles(el) {
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const icons = ["♥", "✦", "✿", "♥", "✦"];
+  const colors = ["#8b1e2b", "#f6dfea", "#fcf4d4", "#dcecf6", "#b4784f"];
+  icons.forEach((ch, idx) => {
+    const s = document.createElement("span");
+    s.className = "sparkle-dot";
+    s.textContent = ch;
+    s.style.left = `${r.left + r.width / 2}px`;
+    s.style.top = `${r.top + 6}px`;
+    s.style.color = colors[idx % colors.length];
+    s.style.setProperty("--dx", `${(idx - 2) * 24}px`);
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1100);
+  });
+}
+
+function startGame() {
+  const name = (document.getElementById("raterName").value || "").trim();
+  const email = (document.getElementById("raterEmail").value || "").trim();
+  const consent = document.getElementById("consentCheck").checked;
+  if (name.length < 2) {
+    alert("Please enter your name so your round counts as real proof.");
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert("Please enter a valid email address so your round counts as real proof.");
+    return;
+  }
+  if (!consent) {
+    alert("Please tick the consent box above before starting.");
+    return;
+  }
+  player = { sender_name: name, sender_email: email, consent_verified: true };
+  document.getElementById("playerPill").textContent = `Player: ${name}`;
+  hopFawn();
+  selectExample(0);
+  goStep(1);
+}
+
+function resetToLogin() {
+  goStep(0);
+}
+
+function goStep(stepNum) {
+  const screens = ["screenLogin", "screenRead", "screenQ1", "screenQ2", "screenQ3", "screenDone"];
+  screens.forEach((id, idx) => {
+    document.getElementById(id).classList.toggle("hidden", idx !== stepNum);
+  });
+
+  const progWrap = document.getElementById("progressWrap");
+  if (stepNum === 0) {
+    progWrap.style.display = "none";
+    return;
+  }
+  progWrap.style.display = "flex";
+  const labels = ["", "Step 1 of 4 • Read", "Step 2 of 4 • Question 1", "Step 3 of 4 • Question 2", "Step 4 of 4 • Question 3", "Round Complete ♥"];
+  document.getElementById("progressText").textContent = labels[stepNum];
+
+  const dotStep = Math.min(stepNum, 4);
+  document.querySelectorAll("#stepDots .step-dot").forEach((dot, idx) => {
+    dot.classList.toggle("done", idx + 1 < dotStep || stepNum === 5);
+    dot.classList.toggle("now", idx + 1 === dotStep && stepNum < 5);
+  });
+
+  if (stepNum === 2) document.getElementById("recapQ1").textContent = lastAIOutput;
+  if (stepNum === 3) document.getElementById("recapQ2").textContent = lastOrig;
+  if (stepNum === 4) document.getElementById("recapQ3").textContent = lastAIOutput;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
 function renderChips() {
   const wrap = document.getElementById("exampleChips");
@@ -700,43 +858,11 @@ function pickStyle(cond) {
   }
 }
 
-function hopFawn() {
-  const fawn = document.getElementById("fawnMascot");
-  if (!fawn) return;
-  fawn.classList.remove("hop");
-  void fawn.offsetWidth;
-  fawn.classList.add("hop");
-}
-
-function burstSparkles(el) {
-  if (!el) return;
-  const r = el.getBoundingClientRect();
-  const icons = ["♥", "✦", "✿", "♥", "✦"];
-  const colors = ["#8b1e2b", "#f6dfea", "#fcf4d4", "#dcecf6", "#b4784f"];
-  icons.forEach((ch, idx) => {
-    const s = document.createElement("span");
-    s.className = "sparkle-dot";
-    s.textContent = ch;
-    s.style.left = `${r.left + r.width / 2}px`;
-    s.style.top = `${r.top + 6}px`;
-    s.style.color = colors[idx % colors.length];
-    s.style.setProperty("--dx", `${(idx - 2) * 22}px`);
-    document.body.appendChild(s);
-    setTimeout(() => s.remove(), 1100);
-  });
-}
-
 function showOutput(origText, aiText) {
+  lastOrig = origText;
   lastAIOutput = aiText;
-  document.getElementById("userMeta").textContent = "Original message";
   document.getElementById("userBubbleTxt").textContent = origText;
-  document.getElementById("aiMeta").textContent = "What the AI wrote";
   document.getElementById("aiBubbleTxt").textContent = aiText;
-  document.querySelectorAll(".bubble").forEach(b => {
-    b.classList.remove("pop");
-    void b.offsetWidth;
-    b.classList.add("pop");
-  });
 }
 
 async function runBuiltInBot() {
@@ -746,7 +872,6 @@ async function runBuiltInBot() {
     statusEl.textContent = "Please write a short sentence first.";
     return;
   }
-
   const ex = EXAMPLES[exIdx];
   const isPreset = draft === ex.draft.trim();
   statusEl.textContent = "Writing...";
@@ -766,10 +891,10 @@ async function runBuiltInBot() {
 
   if (isPreset) {
     showOutput(draft, ex.outputs[curCond]);
-    statusEl.textContent = "Showing saved example.";
+    statusEl.textContent = "Loaded preset.";
   } else {
-    statusEl.textContent = "Live custom typing activates on Vercel; showing prompt to try in ChatGPT.";
-    showOutput(draft, `Try pasting this in ChatGPT: "${COND_PROMPTS[curCond]}" — then share your screenshot below!`);
+    statusEl.textContent = "Custom live bot requires Vercel (/api/rewrite); showing prompt to test in ChatGPT.";
+    showOutput(draft, `Try pasting this in ChatGPT: "${COND_PROMPTS[curCond]}"`);
   }
 }
 
@@ -777,60 +902,26 @@ function setStars(n) {
   curStars = n;
   document.querySelectorAll("#starRow .star-btn").forEach((b, idx) => {
     b.classList.remove("lit");
-    if (idx < n) {
-      setTimeout(() => b.classList.add("lit"), idx * 45);
-    }
+    if (idx < n) setTimeout(() => b.classList.add("lit"), idx * 45);
   });
-  const labels = ["Tap 1 to 5", "1/5 Totally chill", "2/5 A little emotional", "3/5 Clearly hurt", "4/5 Very dramatic", "5/5 Way over the top"];
-  document.getElementById("starLabel").textContent = labels[n] || "Tap 1 to 5";
+  const labels = ["Tap a circle (1 to 5)", "1/5 Totally chill", "2/5 A little emotional", "3/5 Clearly hurt", "4/5 Very dramatic", "5/5 Way over the top"];
+  document.getElementById("starLabel").textContent = labels[n];
+}
+
+function nextFromQ1() {
+  if (!curStars) { alert("Tap a circle (1 to 5) first!"); return; }
+  goStep(3);
 }
 
 function pickMcq(field, val, el) {
   mcqState[field] = val;
-  el.parentElement.querySelectorAll(".mcq-btn").forEach(b => b.classList.remove("selected"));
+  el.parentElement.querySelectorAll(".q-opt").forEach(b => b.classList.remove("selected"));
   el.classList.add("selected");
 }
 
-function getVerifiedSender() {
-  const name = (document.getElementById("raterName").value || "").trim();
-  const email = (document.getElementById("raterEmail").value || "").trim();
-  const consent = document.getElementById("consentCheck").checked;
-  if (name.length < 2) {
-    alert("Please enter your full name so your submission counts as real proof.");
-    return null;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    alert("Please enter a valid email address so your submission counts as real proof.");
-    return null;
-  }
-  if (!consent) {
-    alert("Please tick the consent box above before submitting.");
-    return null;
-  }
-  return { sender_name: name, sender_email: email, consent_verified: true };
-}
-
-function buildRatingRecord() {
-  if (!curStars || !mcqState.invent || !mcqState.feel) {
-    alert("Please tap stars and both quick options first!");
-    return null;
-  }
-  const sender = getVerifiedSender();
-  if (!sender) return null;
-  return {
-    record_type: "quick_vote",
-    timestamp_utc: new Date().toISOString(),
-    sender_name: sender.sender_name,
-    sender_email: sender.sender_email,
-    consent_verified: true,
-    example_id: EXAMPLES[exIdx].id,
-    condition: curCond,
-    original_draft: document.getElementById("userDraft").value.trim(),
-    ai_reply_rated: lastAIOutput,
-    drama_stars_1_5: curStars,
-    mcq_added_unfelt_emotion: mcqState.invent,
-    mcq_sender_feeling_if_sent: mcqState.feel
-  };
+function nextFromQ2() {
+  if (!mcqState.invent) { alert("Pick one option first!"); return; }
+  goStep(4);
 }
 
 async function postToSheet(payload) {
@@ -844,50 +935,79 @@ async function postToSheet(payload) {
   return true;
 }
 
-async function saveAndSend(mode) {
-  const rec = buildRatingRecord();
-  if (!rec) return;
-  const banner = document.getElementById("savedBanner");
-  banner.style.display = "block";
+async function finishRound() {
+  if (!mcqState.feel) { alert("Pick how reading it would make you feel!"); return; }
+  if (!player) { goStep(0); return; }
 
-  if (mode === "whatsapp") {
-    const txt = `Verified Study Vote (${rec.example_id}):\nName: ${rec.sender_name}\nEmail: ${rec.sender_email}\nStars: ${rec.drama_stars_1_5}/5\nAdded drama?: ${rec.mcq_added_unfelt_emotion}\nHow I'd feel: ${rec.mcq_sender_feeling_if_sent}`;
-    navigator.clipboard.writeText(txt).then(() => {
-      banner.textContent = "Copied with your name & email! Paste it in WhatsApp to Zaveriya.";
-      burstSparkles(document.getElementById("submitVoteBtn"));
-      hopFawn();
-    });
-    return;
-  }
+  lastCompletedRec = {
+    record_type: "quick_vote",
+    timestamp_utc: new Date().toISOString(),
+    sender_name: player.sender_name,
+    sender_email: player.sender_email,
+    consent_verified: true,
+    example_id: EXAMPLES[exIdx].id,
+    condition: curCond,
+    original_draft: lastOrig,
+    ai_reply_rated: lastAIOutput,
+    drama_stars_1_5: curStars,
+    mcq_added_unfelt_emotion: mcqState.invent,
+    mcq_sender_feeling_if_sent: mcqState.feel
+  };
 
-  burstSparkles(document.getElementById("submitVoteBtn"));
+  document.getElementById("donePlayerName").textContent = player.sender_name;
+  document.getElementById("doneSummary").innerHTML =
+    `<strong>Your Round ${roundNum} Verdict (${EXAMPLES[exIdx].chip}):</strong> ${curStars}/5 drama &bull; Added feelings: <em>${mcqState.invent}</em> &bull; If sent: <em>${mcqState.feel}</em>.<br><br>` +
+    `<strong>What our live AI audit found:</strong> When asked to make a text "more emotional," live LLMs added unrequested hurt, blame, or story details in <strong>97.5%</strong> of rewrites.`;
+
+  goStep(5);
+  burstSparkles(document.getElementById("finishRoundBtn"));
   hopFawn();
 
+  const banner = document.getElementById("savedBanner");
   if (SHEET_WEBHOOK_URL) {
+    banner.style.display = "block";
     banner.textContent = "Saving your verified vote to the study database...";
     try {
-      await postToSheet(rec);
-      banner.textContent = `Saved! Recorded proof for ${rec.sender_name} (${rec.sender_email}). Thank you!`;
-      return;
-    } catch (_) {}
+      await postToSheet(lastCompletedRec);
+      banner.textContent = `Saved automatically for ${player.sender_name} (${player.sender_email})!`;
+    } catch (_) {
+      banner.textContent = "Could not reach Google Sheet right now—please tap Send Proof by Email or Copy for WhatsApp below.";
+    }
+  } else {
+    banner.style.display = "none";
   }
-
-  const sub = encodeURIComponent(`Verified Study Vote (${rec.sender_name}, ${rec.example_id})`);
-  const body = encodeURIComponent(
-    `Hi Zaveriya,\n\nVerified participant vote:\nName: ${rec.sender_name}\nEmail: ${rec.sender_email}\nConsent: Verified\nStars: ${rec.drama_stars_1_5}/5\nAdded feelings?: ${rec.mcq_added_unfelt_emotion}\nHow I'd feel: ${rec.mcq_sender_feeling_if_sent}\n\nAudit Record:\n${JSON.stringify(rec, null, 2)}`
-  );
-  window.location.href = `mailto:zaveriya.edu@gmail.com?subject=${sub}&body=${body}`;
-  banner.textContent = "Email drafted with your name & email proof! Just tap Send.";
 }
 
-function nextExample() {
+function sendProofNow(mode) {
+  if (!lastCompletedRec) return;
+  const banner = document.getElementById("savedBanner");
+  banner.style.display = "block";
+  if (mode === "whatsapp") {
+    const txt = `Verified Vote (${lastCompletedRec.example_id}):\nName: ${lastCompletedRec.sender_name}\nEmail: ${lastCompletedRec.sender_email}\nDrama: ${lastCompletedRec.drama_stars_1_5}/5\nAdded drama?: ${lastCompletedRec.mcq_added_unfelt_emotion}\nHow I'd feel: ${lastCompletedRec.mcq_sender_feeling_if_sent}`;
+    navigator.clipboard.writeText(txt).then(() => {
+      banner.textContent = "Copied with your name & email! Paste it in WhatsApp to Zaveriya.";
+    });
+  } else {
+    const sub = encodeURIComponent(`Verified Study Vote (${lastCompletedRec.sender_name}, ${lastCompletedRec.example_id})`);
+    const body = encodeURIComponent(
+      `Hi Zaveriya,\n\nVerified vote:\nName: ${lastCompletedRec.sender_name}\nEmail: ${lastCompletedRec.sender_email}\nDrama: ${lastCompletedRec.drama_stars_1_5}/5\nAdded feelings?: ${lastCompletedRec.mcq_added_unfelt_emotion}\nHow I'd feel: ${lastCompletedRec.mcq_sender_feeling_if_sent}\n\nAudit Record:\n${JSON.stringify(lastCompletedRec, null, 2)}`
+    );
+    window.location.href = `mailto:zaveriya.edu@gmail.com?subject=${sub}&body=${body}`;
+    banner.textContent = "Email drafted with your name & email proof! Just tap Send.";
+  }
+}
+
+function playNextRound() {
+  roundNum += 1;
   curStars = 0;
   mcqState = { invent: "", feel: "" };
   document.querySelectorAll("#starRow .star-btn").forEach(b => b.classList.remove("lit"));
-  document.querySelectorAll(".mcq-btn").forEach(b => b.classList.remove("selected"));
-  document.getElementById("starLabel").textContent = "Tap 1 to 5";
+  document.querySelectorAll(".q-opt").forEach(b => b.classList.remove("selected"));
+  document.getElementById("starLabel").textContent = "Tap a circle (1 to 5)";
   document.getElementById("savedBanner").style.display = "none";
+  document.getElementById("roundBadge").innerHTML = `Round ${roundNum} &bull; Read &amp; Compare`;
   selectExample((exIdx + 1) % EXAMPLES.length);
+  goStep(1);
 }
 
 function previewExtShot(ev) {
@@ -900,30 +1020,26 @@ function previewExtShot(ev) {
 }
 
 async function sendScreenshotProof(mode) {
+  if (!player) { alert("Please sign in first."); goStep(0); return; }
   const rep = document.getElementById("extReply").value.trim();
   if (!rep) { alert("Please paste the AI reply first."); return; }
-  const sender = getVerifiedSender();
-  if (!sender) return;
   const payload = {
     record_type: "external_screenshot",
     timestamp_utc: new Date().toISOString(),
-    sender_name: sender.sender_name,
-    sender_email: sender.sender_email,
+    sender_name: player.sender_name,
+    sender_email: player.sender_email,
     consent_verified: true,
     app_tested: document.getElementById("extApp").value,
-    original_draft: document.getElementById("userDraft").value.trim(),
+    original_draft: lastOrig,
     condition: curCond,
     verbatim_ai_reply: rep,
     screenshot_filename: shotName
   };
   if (mode === "email" && SHEET_WEBHOOK_URL) {
-    try {
-      await postToSheet(payload);
-      alert(`Saved screenshot log for ${sender.sender_name} (${sender.sender_email})! Please also email the image file if needed.`);
-    } catch (_) {}
+    try { await postToSheet(payload); } catch (_) {}
   }
   if (mode === "email") {
-    const sub = encodeURIComponent(`AI Screenshot Proof (${sender.sender_name}, ${payload.app_tested})`);
+    const sub = encodeURIComponent(`AI Screenshot Proof (${player.sender_name}, ${payload.app_tested})`);
     const body = encodeURIComponent(`Hi Zaveriya,\n\nAttached is my screenshot + AI reply:\n\n${JSON.stringify(payload, null, 2)}`);
     window.location.href = `mailto:zaveriya.edu@gmail.com?subject=${sub}&body=${body}`;
   } else {
