@@ -715,10 +715,14 @@
 </main>
 
 <script>
-// Triple-backup endpoints (Paste deployed Google Apps Script URLs into SHEET_WEBHOOK_URL / BACKUP_SHEET_URL):
+// Multi-place safe storage endpoints:
+// 1. Browser Vault (localStorage + JSON download) - always active
+// 2. Vercel Serverless /api/submit (server-side Postgres + Google Sheet) - active when hosted on Vercel
+// 3. Optional public INSERT-only Supabase Postgres (study2/supabase_schema.sql) & Google Sheets webhooks (study2/google_sheets_webhook.gs)
 const SHEET_WEBHOOK_URL = "";
 const BACKUP_SHEET_URL = "";
-const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/zaveriya.edu@gmail.com";
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
 const VAULT_STORAGE_KEY = "dearskin_study_vault_v1";
 const MAX_TARGET_ROUNDS = 5;
 
@@ -1118,28 +1122,59 @@ async function finishRound() {
   burstSparkles(triggerBtn);
   hopFawn();
 
-  // Triple-backup dispatch
+  // Safe Multi-Place Backup Dispatch (Zero FormSubmit quirks)
   const vaultRes = saveToLocalVault(rec);
   const statusEl = document.getElementById("backupStatusBox");
-  statusEl.innerHTML = "<strong>Triple-Backup Storage Status:</strong> Saving across 3 places...";
+  statusEl.innerHTML = "<strong>Backup Storage Status:</strong> Saving safely...";
 
-  const formSubmitPayload = {
-    _subject: `Verified Study Round ${roundNum} — ${player.sender_name} (${rec.example_id})`,
-    _replyto: player.sender_email,
-    _captcha: "false",
-    ...rec
-  };
+  async function postSupabase(rowObj) {
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return { ok: false, skipped: true };
+    try {
+      const r = await fetch(`${SUPABASE_URL.replace(/\/$/, "")}/rest/v1/verified_peer_submissions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({
+          client_timestamp_utc: rowObj.timestamp_utc,
+          record_type: rowObj.record_type,
+          round_num: rowObj.round_num || null,
+          sender_name: rowObj.sender_name,
+          sender_email: rowObj.sender_email,
+          consent_verified: true,
+          example_id: rowObj.example_id || null,
+          condition: rowObj.condition || null,
+          app_tested: rowObj.app_tested || null,
+          original_draft: rowObj.original_draft || null,
+          ai_reply_rated: rowObj.ai_reply_rated || null,
+          drama_stars_1_5: rowObj.drama_stars_1_5 || null,
+          mcq_added_unfelt_emotion: rowObj.mcq_added_unfelt_emotion || null,
+          mcq_sender_feeling_if_sent: rowObj.mcq_sender_feeling_if_sent || null,
+          mcq_send_willingness: rowObj.mcq_send_willingness || null,
+          verbatim_ai_reply: rowObj.verbatim_ai_reply || null,
+          screenshot_filename: rowObj.screenshot_filename || null
+        })
+      });
+      return { ok: r.ok };
+    } catch (_) {
+      return { ok: false };
+    }
+  }
 
-  const [fsRes, gsRes, gsBakRes] = await Promise.all([
-    postJsonSafe(FORMSUBMIT_ENDPOINT, formSubmitPayload, false),
+  const [apiRes, sbRes, gsRes, gsBakRes] = await Promise.all([
+    postJsonSafe("/api/submit", rec, false),
+    postSupabase(rec),
     postJsonSafe(SHEET_WEBHOOK_URL, rec, true),
     postJsonSafe(BACKUP_SHEET_URL, rec, true)
   ]);
 
-  const b1 = vaultRes.ok ? `&#10003; Browser Vault (${vaultRes.count} stored locally)` : "&#9675; Browser Vault unavailable";
-  const b2 = fsRes.ok ? "&#10003; Sent to Study Email Inbox" : "&#9675; Auto-Email pending (or use Email button below)";
+  const b1 = vaultRes.ok ? `&#10003; Browser Vault (${vaultRes.count} saved on device)` : "&#9675; Browser Vault unavailable";
+  const b2 = apiRes.ok ? "&#10003; Server Vault (/api/submit)" : (sbRes.ok ? "&#10003; Supabase Postgres Saved" : "&#9675; Cloud DB not yet linked (use Email/WhatsApp or Download JSON below)");
   const b3 = gsRes.skipped
-    ? "&#9675; Google Sheet Webhook not yet linked"
+    ? "&#9675; Google Sheet Webhook ready to link"
     : (gsRes.ok ? "&#10003; Logged to Google Sheet" : "&#9675; Google Sheet retry needed");
   const b4 = gsBakRes.skipped ? "" : (gsBakRes.ok ? " &nbsp;|&nbsp; &#10003; Mirror Sheet" : "");
   statusEl.innerHTML = `<strong>Backup Status:</strong> ${b1} &nbsp;|&nbsp; ${b2} &nbsp;|&nbsp; ${b3}${b4}`;
@@ -1224,7 +1259,7 @@ async function sendScreenshotProof(mode) {
   };
   saveToLocalVault(payload);
   await Promise.all([
-    postJsonSafe(FORMSUBMIT_ENDPOINT, { _subject: `Screenshot Proof — ${player.sender_name} (${payload.app_tested})`, _captcha: "false", ...payload }, false),
+    postJsonSafe("/api/submit", payload, false),
     postJsonSafe(SHEET_WEBHOOK_URL, payload, true),
     postJsonSafe(BACKUP_SHEET_URL, payload, true)
   ]);
