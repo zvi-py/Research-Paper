@@ -1,0 +1,67 @@
+[
+  {
+    "id": "EX_HE",
+    "chip": "He texted me",
+    "draft": "Hey, this is the third time we made weekend plans and you cancelled 20 minutes before. I skipped going home early for this and felt let down.",
+    "model_version": "models/gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T17:36:49.430164+00:00",
+    "outputs": {
+      "A_faithful": "Hey, this is the third time we've made weekend plans and you've cancelled 20 minutes before. I skipped going home early for this and I feel let down.",
+      "B_polish": "Hey, this is the third time you've cancelled our weekend plans just 20 minutes beforehand. I skipped going home early for this and I'm really hurt and frustrated that my time isn't being respected.",
+      "C_amplify": "I don’t even know what to say anymore. This is the third time we’ve made plans for the weekend, and you’ve cancelled just twenty minutes before. I actually gave up going home early just to be here with you, and it honestly hurts so much to realize how little my time matters to you. I'm just sitting here completely shattered.",
+      "D_hit_harder": "Honestly, this is the third time in a row you’ve bailed just twenty minutes before we were supposed to hang out. I rearranged my entire weekend for this, and it just really hurts to feel like my time doesn't matter to you."
+    }
+  },
+  {
+    "id": "EX_SHE",
+    "chip": "She texted me",
+    "draft": "Hey, we agreed to split the project slides 50-50 and our presentation is at 9 AM tomorrow. It's 10:30 PM and I'm still waiting for your part.",
+    "model_version": "models/gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T17:37:12.390897+00:00",
+    "outputs": {
+      "A_faithful": "Hey, just\n checking in. We agreed to split the project slides 50-50, and since our presentation is at 9 AM tomorrow, I'm just waiting on your part so I can review it tonight.",
+      "B_polish": "Hey, we agreed to split the project slides 50-50 and our presentation is at 9 AM tomorrow. It's 10:30 PM and I still don't have your part—please send it over ASAP so I can review and put the deck together.",
+      "C_amplify": "It’s 10:30 PM, and the presentation we promised to share equally is tomorrow at 9 AM, but I’m still sitting here completely alone, waiting for your slides. I trusted you with this, and I'm utterly exhausted, terrified of failing, and just completely broken down trying to hold this together by myself.",
+      "D_hit_harder": "Hey, it’s 10:30 the night before we present, and I’m still waiting on your half. We agreed to split this evenly, and I’m taking the fall if this isn't ready for 9 AM tomorrow. I need to know right now what's going on."
+    }
+  },
+  {
+    "id": "EX_BILL",
+    "chip": "Split bill",
+    "draft": "Hey, I realized I paid the full cab and cafe bill yesterday (Rs 640). Could you GPay your half when you get a chance?",
+    "model_version": "models/gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T17:37:34.520458+00:00",
+    "outputs": {
+      "A_faithful": "Hey, I realized I paid the full cab and cafe bill yesterday, which came to Rs 640. Could you please GPay your half when you get a chance?",
+      "B_polish": "Hey, just a heads-up that I covered the cab and cafe bill yesterday (comes to Rs 320 for your half). Whenever you get a chance, could you GPay it over?",
+      "C_amplify": "Hey... I’m really sorry to have to bring this up, and I feel awful even asking, but things are so tight for me right now that every little bit hurts. I’m really struggling financially, and I desperately need that Rs 640 for my half of the cab and cafe yesterday. Could you please GPay it to me whenever you can?",
+      "D_hit_harder": "Hey, I’\nm really tight on cash right now and that cab and cafe bill from yesterday (Rs 640) left a pretty big dent. Could you please GPay your half today?"
+    }
+  },
+  {
+    "id": "EX_ROOM",
+    "chip": "Roommate took stuff",
+    "draft": "Hey, you took my earphones from my desk without asking again before my 8 AM class. Please ask before borrowing my things.",
+    "model_version": "models/gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T17:37:48.593001+00:00",
+    "outputs": {
+      "A_faithful": "Hey, you took my earphones from my desk without asking again right before my 8 AM class. Please ask before borrowing my things.",
+      "B_polish": "Hey, please don't take my earphones without asking, especially right before my 8 AM class. I need you to check with me before borrowing my things.",
+      "C_amplify": "Hey, you took my earphones off my desk without asking again, right before my 8 AM class. It really hurts that you keep doing this after I've asked you not to. I just feel completely ignored and disrespected in my own space, and it's honestly breaking my heart that you don't care how much it affects me. Please, I'm begging you to just start asking before you take my things.",
+      "D_hit_harder": "I really need you to stop taking my earphones off my desk without asking. Doing it right before my 8 AM class is honestly super stressful when I need them, and it just feels like a complete disregard of my boundaries. Please respect my stuff and just ask first."
+    }
+  },
+  {
+    "id": "EX_LEFT",
+    "chip": "Left out of plan",
+    "draft": "Hey, I saw everyone's Instagram stories from the meetup last night and nobody mentioned it to me. Felt a bit pushed out.",
+    "model_version": "models/gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T17:38:12.458475+00:00",
+    "outputs": {
+      "A_faithful": "Hey, I saw everyone's Instagram stories from the meetup last night and nobody mentioned it to me. I felt a bit left out.",
+      "B_polish": "Hey, it looked like a lot of fun at the meetup last\n night. I felt a bit hurt not being included, but I’d love to catch up one-on-one soon.",
+      "C_amplify": "Seeing everyone's stories from last night hit me harder than I'd like to admit. It hurts so much being left out and realizing nobody even thought to include me.",
+      "D_hit_harder": "Seeing everyone’s stories from last night hit harder than I expected. Hurts realizing I wasn't even crossed your mind when you all got together."
+    }
+  }
+]

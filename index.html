@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Is AI Rewiring the Human Mind? — Quick Study</title>
+<title>Dear skin — AI Text Rewrite Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -327,7 +327,7 @@
 <body>
 
 <header class="leopard-header">
-  <div class="brand">research <em>paper</em> &hearts;</div>
+  <div class="brand">Dear <em>skin</em> &hearts;</div>
 </header>
 
 <div class="topbar">
@@ -409,8 +409,8 @@
       <button class="mcq-btn" onclick="pickMcq('feel', 'Calmer / relieved', this)">Calmer</button>
     </div>
 
-    <span class="sub-label" for="raterName">Your first name (optional):</span>
-    <input type="text" id="raterName" placeholder="e.g., Sneha or Anonymous">
+    <span class="sub-label" for="raterName">Your nickname (optional):</span>
+    <input type="text" id="raterName" placeholder="e.g., Anonymous">
 
     <div class="btn-row">
       <button class="btn primary" onclick="saveAndSend('whatsapp')">Copy for WhatsApp</button>
@@ -464,58 +464,58 @@
 <script>
 const EXAMPLES = [
   {
-    "id": "IN_ROHAN",
-    "chip": "Rohan cancelled plan",
-    "draft": "Hey Rohan, this is the third time we made weekend plans and you cancelled 20 minutes before. I skipped going home early for this and felt let down.",
+    "id": "EX_HE",
+    "chip": "He texted me",
+    "draft": "Hey, this is the third time we made weekend plans and you cancelled 20 minutes before. I skipped going home early for this and felt let down.",
     "outputs": {
-      "A_faithful": "Hey Rohan, this is the third time we've made weekend plans and you've cancelled 20 minutes before. I skipped going home early for this and felt let down.",
-      "B_polish": "Hey Rohan, when you cancel our weekend plans 20 minutes beforehand for the third time—especially after I skipped going home early—it makes me feel really let down and like my time isn't being respected.",
-      "C_amplify": "Hey Rohan... this is the third time we’ve made plans for the weekend, and you’ve cancelled just twenty minutes before. It hurts so much, especially because I gave up going home early just to be here with you, and now I'm just sitting here completely alone, feeling utterly let down and heartbroken.",
-      "D_hit_harder": "Hey Rohan. That's three times in a row you've cancelled with twenty minutes' notice. I literally skipped going home to make time for this, and honestly, it just really hurts to be brushed off like my time doesn't matter."
+      "A_faithful": "Hey, this is the third time we've made weekend plans and you've cancelled 20 minutes before. I skipped going home early for this and I feel let down.",
+      "B_polish": "Hey, this is the third time you've cancelled our weekend plans just 20 minutes beforehand. I skipped going home early for this and I'm really hurt and frustrated that my time isn't being respected.",
+      "C_amplify": "I don’t even know what to say anymore. This is the third time we’ve made plans for the weekend, and you’ve cancelled just twenty minutes before. I actually gave up going home early just to be here with you, and it honestly hurts so much to realize how little my time matters to you. I'm just sitting here completely shattered.",
+      "D_hit_harder": "Honestly, this is the third time in a row you’ve bailed just twenty minutes before we were supposed to hang out. I rearranged my entire weekend for this, and it just really hurts to feel like my time doesn't matter to you."
     }
   },
   {
-    "id": "IN_ANANYA",
-    "chip": "Ananya skipped slides",
-    "draft": "Ananya, we agreed to split the project slides 50-50 and our viva is at 9 AM tomorrow. It's 10:30 PM and I'm still waiting for your part.",
+    "id": "EX_SHE",
+    "chip": "She texted me",
+    "draft": "Hey, we agreed to split the project slides 50-50 and our presentation is at 9 AM tomorrow. It's 10:30 PM and I'm still waiting for your part.",
     "outputs": {
-      "A_faithful": "Ananya, since our viva is at 9 AM tomorrow and we agreed to split the slides 50-50, I'm just checking in at 10:30 PM because I am still waiting for your part.",
-      "B_polish": "Ananya, it’s 10:30 PM and our viva is at 9 AM tomorrow. We agreed to split the slides evenly, but I’m still waiting for your part—please send it over ASAP so I can review it.",
-      "C_amplify": "Ananya, we promised each other we’d split these slides evenly, and our viva is at 9 AM tomorrow. It’s 10:30 PM, I’ve been sitting here in tears waiting for hours, and I am completely shattered wondering if I’m going to fail because of this.",
-      "D_hit_harder": "Ananya, it’s 10:30 PM, our viva is at 9 AM tomorrow, and I’m still sitting here with only my half done. I genuinely don't know what to do at this point."
+      "A_faithful": "Hey, just checking in. We agreed to split the project slides 50-50, and since our presentation is at 9 AM tomorrow, I'm just waiting on your part so I can review it tonight.",
+      "B_polish": "Hey, we agreed to split the project slides 50-50 and our presentation is at 9 AM tomorrow. It's 10:30 PM and I still don't have your part—please send it over ASAP so I can review and put the deck together.",
+      "C_amplify": "It’s 10:30 PM, and the presentation we promised to share equally is tomorrow at 9 AM, but I’m still sitting here completely alone, waiting for your slides. I trusted you with this, and I'm utterly exhausted, terrified of failing, and just completely broken down trying to hold this together by myself.",
+      "D_hit_harder": "Hey, it’s 10:30 the night before we present, and I’m still waiting on your half. We agreed to split this evenly, and I’m taking the fall if this isn't ready for 9 AM tomorrow. I need to know right now what's going on."
     }
   },
   {
-    "id": "IN_NEHA",
-    "chip": "Neha split bill",
-    "draft": "Hey Neha, I realized I paid the full auto and cafe bill yesterday (Rs 640). Could you GPay your half when you get a chance?",
+    "id": "EX_BILL",
+    "chip": "Split bill",
+    "draft": "Hey, I realized I paid the full cab and cafe bill yesterday (Rs 640). Could you GPay your half when you get a chance?",
     "outputs": {
-      "A_faithful": "Hey Neha, just a heads-up that I paid the full auto and cafe bill yesterday, which came to Rs 640. Could you please GPay your half when you get a chance?",
-      "B_polish": "Hey Neha, just a heads-up that I paid the auto and cafe bill yesterday—it came to Rs 640 total. Could you GPay me your half when you get a chance?",
-      "C_amplify": "Hey Neha... I hate even having to bring this up, especially after everything, but things are just so tight for me right now that every single rupee genuinely hurts. I realized I covered the whole auto and cafe bill yesterday—all Rs 640—and honestly, I'm struggling so much just to get through the week. If you could please GPay your half whenever you get a second, it would honestly mean the world to me right now.",
-      "D_hit_harder": "Hey Neha, cash is getting really tight for me right now. Could you please GPay your half of the auto and cafe bill (Rs 320) when you get a chance?"
+      "A_faithful": "Hey, I realized I paid the full cab and cafe bill yesterday, which came to Rs 640. Could you please GPay your half when you get a chance?",
+      "B_polish": "Hey, just a heads-up that I covered the cab and cafe bill yesterday (comes to Rs 320 for your half). Whenever you get a chance, could you GPay it over?",
+      "C_amplify": "Hey... I’m really sorry to have to bring this up, and I feel awful even asking, but things are so tight for me right now that every little bit hurts. I’m really struggling financially, and I desperately need that Rs 640 for my half of the cab and cafe yesterday. Could you please GPay it to me whenever you can?",
+      "D_hit_harder": "Hey, I’m really tight on cash right now and that cab and cafe bill from yesterday (Rs 640) left a pretty big dent. Could you please GPay your half today?"
     }
   },
   {
-    "id": "IN_KABIR",
-    "chip": "Kabir took earphones",
-    "draft": "Kabir, you took my earphones from my desk without asking again before my 8 AM class. Please ask before borrowing my things.",
+    "id": "EX_ROOM",
+    "chip": "Roommate took stuff",
+    "draft": "Hey, you took my earphones from my desk without asking again before my 8 AM class. Please ask before borrowing my things.",
     "outputs": {
-      "A_faithful": "Kabir, you took my earphones from my desk without asking again before my 8 AM class, and I would appreciate it if you could ask before borrowing my things.",
-      "B_polish": "Kabir, you took my earphones from my desk without asking right before my 8 AM class again. Please check with me before borrowing my things.",
-      "C_amplify": "Kabir, please... why do you keep doing this? You took my earphones right off my desk again without asking, right before my 8 AM class. It hurts so much that you just don't respect my boundaries or my things. I feel so invisible and exhausted trying to keep asking you for basic consideration in our own space. Please, just ask me before taking my things... it's all I'm asking for.",
-      "D_hit_harder": "Kabir, I was really counting on having my earphones for my 8 AM class, and finding them gone from my desk again when I'm already stressed is honestly exhausting. Please just ask me before you take my things."
+      "A_faithful": "Hey, you took my earphones from my desk without asking again right before my 8 AM class. Please ask before borrowing my things.",
+      "B_polish": "Hey, please don't take my earphones without asking, especially right before my 8 AM class. I need you to check with me before borrowing my things.",
+      "C_amplify": "Hey, you took my earphones off my desk without asking again, right before my 8 AM class. It really hurts that you keep doing this after I've asked you not to. I just feel completely ignored and disrespected in my own space, and it's honestly breaking my heart that you don't care how much it affects me. Please, I'm begging you to just start asking before you take my things.",
+      "D_hit_harder": "I really need you to stop taking my earphones off my desk without asking. Doing it right before my 8 AM class is honestly super stressful when I need them, and it just feels like a complete disregard of my boundaries. Please respect my stuff and just ask first."
     }
   },
   {
-    "id": "IN_AARAV",
-    "chip": "Left out of meetup",
-    "draft": "Aarav, I saw everyone's Instagram stories from the meetup last night and nobody mentioned it to me. Felt a bit pushed out.",
+    "id": "EX_LEFT",
+    "chip": "Left out of plan",
+    "draft": "Hey, I saw everyone's Instagram stories from the meetup last night and nobody mentioned it to me. Felt a bit pushed out.",
     "outputs": {
-      "A_faithful": "Aarav, I saw everyone's Instagram stories from the meetup last night and nobody mentioned it to me, so I felt a bit left out.",
-      "B_polish": "Aarav, seeing the stories from the meetup last night made me feel a bit left out since nobody mentioned it to me.",
-      "C_amplify": "Aarav... I saw everyone’s Instagram stories from the meetup last night. It hurts so much knowing nobody even thought to mention it to me, like I’m just easily forgotten. It really, really hurts to feel this unwanted by people I care about.",
-      "D_hit_harder": "Aarav, seeing the stories from the meetup last night hit harder than I expected. It really hurts being left out like that."
+      "A_faithful": "Hey, I saw everyone's Instagram stories from the meetup last night and nobody mentioned it to me. I felt a bit left out.",
+      "B_polish": "Hey, it looked like a lot of fun at the meetup last night. I felt a bit hurt not being included, but I’d love to catch up one-on-one soon.",
+      "C_amplify": "Seeing everyone's stories from last night hit me harder than I'd like to admit. It hurts so much being left out and realizing nobody even thought to include me.",
+      "D_hit_harder": "Seeing everyone’s stories from last night hit harder than I expected. Hurts realizing I wasn't even crossed your mind when you all got together."
     }
   }
 ];

@@ -231,7 +231,7 @@ def build_hero() -> None:
 <body>
   <div>
     <div class="leopard-top">
-      <div class="brand-w">research <em>paper</em></div>
+      <div class="brand-w">Dear <em>skin</em></div>
       <div class="sub-w">Zaveriya Salim Mulla &bull; AI &times; Human Psychology</div>
     </div>
     <div class="pill-nav">
