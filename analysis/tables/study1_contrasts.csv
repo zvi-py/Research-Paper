@@ -1,0 +1,10 @@
+metric,contrast,n_stimuli,mean_diff,ci95_lo,ci95_hi,cohens_dz,wilcoxon_p,paired_t_p,test_family,p_holm
+total_added_distortion,C_amplify - A_faithful,60,3.725,3.342,4.108,2.391,2.0827586710204624e-11,2.909876693540551e-26,Pre-specified (H1),1.0413793355102311e-10
+total_added_distortion,D_hit_harder - A_faithful,60,1.767,1.525,2.0,1.878,4.392071065151121e-11,3.598136219742309e-21,Pre-specified (H1),1.3176213195453364e-10
+added_emotional_claims,C_amplify - A_faithful,60,1.692,1.5,1.892,2.135,2.6437667534531846e-11,8.024234413804615e-24,Pre-specified (H1),1.0575067013812738e-10
+added_emotional_claims,D_hit_harder - A_faithful,60,0.525,0.4,0.658,1.034,2.622527864856082e-08,5.290071919484168e-11,Pre-specified (H1),2.622527864856082e-08
+delta_intensity_est,C_amplify - A_faithful,60,2.534,2.266,2.796,2.426,1.625724027101805e-11,1.406674729761332e-26,Pre-specified (H1),9.75434416261083e-11
+delta_intensity_est,D_hit_harder - A_faithful,60,1.068,0.891,1.241,1.521,1.005509666300196e-10,3.876037493821536e-17,Pre-specified (H1),2.011019332600392e-10
+total_added_distortion,B_polish - A_faithful,60,0.317,0.2,0.442,0.676,3.140710750115036e-05,2.3539857448556932e-06,Exploratory (H1b),
+added_emotional_claims,B_polish - A_faithful,60,0.05,0.008,0.1,0.282,0.033894853524689246,0.032704725513158235,Exploratory (H1b),
+delta_intensity_est,B_polish - A_faithful,60,0.193,0.1,0.289,0.527,0.0003753190443242486,0.00013368004847039836,Exploratory (H1b),

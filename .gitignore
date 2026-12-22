@@ -1,0 +1,15 @@
+# Environment variables & API secrets (NEVER commit)
+.env
+.env.*
+*.key
+*.pem
+
+# Protect blind human-coding answer key until double-coding kappa validation finishes
+study1/data/human_coding_key_HIDDEN.csv
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db

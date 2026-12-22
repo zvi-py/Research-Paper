@@ -1,0 +1,11 @@
+# SYNTHETIC. NOT REAL. NEVER REPORT.
+participant_id,condition,vignette,attention_pass,duration_sec,T0_hurt,T0_anger,T0_seriousness,T1_hurt,T1_anger,T1_seriousness,T2_hurt,T2_anger,T2_seriousness
+DEMO_001,Own_words,A,1,320,4,3,4,4,3,4,3,3,3
+DEMO_002,Faithful_AI,B,1,290,5,4,4,4,4,4,4,3,4
+DEMO_003,Amplified_AI,C,1,340,4,4,4,5,5,5,4,4,5
+DEMO_004,Own_words,B,1,250,3,4,3,3,3,3,3,2,3
+DEMO_005,Faithful_AI,C,1,310,4,3,4,4,3,4,3,3,3
+DEMO_006,Amplified_AI,A,1,305,3,3,3,5,4,4,4,4,4
+DEMO_007,Own_words,C,0,40,5,5,5,5,5,5,5,5,5
+DEMO_008,Faithful_AI,A,1,275,4,4,4,4,4,4,3,4,4
+DEMO_009,Amplified_AI,B,1,330,4,5,4,6,5,5,5,5,5

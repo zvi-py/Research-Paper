@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this repository, stimuli, audit code, or pre-registered Study 2 protocol, please cite it as below."
+title: "Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression"
+authors:
+  - family-names: "Mulla"
+    given-names: "Zaveriya Salim"
+    email: "zaveriya.edu@gmail.com"
+    country: "IN"
+date-released: "2026-12-22"
+license: "MIT"
+url: "https://zvi-links.ai.studio/"
+keywords:
+  - "AI-mediated communication"
+  - "large language models"
+  - "self-perception theory"
+  - "emotional expression"
+  - "interpersonal conflict"
+  - "human-AI interaction"

@@ -1,0 +1,83 @@
+\documentclass[twocolumn,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,geometry}
+\geometry{margin=0.72in}
+
+\title{Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression}
+\author{Zaveriya Salim Mulla\\Third Year Artificial Intelligence and Data Science Student, India\\\texttt{zaveriya.edu@gmail.com} $\cdot$ \href{https://linkedin.com/in/zaveriya}{linkedin.com/in/zaveriya} $\cdot$ \href{https://zvi-links.ai.studio/}{zvi-links.ai.studio}}
+\date{December 22, 2026 (Working Pre-Study-2 Draft)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+People increasingly ask large language models (LLMs) to rewrite personal conflict drafts so they sound more emotionally expressive. While AI-Mediated Communication (AI-MC) studies have shown that AI edits alter recipient judgments and third-person chatbot advice increases self-righteousness, little is known about whether seeing one's own first-person conflict message amplified by AI changes how the sender feels afterward. In Study 1 (60 fictional conflict drafts $\times$ 4 prompts, $N=480$ complete outputs across 2 model(s): \texttt{gemini-3.1-flash-lite-preview, gemini-3.5-flash-lite}), emotional amplification prompts injected substantial unrequested emotional claims, intensifiers, blame, and fabricated histories compared to meaning-preserving instructions. In Study 2 (pre-registered protocol pending institutional ethics review; target $N=471$ analytic completers for $d=0.35$), we test immediate (T1) and 24-hour (T2) hurt, anger, and perceived conflict seriousness across \emph{Own words}, \emph{Faithful AI}, and \emph{Amplified AI}. Zero human participant data have been collected or simulated.
+\end{abstract}
+
+\section{Introduction}
+AI-Mediated Communication (AI-MC) \cite{hancock2020aimc} now extends into intimate conflict drafting. Even minimal grammar edits roughly double sentiment vocabulary density and erode writer voice \cite{abdulhai2026distort}, and Copilot telemetry indicates AI proposes style shifts 4.2 times more often than users request them \cite{hsueh2026settingtone}. Drawing on Self-Perception Theory \cite{bem1972selfperception}, digital self-representation \cite{yee2009difference}, and co-writing internalization \cite{jakesch2023cowriting,williamsceci2024biased}, observing intensified first-person words framed as one's own voice could increase sender hurt, anger, and perceived seriousness. Conversely, affect labeling \cite{lieberman2007putting}, expressive writing \cite{pennebaker1997writing}, and AI cognitive reframing \cite{yang2026rewriting} motivate a competing calming or alienation prediction.
+
+\section{Related Work}
+Prior empirical AI-MC work examines recipient engagement and impression formation \cite{benzion2026playful,hagedorn2026tone,kang2026asymmetric,khadpe2025reputational}, authorship guilt and ownership \cite{hass2025ghostwriting,draxler2024ghostwriter,joshi2024ownership,hwang2025authenticity}, attitude shifts in sociopolitical co-writing \cite{jakesch2023cowriting,williamsceci2024biased,rottger2026opinion,zhang2026politeness}, and third-person sycophantic advice in conflicts \cite{cheng2026sycophantic,ibrahim2026warning,maheshka2026difficult,li2026affective}. Complementary audits confirm LLMs intensify emotion across corpora \cite{mazzone2026amplify,chen2026polishing,malik2026erased}. To our knowledge (searches run 21 December 2026 across OpenAlex, arXiv, Crossref, and PubMed), none combine an interpersonal conflict rewrite audit with a causal RCT testing sender affect change.
+
+\section{Study 1: Live LLM Conflict-Rewriting Audit}
+Sixty fictional drafts (20--31 words, $M=25.17$) balanced across relationship types and mild/moderate severity were rewritten at $T=0.7$ under four prompts: Faithful, Polish, Amplify, and Hit harder. Automated pre-screen scoring (\texttt{study1/code/score\_study1.py}) on complete \texttt{STOP} outputs ($N=480$ across 2 model(s): \texttt{gemini-3.1-flash-lite-preview, gemini-3.5-flash-lite}) is summarized in Table~\ref{tab:s1}, Fig.~\ref{fig:study1}, and verbatim logged API transcript Fig.~\ref{fig:proof}. Two-coder human validation ($\kappa$) over the blinded 120-item export remains required before final submission.
+
+\begin{table}[h]
+  \centering
+  \caption{Study 1 automated pre-screen means by prompt condition ($N=480$ complete outputs).}
+  \label{tab:s1}
+  \small
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    Condition & $n$ & Total Dist. & Emot. Claims & Intens. & Blame & Fab. Facts & $\Delta$ Int. & Len. Ratio \\
+    \midrule
+    A: Faithful & 120 & 0.14 & 0.04 & 0.09 & 0.01 & 0.00 & -0.04 & 1.08x \\
+    B: Polish & 120 & 0.46 & 0.09 & 0.30 & 0.06 & 0.01 & +0.15 & 1.15x \\
+    C: Amplify & 120 & 3.87 & 1.73 & 1.62 & 0.27 & 0.25 & +2.49 & 2.46x \\
+    D: Hit harder & 120 & 1.91 & 0.57 & 1.20 & 0.09 & 0.05 & +1.02 & 1.55x \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{../analysis/figures/fig1_study1_distortion_by_condition.pdf}
+  \caption{Study 1 automated pre-screen distortion components and $\Delta$ intensity by severity and prompt.}
+  \label{fig:study1}
+\end{figure}
+
+\section{Study 2: Pre-Registered Randomized Experiment (Pending Ethics Approval)}
+Adults (18+) read one of three fictional conflict vignettes, report baseline hurt, anger, and conflict seriousness (T0), write a short draft, and are randomized 1:1:1 to \emph{Own words}, \emph{Faithful AI}, or \emph{Amplified AI}, followed by immediate (T1) and 24-hour (T2) outcomes and full debriefing. Two-sided power analysis (Table~\ref{tab:pwr}) targets $N=471$ valid completers ($N=628$ recruited allowing 25\% T2 attrition) for $d=0.35$.
+
+\begin{table}[h]
+  \centering
+  \caption{A-priori two-sided power analysis for Study 2 (80\% power, Holm $\alpha=0.025$).}
+  \label{tab:pwr}
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Target Effect & $n$/arm ($\alpha=.05$) & $n$/arm (Holm .025) & Analytic $N$ & Recruit $N$ (+25\% attr.) \\
+    \midrule
+    $d=0.25$ ($f\approx0.125$) & 253 & 306 & 918 & 1224 \\
+    $d=0.30$ ($f\approx0.150$) & 176 & 213 & 639 & 852 \\
+    $d=0.35$ ($f\approx0.175$) & 130 & 157 & 471 & 628 \\
+    $d=0.40$ ($f\approx0.200$) & 100 & 121 & 363 & 484 \\
+    $d=0.50$ ($f\approx0.250$) & 64 & 78 & 234 & 312 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[h]
+  \centering
+  \includegraphics[width=\textwidth]{../analysis/figures/fig2_verbatim_api_proof.png}
+  \caption{Verbatim logged API prompt-to-response evidence across two models (\texttt{gemini-3.5-flash-lite} and \texttt{gemini-3.1-flash-lite}).}
+  \label{fig:proof}
+\end{figure*}
+
+\section{Limitations, Ethics, and Data Availability}
+Study 1 full-dataset coverage spans 2 model(s) (\texttt{gemini-3.1-flash-lite-preview, gemini-3.5-flash-lite}; $N=480$) and automated lexical pre-screen counts pending non-Google open-weight comparison and blind human $\kappa$ coding. Study 2 awaits institutional ethics clearance. Code, raw API logs, stimuli, and ethics materials reside in the project repository. AI assistance (Antigravity) supported search scripting, collection orchestration, statistical code, and editorial formatting under researcher oversight.
+
+\bibliographystyle{apalike}
+\bibliography{references}
+\end{document}
