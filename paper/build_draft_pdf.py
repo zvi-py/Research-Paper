@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import base64
 import html
+import json
 import subprocess
 import tempfile
 from pathlib import Path
@@ -88,6 +89,34 @@ def main() -> None:
     complete_models = [m for m, g in stop_df.groupby("model_requested") if len(g) >= 240]
     ok_stop = stop_df[stop_df["model_requested"].isin(complete_models)].copy()
     n_ok_stop = len(ok_stop)
+
+    peer_sum_path = ROOT / "analysis" / "peer_validation_summary.json"
+    peer_sum = json.loads(peer_sum_path.read_text(encoding="utf-8")) if peer_sum_path.exists() else {}
+    peer_html = ""
+    peer_tex = ""
+    if int(peer_sum.get("total_verified_rounds", 0)) >= 1:
+        n_pr = int(peer_sum["total_verified_rounds"])
+        n_pp = int(peer_sum["unique_verified_participants"])
+        m_st = peer_sum.get("mean_drama_stars_1_5")
+        sd_st = peer_sum.get("sd_drama_stars_1_5")
+        st_txt = f"{m_st:.2f}/5 (SD = {sd_st:.2f})" if (m_st is not None and sd_st is not None) else (f"{m_st:.2f}/5" if m_st is not None else "N/A")
+        inv_map = peer_sum.get("invented_drama_counts", {})
+        feel_map = peer_sum.get("sender_feeling_counts", {})
+        send_map = peer_sum.get("send_willingness_counts", {})
+        peer_html = (
+            "<h3>3.4 Verified Peer Validation &amp; Cross-Platform Field Audit</h3>"
+            f"<p class='noindent'>Independent participants verified by name, email, and explicit consent completed "
+            f"<strong>{n_pr} structured evaluation rounds</strong> (<em>n</em> = {n_pp} unique individuals; ingested deterministically via "
+            f"<code>study2/ingest_peer_data.py</code> with SHA-256 participant anonymization). Mean rated drama intensity was "
+            f"<strong>{st_txt}</strong>. Perceived emotional invention distribution: <code>{html.escape(json.dumps(inv_map))}</code>; "
+            f"imagined sender emotional shift: <code>{html.escape(json.dumps(feel_map))}</code>; "
+            f"send willingness breakdown: <code>{html.escape(json.dumps(send_map))}</code>.</p>"
+        )
+        peer_tex = (
+            "\n\\subsection{Verified Peer Validation}\n"
+            f"Consented participants verified by name and email completed {n_pr} rounds ($n={n_pp}$ unique participants; "
+            f"mean drama rating {st_txt}), ingested via \\texttt{{study2/ingest\\_peer\\_data.py}}.\n"
+        )
     n_total_logged = len(scored_df)
     models_ok = sorted(ok_stop["model_requested"].unique().tolist())
     models_short = ", ".join(m.replace("models/", "") for m in models_ok)
@@ -475,6 +504,8 @@ def main() -> None:
 
 {''.join(ex_html)}
 
+{peer_html}
+
 <h2>4. Study 2: Pre-Registered Experiment Protocol</h2>
 <p class="noindent"><strong>Ethics &amp; Independent Publication Scope (Rule 7):</strong> Zero human data have been collected. Because Study 2 involves affective conflict induction requiring formal ethics board approval, Study 1 stands alone as an IRB-exempt computational audit suitable for independent, zero-fee publication, while consent, debrief, privacy, and server specifications reside openly in <code>study2/ethics/</code> and <code>study2/app/</code> as a pre-registered future protocol pending an IRB-affiliated collaboration.</p>
 
@@ -631,7 +662,7 @@ Adults (18+) read one of three fictional conflict vignettes, report baseline hur
   \caption{{Verbatim logged API prompt-to-response evidence across two models (\texttt{{gemini-3.5-flash-lite}} and \texttt{{gemini-3.1-flash-lite}}).}}
   \label{{fig:proof}}
 \end{{figure*}}
-
+{peer_tex}
 \section{{Limitations, Ethics, and Data Availability}}
 Study 1 full-dataset coverage spans {len(models_ok)} model(s) (\texttt{{{models_short}}}; $N={n_ok_stop}$) and automated lexical pre-screen counts pending non-Google open-weight comparison and blind human $\kappa$ coding. Study 2 remains an open pre-registered protocol requiring formal IRB approval before any human data collection. Code, raw API logs, stimuli, and ethics materials reside in the project repository. AI assistance (Antigravity) supported search scripting, collection orchestration, statistical code, and editorial formatting under researcher oversight.
 

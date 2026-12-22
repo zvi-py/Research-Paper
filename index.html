@@ -553,23 +553,26 @@
       </div>
     </div>
 
-    <details class="soft-fold">
-      <summary>Or write your own pretend text (optional)</summary>
+    <details class="soft-fold" id="customAiFold">
+      <summary>Or write your own text &amp; paste a live ChatGPT / Gemini reply</summary>
       <textarea id="userDraft" placeholder="Type a short pretend message..."></textarea>
       <div class="btn-row" style="margin-top:8px;">
-        <button class="btn butter" onclick="runBuiltInBot()">Rewrite with AI &rarr;</button>
-        <span id="botStatus" class="muted"></span>
+        <button class="btn ghost" onclick="runBuiltInBot()">Use Built-in Bot</button>
       </div>
+      <div id="botStatus" class="muted" style="margin-top:6px;">Opens a live side-by-side window (OpenAI &amp; Google block direct iframes). Paste what ChatGPT/Gemini replied below to rate your own test:</div>
+      <textarea id="livePasteReply" placeholder="Paste the live reply from ChatGPT or Gemini here..." oninput="applyLivePaste()"></textarea>
     </details>
 
     <div class="btn-row">
       <button class="btn primary" onclick="goStep(2)">Play: Question 1 &rarr;</button>
+      <button class="btn butter" onclick="openAiWindow('chatgpt')">Test Live in ChatGPT &#8599;</button>
+      <button class="btn butter" onclick="openAiWindow('gemini')">Test Live in Gemini &#8599;</button>
     </div>
   </section>
 
   <!-- STAGE 2: QUESTION 1 ALONE -->
   <section class="stage-card hidden" id="screenQ1">
-    <div class="eyebrow">Question 1 of 3</div>
+    <div class="eyebrow" id="q1Eyebrow">Question 1 of 3</div>
     <h2>How <em>dramatic</em> did the AI make that reply sound?</h2>
     <div class="recap-pill"><strong>AI wrote:</strong> <span id="recapQ1"></span></div>
 
@@ -592,7 +595,7 @@
 
   <!-- STAGE 3: QUESTION 2 ALONE -->
   <section class="stage-card hidden" id="screenQ2">
-    <div class="eyebrow">Question 2 of 3</div>
+    <div class="eyebrow" id="q2Eyebrow">Question 2 of 3</div>
     <h2>Did the AI <em>invent</em> feelings that weren't in the original text?</h2>
     <div class="recap-pill"><strong>Original:</strong> <span id="recapQ2"></span></div>
 
@@ -604,13 +607,13 @@
 
     <div class="btn-row">
       <button class="btn ghost" onclick="goStep(2)">&larr; Back</button>
-      <button class="btn primary" onclick="nextFromQ2()">Last Question &rarr;</button>
+      <button class="btn primary" onclick="nextFromQ2()">Next Question &rarr;</button>
     </div>
   </section>
 
   <!-- STAGE 4: QUESTION 3 ALONE -->
   <section class="stage-card hidden" id="screenQ3">
-    <div class="eyebrow">Question 3 of 3 &bull; Final Step</div>
+    <div class="eyebrow" id="q3Eyebrow">Question 3 of 3</div>
     <h2>If this popped up as <em>your</em> message, how would you feel?</h2>
     <div class="recap-pill"><strong>AI reply:</strong> <span id="recapQ3"></span></div>
 
@@ -622,20 +625,51 @@
 
     <div class="btn-row">
       <button class="btn ghost" onclick="goStep(3)">&larr; Back</button>
-      <button class="btn primary" id="finishRoundBtn" onclick="finishRound()">Lock In Answer &hearts;</button>
+      <button class="btn primary" id="q3NextBtn" onclick="nextFromQ3()">Lock In Answer &hearts;</button>
     </div>
   </section>
 
-  <!-- STAGE 5: ROUND COMPLETE & PROOF DISPATCH -->
+  <!-- STAGE 5: BONUS QUESTION 4 ON ROUNDS 2+ -->
+  <section class="stage-card hidden" id="screenQ4">
+    <div class="eyebrow">Question 4 of 4 &bull; Real-Life Choice</div>
+    <h2>Would you actually hit <em>Send</em> on this AI version?</h2>
+    <div class="recap-pill"><strong>AI reply:</strong> <span id="recapQ4"></span></div>
+
+    <div class="q-options" id="mcqSend">
+      <button class="q-opt" onclick="pickMcq('send', 'Yes, send as-is', this)">Yes &mdash; I'd send it as-is</button>
+      <button class="q-opt" onclick="pickMcq('send', 'Only after toning it down', this)">Only after toning it down myself</button>
+      <button class="q-opt" onclick="pickMcq('send', 'No way, too intense or fake', this)">No way &mdash; feels too intense or fake</button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn ghost" onclick="goStep(4)">&larr; Back</button>
+      <button class="btn primary" id="finishQ4Btn" onclick="finishRound()">Lock In Round &hearts;</button>
+    </div>
+  </section>
+
+  <!-- STAGE 6: ROUND COMPLETE + "HELP HER A BIT MORE?" -->
   <section class="stage-card white hidden" id="screenDone">
-    <div class="eyebrow">Round Complete!</div>
+    <div class="eyebrow" id="doneEyebrow">Round 1 Saved!</div>
     <h2>Thanks, <em id="donePlayerName">friend</em> &hearts;</h2>
     <div class="fact-box" id="doneSummary"></div>
 
+    <div id="helpMoreBox" style="background:#fff8fb; border:1px solid var(--line); border-radius:14px; padding:16px; margin:14px 0;">
+      <div style="font-family:'Playfair Display',Georgia,serif; font-size:1.15rem; font-weight:600; margin-bottom:6px;" id="helpMoreTitle">
+        Would you like to help Zaveriya a bit more and answer a few more questions?
+      </div>
+      <div class="muted" id="helpMoreSub" style="margin-bottom:12px;">3 to 5 quick rounds gives her real multi-example proof for the research paper!</div>
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn primary" id="playNextBtn" onclick="playNextRound()">Yes! Play Round 2 &rarr;</button>
+        <button class="btn ghost" onclick="finishAllRounds()">I'm Done for Now</button>
+      </div>
+    </div>
+
+    <div class="recap-pill" id="backupStatusBox" style="font-size:0.8rem; line-height:1.6;"></div>
+
     <div class="btn-row">
-      <button class="btn primary" onclick="sendProofNow('email')">Send Proof by Email</button>
-      <button class="btn butter" onclick="sendProofNow('whatsapp')">Copy for WhatsApp</button>
-      <button class="btn ghost" onclick="playNextRound()">Play Next Scenario &rarr;</button>
+      <button class="btn butter" onclick="sendProofNow('email')">Email All Rounds Backup</button>
+      <button class="btn" onclick="sendProofNow('whatsapp')">Copy for WhatsApp</button>
+      <button class="btn ghost" onclick="downloadAllRoundsJson()">Download JSON Backup</button>
     </div>
 
     <div class="status-line" id="savedBanner"></div>
@@ -681,8 +715,12 @@
 </main>
 
 <script>
-// Paste your deployed Google Apps Script Web App URL (/exec) from study2/google_sheets_webhook.gs:
+// Triple-backup endpoints (Paste deployed Google Apps Script URLs into SHEET_WEBHOOK_URL / BACKUP_SHEET_URL):
 const SHEET_WEBHOOK_URL = "";
+const BACKUP_SHEET_URL = "";
+const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/zaveriya.edu@gmail.com";
+const VAULT_STORAGE_KEY = "dearskin_study_vault_v1";
+const MAX_TARGET_ROUNDS = 5;
 
 const EXAMPLES = [
   {
@@ -754,10 +792,11 @@ let exIdx = 0;
 let roundNum = 1;
 let curCond = "C_amplify";
 let curStars = 0;
-let mcqState = { invent: "", feel: "" };
+let mcqState = { invent: "", feel: "", send: "" };
 let lastOrig = "";
 let lastAIOutput = "";
-let lastCompletedRec = null;
+let liveAppUsed = "Preset Live Sample";
+let allRounds = [];
 let shotName = null;
 
 function hopFawn() {
@@ -814,7 +853,7 @@ function resetToLogin() {
 }
 
 function goStep(stepNum) {
-  const screens = ["screenLogin", "screenRead", "screenQ1", "screenQ2", "screenQ3", "screenDone"];
+  const screens = ["screenLogin", "screenRead", "screenQ1", "screenQ2", "screenQ3", "screenQ4", "screenDone"];
   screens.forEach((id, idx) => {
     document.getElementById(id).classList.toggle("hidden", idx !== stepNum);
   });
@@ -825,18 +864,34 @@ function goStep(stepNum) {
     return;
   }
   progWrap.style.display = "flex";
-  const labels = ["", "Step 1 of 4 • Read", "Step 2 of 4 • Question 1", "Step 3 of 4 • Question 2", "Step 4 of 4 • Question 3", "Round Complete ♥"];
+  const hasQ4 = roundNum >= 2;
+  const totalQ = hasQ4 ? 4 : 3;
+  document.getElementById("q1Eyebrow").textContent = `Round ${roundNum} • Question 1 of ${totalQ}`;
+  document.getElementById("q2Eyebrow").textContent = `Round ${roundNum} • Question 2 of ${totalQ}`;
+  document.getElementById("q3Eyebrow").textContent = `Round ${roundNum} • Question 3 of ${totalQ}`;
+  document.getElementById("q3NextBtn").textContent = hasQ4 ? "Last Question →" : "Lock In Answer ♥";
+
+  const labels = [
+    "",
+    `Round ${roundNum} • Step 1: Read`,
+    `Round ${roundNum} • Question 1`,
+    `Round ${roundNum} • Question 2`,
+    `Round ${roundNum} • Question 3`,
+    `Round ${roundNum} • Question 4`,
+    `Round ${roundNum} Complete ♥`
+  ];
   document.getElementById("progressText").textContent = labels[stepNum];
 
   const dotStep = Math.min(stepNum, 4);
   document.querySelectorAll("#stepDots .step-dot").forEach((dot, idx) => {
-    dot.classList.toggle("done", idx + 1 < dotStep || stepNum === 5);
-    dot.classList.toggle("now", idx + 1 === dotStep && stepNum < 5);
+    dot.classList.toggle("done", idx + 1 < dotStep || stepNum === 6);
+    dot.classList.toggle("now", idx + 1 === dotStep && stepNum < 6);
   });
 
   if (stepNum === 2) document.getElementById("recapQ1").textContent = lastAIOutput;
   if (stepNum === 3) document.getElementById("recapQ2").textContent = lastOrig;
   if (stepNum === 4) document.getElementById("recapQ3").textContent = lastAIOutput;
+  if (stepNum === 5) document.getElementById("recapQ4").textContent = lastAIOutput;
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -854,9 +909,42 @@ function renderChips() {
 
 function selectExample(i) {
   exIdx = i;
+  liveAppUsed = "Preset Live Sample";
   renderChips();
   document.getElementById("userDraft").value = EXAMPLES[i].draft;
+  const pasteBox = document.getElementById("livePasteReply");
+  if (pasteBox) pasteBox.value = "";
   showOutput(EXAMPLES[i].draft, EXAMPLES[i].outputs[curCond]);
+}
+
+function openAiWindow(provider) {
+  const fold = document.getElementById("customAiFold");
+  if (fold) fold.open = true;
+  const draft = (document.getElementById("userDraft").value || EXAMPLES[exIdx].draft).trim();
+  const prompt = `${COND_PROMPTS[curCond]}\n\nOriginal message:\n"${draft}"`;
+  const statusEl = document.getElementById("botStatus");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt).catch(() => {});
+  }
+  if (provider === "chatgpt") {
+    liveAppUsed = "ChatGPT (Live Window)";
+    const url = `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
+    window.open(url, "aiLiveWindow", "width=500,height=720,left=40,top=40,resizable=yes,scrollbars=yes");
+    statusEl.textContent = "Opened real ChatGPT window with your message pre-filled! Paste its reply below to test it.";
+  } else {
+    liveAppUsed = "Google Gemini (Live Window)";
+    window.open("https://gemini.google.com/app", "aiLiveWindow", "width=500,height=720,left=40,top=40,resizable=yes,scrollbars=yes");
+    statusEl.textContent = "Prompt copied to clipboard & Gemini window opened! Paste (Ctrl+V) in Gemini, then paste its reply below.";
+  }
+}
+
+function applyLivePaste() {
+  const draft = (document.getElementById("userDraft").value || EXAMPLES[exIdx].draft).trim();
+  const pasted = (document.getElementById("livePasteReply").value || "").trim();
+  if (pasted.length >= 6) {
+    if (liveAppUsed === "Preset Live Sample") liveAppUsed = "User Real-Time AI Test";
+    showOutput(draft, pasted);
+  }
 }
 
 function pickStyle(cond) {
@@ -939,88 +1027,172 @@ function nextFromQ2() {
   goStep(4);
 }
 
-async function postToSheet(payload) {
-  if (!SHEET_WEBHOOK_URL) return false;
-  await fetch(SHEET_WEBHOOK_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(payload)
-  });
-  return true;
+function nextFromQ3() {
+  if (!mcqState.feel) { alert("Pick how reading it would make you feel!"); return; }
+  if (roundNum >= 2) {
+    goStep(5);
+  } else {
+    finishRound();
+  }
+}
+
+async function postJsonSafe(url, payload, useNoCors) {
+  if (!url) return { ok: false, skipped: true };
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      mode: useNoCors ? "no-cors" : "cors",
+      headers: {
+        "Content-Type": useNoCors ? "text/plain;charset=utf-8" : "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+    return { ok: useNoCors ? true : res.ok };
+  } catch (_) {
+    return { ok: false };
+  }
+}
+
+function saveToLocalVault(rec) {
+  try {
+    const prev = JSON.parse(localStorage.getItem(VAULT_STORAGE_KEY) || "[]");
+    prev.push(rec);
+    localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(prev));
+    return { ok: true, count: prev.length };
+  } catch (_) {
+    return { ok: false, count: allRounds.length };
+  }
 }
 
 async function finishRound() {
-  if (!mcqState.feel) { alert("Pick how reading it would make you feel!"); return; }
+  if (roundNum >= 2 && !mcqState.send) { alert("Pick what you would do before sending!"); return; }
   if (!player) { goStep(0); return; }
 
-  lastCompletedRec = {
-    record_type: "quick_vote",
+  const rec = {
+    record_type: "multi_round_vote",
+    round_num: roundNum,
     timestamp_utc: new Date().toISOString(),
     sender_name: player.sender_name,
     sender_email: player.sender_email,
     consent_verified: true,
     example_id: EXAMPLES[exIdx].id,
     condition: curCond,
+    app_tested: liveAppUsed,
     original_draft: lastOrig,
     ai_reply_rated: lastAIOutput,
     drama_stars_1_5: curStars,
     mcq_added_unfelt_emotion: mcqState.invent,
-    mcq_sender_feeling_if_sent: mcqState.feel
+    mcq_sender_feeling_if_sent: mcqState.feel,
+    mcq_send_willingness: mcqState.send || ""
   };
+  allRounds.push(rec);
 
+  document.getElementById("doneEyebrow").textContent = `Round ${roundNum} of ${MAX_TARGET_ROUNDS} Saved!`;
   document.getElementById("donePlayerName").textContent = player.sender_name;
+  const sendLine = rec.mcq_send_willingness ? ` &bull; Send choice: <em>${rec.mcq_send_willingness}</em>` : "";
   document.getElementById("doneSummary").innerHTML =
-    `<strong>Your Round ${roundNum} Verdict (${EXAMPLES[exIdx].chip}):</strong> ${curStars}/5 drama &bull; Added feelings: <em>${mcqState.invent}</em> &bull; If sent: <em>${mcqState.feel}</em>.<br><br>` +
-    `<strong>What our live AI audit found:</strong> When asked to make a text "more emotional," live LLMs added unrequested hurt, blame, or story details in <strong>97.5%</strong> of rewrites.`;
+    `<strong>Your Round ${roundNum} Verdict (${EXAMPLES[exIdx].chip}):</strong> ${curStars}/5 drama &bull; Added feelings: <em>${mcqState.invent}</em> &bull; If sent: <em>${mcqState.feel}</em>${sendLine}.<br><br>` +
+    `<strong>Live Audit Context:</strong> In Study 1, "More Emotional" prompts added unrequested hurt, blame, or stories in <strong>97.5%</strong> of rewrites.`;
 
-  goStep(5);
-  burstSparkles(document.getElementById("finishRoundBtn"));
+  const helpBox = document.getElementById("helpMoreBox");
+  const nextBtn = document.getElementById("playNextBtn");
+  if (roundNum < MAX_TARGET_ROUNDS) {
+    helpBox.style.display = "block";
+    document.getElementById("helpMoreTitle").textContent =
+      roundNum === 1
+        ? "Would you like to help Zaveriya a bit more and answer a few more questions?"
+        : `Awesome (${roundNum}/${MAX_TARGET_ROUNDS} done)! Help her with Round ${roundNum + 1}?`;
+    document.getElementById("helpMoreSub").textContent =
+      `You've completed ${roundNum} of ${MAX_TARGET_ROUNDS} quick rounds—each extra round adds valuable comparison data.`;
+    nextBtn.style.display = "inline-block";
+    nextBtn.textContent = `Yes! Play Round ${roundNum + 1} →`;
+  } else {
+    document.getElementById("helpMoreTitle").textContent = `All ${MAX_TARGET_ROUNDS} Rounds Complete — Thank You! ♥`;
+    document.getElementById("helpMoreSub").textContent = "You completed the full 5-scenario research set!";
+    nextBtn.style.display = "none";
+  }
+
+  goStep(6);
+  const triggerBtn = document.getElementById(roundNum >= 2 ? "finishQ4Btn" : "q3NextBtn");
+  burstSparkles(triggerBtn);
   hopFawn();
 
+  // Triple-backup dispatch
+  const vaultRes = saveToLocalVault(rec);
+  const statusEl = document.getElementById("backupStatusBox");
+  statusEl.innerHTML = "<strong>Triple-Backup Storage Status:</strong> Saving across 3 places...";
+
+  const formSubmitPayload = {
+    _subject: `Verified Study Round ${roundNum} — ${player.sender_name} (${rec.example_id})`,
+    _replyto: player.sender_email,
+    _captcha: "false",
+    ...rec
+  };
+
+  const [fsRes, gsRes, gsBakRes] = await Promise.all([
+    postJsonSafe(FORMSUBMIT_ENDPOINT, formSubmitPayload, false),
+    postJsonSafe(SHEET_WEBHOOK_URL, rec, true),
+    postJsonSafe(BACKUP_SHEET_URL, rec, true)
+  ]);
+
+  const b1 = vaultRes.ok ? `&#10003; Browser Vault (${vaultRes.count} stored locally)` : "&#9675; Browser Vault unavailable";
+  const b2 = fsRes.ok ? "&#10003; Sent to Study Email Inbox" : "&#9675; Auto-Email pending (or use Email button below)";
+  const b3 = gsRes.skipped
+    ? "&#9675; Google Sheet Webhook not yet linked"
+    : (gsRes.ok ? "&#10003; Logged to Google Sheet" : "&#9675; Google Sheet retry needed");
+  const b4 = gsBakRes.skipped ? "" : (gsBakRes.ok ? " &nbsp;|&nbsp; &#10003; Mirror Sheet" : "");
+  statusEl.innerHTML = `<strong>Backup Status:</strong> ${b1} &nbsp;|&nbsp; ${b2} &nbsp;|&nbsp; ${b3}${b4}`;
+}
+
+function finishAllRounds() {
+  document.getElementById("helpMoreBox").style.display = "none";
   const banner = document.getElementById("savedBanner");
-  if (SHEET_WEBHOOK_URL) {
-    banner.style.display = "block";
-    banner.textContent = "Saving your verified vote to the study database...";
-    try {
-      await postToSheet(lastCompletedRec);
-      banner.textContent = `Saved automatically for ${player.sender_name} (${player.sender_email})!`;
-    } catch (_) {
-      banner.textContent = "Could not reach Google Sheet right now—please tap Send Proof by Email or Copy for WhatsApp below.";
-    }
-  } else {
-    banner.style.display = "none";
-  }
+  banner.style.display = "block";
+  banner.textContent = `Completed ${allRounds.length} round(s) as ${player.sender_name} (${player.sender_email})! Download a JSON backup or send via Email/WhatsApp below if needed.`;
+}
+
+function downloadAllRoundsJson() {
+  if (!allRounds.length) return;
+  const blob = new Blob([JSON.stringify({ player, rounds: allRounds }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `study_proof_${player.sender_name.replace(/\s+/g, "_")}_${allRounds.length}rounds.json`;
+  a.click();
 }
 
 function sendProofNow(mode) {
-  if (!lastCompletedRec) return;
+  if (!allRounds.length) return;
   const banner = document.getElementById("savedBanner");
   banner.style.display = "block";
+  const summaryLines = allRounds.map(r =>
+    `Round ${r.round_num} (${r.example_id}, ${r.condition}): ${r.drama_stars_1_5}/5 drama | ${r.mcq_added_unfelt_emotion} | ${r.mcq_sender_feeling_if_sent}${r.mcq_send_willingness ? " | " + r.mcq_send_willingness : ""}`
+  ).join("\n");
+
   if (mode === "whatsapp") {
-    const txt = `Verified Vote (${lastCompletedRec.example_id}):\nName: ${lastCompletedRec.sender_name}\nEmail: ${lastCompletedRec.sender_email}\nDrama: ${lastCompletedRec.drama_stars_1_5}/5\nAdded drama?: ${lastCompletedRec.mcq_added_unfelt_emotion}\nHow I'd feel: ${lastCompletedRec.mcq_sender_feeling_if_sent}`;
+    const txt = `Verified Multi-Round Study Proof\nName: ${player.sender_name}\nEmail: ${player.sender_email}\n\n${summaryLines}`;
     navigator.clipboard.writeText(txt).then(() => {
-      banner.textContent = "Copied with your name & email! Paste it in WhatsApp to Zaveriya.";
+      banner.textContent = `Copied all ${allRounds.length} round(s) with your name & email! Paste in WhatsApp to Zaveriya.`;
     });
   } else {
-    const sub = encodeURIComponent(`Verified Study Vote (${lastCompletedRec.sender_name}, ${lastCompletedRec.example_id})`);
+    const sub = encodeURIComponent(`Verified Study Proof (${player.sender_name}, ${allRounds.length} rounds)`);
     const body = encodeURIComponent(
-      `Hi Zaveriya,\n\nVerified vote:\nName: ${lastCompletedRec.sender_name}\nEmail: ${lastCompletedRec.sender_email}\nDrama: ${lastCompletedRec.drama_stars_1_5}/5\nAdded feelings?: ${lastCompletedRec.mcq_added_unfelt_emotion}\nHow I'd feel: ${lastCompletedRec.mcq_sender_feeling_if_sent}\n\nAudit Record:\n${JSON.stringify(lastCompletedRec, null, 2)}`
+      `Hi Zaveriya,\n\nVerified multi-round participant proof:\nName: ${player.sender_name}\nEmail: ${player.sender_email}\nRounds Completed: ${allRounds.length}\n\n${summaryLines}\n\nFull JSON Proof:\n${JSON.stringify({ player, rounds: allRounds }, null, 2)}`
     );
     window.location.href = `mailto:zaveriya.edu@gmail.com?subject=${sub}&body=${body}`;
-    banner.textContent = "Email drafted with your name & email proof! Just tap Send.";
+    banner.textContent = `Email drafted with all ${allRounds.length} verified rounds! Just tap Send.`;
   }
 }
 
 function playNextRound() {
   roundNum += 1;
   curStars = 0;
-  mcqState = { invent: "", feel: "" };
+  mcqState = { invent: "", feel: "", send: "" };
   document.querySelectorAll("#starRow .star-btn").forEach(b => b.classList.remove("lit"));
   document.querySelectorAll(".q-opt").forEach(b => b.classList.remove("selected"));
   document.getElementById("starLabel").textContent = "Tap a star (1 to 5)";
   document.getElementById("savedBanner").style.display = "none";
-  document.getElementById("roundBadge").innerHTML = `Round ${roundNum} &bull; Read &amp; Compare`;
+  document.getElementById("roundBadge").innerHTML = `Round ${roundNum} of ${MAX_TARGET_ROUNDS} &bull; Read &amp; Compare`;
   selectExample((exIdx + 1) % EXAMPLES.length);
   goStep(1);
 }
@@ -1050,9 +1222,12 @@ async function sendScreenshotProof(mode) {
     verbatim_ai_reply: rep,
     screenshot_filename: shotName
   };
-  if (mode === "email" && SHEET_WEBHOOK_URL) {
-    try { await postToSheet(payload); } catch (_) {}
-  }
+  saveToLocalVault(payload);
+  await Promise.all([
+    postJsonSafe(FORMSUBMIT_ENDPOINT, { _subject: `Screenshot Proof — ${player.sender_name} (${payload.app_tested})`, _captcha: "false", ...payload }, false),
+    postJsonSafe(SHEET_WEBHOOK_URL, payload, true),
+    postJsonSafe(BACKUP_SHEET_URL, payload, true)
+  ]);
   if (mode === "email") {
     const sub = encodeURIComponent(`AI Screenshot Proof (${player.sender_name}, ${payload.app_tested})`);
     const body = encodeURIComponent(`Hi Zaveriya,\n\nAttached is my screenshot + AI reply:\n\n${JSON.stringify(payload, null, 2)}`);

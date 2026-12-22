@@ -4,8 +4,10 @@
 *.key
 *.pem
 
-# Protect blind human-coding answer key until double-coding kappa validation finishes
+# Protect blind human-coding answer key & private participant proof ledgers
 study1/data/human_coding_key_HIDDEN.csv
+logs/private_participant_proofs.csv
+study2/inbox_exports/
 
 # Python / OS artifacts
 __pycache__/

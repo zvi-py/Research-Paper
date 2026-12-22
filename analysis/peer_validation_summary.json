@@ -1,0 +1,6 @@
+{
+  "status": "awaiting_real_peer_submissions",
+  "total_verified_rounds": 0,
+  "unique_verified_participants": 0,
+  "note": "Place exported CSV/JSON responses into study2/inbox_exports/ and re-run this script."
+}
