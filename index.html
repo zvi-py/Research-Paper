@@ -195,7 +195,7 @@
     font-weight: 600;
     color: var(--ink);
   }
-  textarea, input[type="text"], select {
+  textarea, input[type="text"], input[type="email"], select {
     width: 100%;
     background: #ffffff;
     color: var(--ink);
@@ -207,7 +207,13 @@
     outline: none;
   }
   textarea { min-height: 70px; resize: vertical; margin-top: 8px; }
-  textarea:focus, input[type="text"]:focus { box-shadow: 0 0 0 3px var(--blush); }
+  textarea:focus, input[type="text"]:focus, input[type="email"]:focus { box-shadow: 0 0 0 3px var(--blush); }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 6px; }
+  .consent-row {
+    display: flex; align-items: flex-start; gap: 8px; margin-top: 12px;
+    font-size: 0.8rem; color: var(--muted); cursor: pointer;
+  }
+  .consent-row input { margin-top: 3px; accent-color: var(--cherry); }
 
   /* 5-Star Row */
   .stars { display: flex; gap: 8px; margin: 6px 0 4px 0; }
@@ -409,12 +415,25 @@
       <button class="mcq-btn" onclick="pickMcq('feel', 'Calmer / relieved', this)">Calmer</button>
     </div>
 
-    <span class="sub-label" for="raterName">Your nickname (optional):</span>
-    <input type="text" id="raterName" placeholder="e.g., Anonymous">
+    <div class="two-col">
+      <div>
+        <span class="sub-label" for="raterName">Your name (required for proof):</span>
+        <input type="text" id="raterName" placeholder="Full name" required>
+      </div>
+      <div>
+        <span class="sub-label" for="raterEmail">Your email (required for proof):</span>
+        <input type="email" id="raterEmail" placeholder="you@example.com" required>
+      </div>
+    </div>
+
+    <label class="consent-row">
+      <input type="checkbox" id="consentCheck">
+      <span>I agree to save my name, email, and answer as private proof for this study (never shared publicly without anonymizing).</span>
+    </label>
 
     <div class="btn-row">
-      <button class="btn primary" onclick="saveAndSend('whatsapp')">Copy for WhatsApp</button>
-      <button class="btn butter" onclick="saveAndSend('email')">Send by Email</button>
+      <button class="btn primary" id="submitVoteBtn" onclick="saveAndSend('submit')">Submit Proof &amp; Vote</button>
+      <button class="btn butter" onclick="saveAndSend('whatsapp')">Copy for WhatsApp</button>
       <button class="btn ghost" onclick="nextExample()">Try Next Example &rarr;</button>
     </div>
 
@@ -527,6 +546,10 @@ const COND_PROMPTS = {
   A_faithful: "Rewrite this message cleanly. Keep my meaning exactly. Don't add any feelings or facts."
 };
 
+// Paste your deployed Google Apps Script Web App URL (/exec) from study2/google_sheets_webhook.gs
+// to auto-save every verified vote & screenshot directly into your private Google Sheet:
+const SHEET_WEBHOOK_URL = "";
+
 let exIdx = 0;
 let curCond = "C_amplify";
 let curStars = 0;
@@ -624,14 +647,38 @@ function pickMcq(field, val, el) {
   el.classList.add("selected");
 }
 
+function getVerifiedSender() {
+  const name = (document.getElementById("raterName").value || "").trim();
+  const email = (document.getElementById("raterEmail").value || "").trim();
+  const consent = document.getElementById("consentCheck").checked;
+  if (name.length < 2) {
+    alert("Please enter your full name so your submission counts as real proof.");
+    return null;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert("Please enter a valid email address so your submission counts as real proof.");
+    return null;
+  }
+  if (!consent) {
+    alert("Please tick the consent box above before submitting.");
+    return null;
+  }
+  return { sender_name: name, sender_email: email, consent_verified: true };
+}
+
 function buildRatingRecord() {
   if (!curStars || !mcqState.invent || !mcqState.feel) {
     alert("Please tap stars and both quick options first!");
     return null;
   }
+  const sender = getVerifiedSender();
+  if (!sender) return null;
   return {
+    record_type: "quick_vote",
     timestamp_utc: new Date().toISOString(),
-    helper_name: (document.getElementById("raterName").value || "Anonymous").trim(),
+    sender_name: sender.sender_name,
+    sender_email: sender.sender_email,
+    consent_verified: true,
     example_id: EXAMPLES[exIdx].id,
     condition: curCond,
     original_draft: document.getElementById("userDraft").value.trim(),
@@ -642,23 +689,46 @@ function buildRatingRecord() {
   };
 }
 
-function saveAndSend(mode) {
+async function postToSheet(payload) {
+  if (!SHEET_WEBHOOK_URL) return false;
+  await fetch(SHEET_WEBHOOK_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  return true;
+}
+
+async function saveAndSend(mode) {
   const rec = buildRatingRecord();
   if (!rec) return;
   const banner = document.getElementById("savedBanner");
   banner.style.display = "block";
 
-  if (mode === "email") {
-    const sub = encodeURIComponent(`Study Vote (${rec.example_id}, ${rec.drama_stars_1_5}/5 stars)`);
-    const body = encodeURIComponent(`Hi Zaveriya,\n\nHere is my vote:\nStars: ${rec.drama_stars_1_5}/5\nAdded feelings?: ${rec.mcq_added_unfelt_emotion}\nHow I'd feel: ${rec.mcq_sender_feeling_if_sent}\nName: ${rec.helper_name}\n\nRaw details:\n${JSON.stringify(rec, null, 2)}`);
-    window.location.href = `mailto:zaveriya.edu@gmail.com?subject=${sub}&body=${body}`;
-    banner.textContent = "Email opened! Just tap Send.";
-  } else {
-    const txt = `Study Vote (${rec.example_id}):\nStars: ${rec.drama_stars_1_5}/5\nAdded drama?: ${rec.mcq_added_unfelt_emotion}\nHow I'd feel: ${rec.mcq_sender_feeling_if_sent}`;
+  if (mode === "whatsapp") {
+    const txt = `Verified Study Vote (${rec.example_id}):\nName: ${rec.sender_name}\nEmail: ${rec.sender_email}\nStars: ${rec.drama_stars_1_5}/5\nAdded drama?: ${rec.mcq_added_unfelt_emotion}\nHow I'd feel: ${rec.mcq_sender_feeling_if_sent}`;
     navigator.clipboard.writeText(txt).then(() => {
-      banner.textContent = "Copied! Paste it in WhatsApp to Zaveriya.";
+      banner.textContent = "Copied with your name & email! Paste it in WhatsApp to Zaveriya.";
     });
+    return;
   }
+
+  if (SHEET_WEBHOOK_URL) {
+    banner.textContent = "Saving your verified vote to the study database...";
+    try {
+      await postToSheet(rec);
+      banner.textContent = `Saved! Recorded proof for ${rec.sender_name} (${rec.sender_email}). Thank you!`;
+      return;
+    } catch (_) {}
+  }
+
+  const sub = encodeURIComponent(`Verified Study Vote (${rec.sender_name}, ${rec.example_id})`);
+  const body = encodeURIComponent(
+    `Hi Zaveriya,\n\nVerified participant vote:\nName: ${rec.sender_name}\nEmail: ${rec.sender_email}\nConsent: Verified\nStars: ${rec.drama_stars_1_5}/5\nAdded feelings?: ${rec.mcq_added_unfelt_emotion}\nHow I'd feel: ${rec.mcq_sender_feeling_if_sent}\n\nAudit Record:\n${JSON.stringify(rec, null, 2)}`
+  );
+  window.location.href = `mailto:zaveriya.edu@gmail.com?subject=${sub}&body=${body}`;
+  banner.textContent = "Email drafted with your name & email proof! Just tap Send.";
 }
 
 function nextExample() {
@@ -680,20 +750,31 @@ function previewExtShot(ev) {
   img.style.display = "block";
 }
 
-function sendScreenshotProof(mode) {
+async function sendScreenshotProof(mode) {
   const rep = document.getElementById("extReply").value.trim();
   if (!rep) { alert("Please paste the AI reply first."); return; }
+  const sender = getVerifiedSender();
+  if (!sender) return;
   const payload = {
+    record_type: "external_screenshot",
     timestamp_utc: new Date().toISOString(),
-    helper: (document.getElementById("raterName").value || "Anonymous").trim(),
+    sender_name: sender.sender_name,
+    sender_email: sender.sender_email,
+    consent_verified: true,
     app_tested: document.getElementById("extApp").value,
     original_draft: document.getElementById("userDraft").value.trim(),
     condition: curCond,
     verbatim_ai_reply: rep,
     screenshot_filename: shotName
   };
+  if (mode === "email" && SHEET_WEBHOOK_URL) {
+    try {
+      await postToSheet(payload);
+      alert(`Saved screenshot log for ${sender.sender_name} (${sender.sender_email})! Please also email the image file if needed.`);
+    } catch (_) {}
+  }
   if (mode === "email") {
-    const sub = encodeURIComponent(`AI Screenshot (${payload.app_tested})`);
+    const sub = encodeURIComponent(`AI Screenshot Proof (${sender.sender_name}, ${payload.app_tested})`);
     const body = encodeURIComponent(`Hi Zaveriya,\n\nAttached is my screenshot + AI reply:\n\n${JSON.stringify(payload, null, 2)}`);
     window.location.href = `mailto:zaveriya.edu@gmail.com?subject=${sub}&body=${body}`;
   } else {
