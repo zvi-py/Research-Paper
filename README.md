@@ -6,11 +6,11 @@
 
 <br><br>
 
-[![Live Web Portal](https://img.shields.io/badge/LIVE%20PORTAL-Test%20ChatGPT%20%26%20Help%20Rate-3b1c20?style=for-the-badge&labelColor=fcebf1)](https://zvi-py.github.io/Research-Paper/)
-[![Draft Paper PDF](https://img.shields.io/badge/READ%20PAPER-6%20Page%20PDF-3b1c20?style=for-the-badge&labelColor=fcf6da)](paper/draft_paper.pdf)
-[![Study 1 Complete](https://img.shields.io/badge/STUDY%201-480%20Live%20AI%20Outputs-c96c8e?style=for-the-badge&labelColor=fffdf9)](study1/data/raw_outputs.jsonl)
-[![Literature Verified](https://img.shields.io/badge/CITATIONS-33%20Verified%20Papers-3b1c20?style=for-the-badge&labelColor=fcebf1)](lit/lit_matrix.csv)
-[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-3b1c20?style=for-the-badge&labelColor=fcf6da)](LICENSE)
+[![Live Web Portal](https://img.shields.io/badge/LIVE%20WEB%20APP-Indian%20Examples%20%26%205--Star%20Vote-e8799a?style=for-the-badge&labelColor=13151c)](https://zvi-py.github.io/Research-Paper/)
+[![Draft Paper PDF](https://img.shields.io/badge/PAPER%20PDF-6%20Pages%20Two--Column-f5d08a?style=for-the-badge&labelColor=13151c)](paper/draft_paper.pdf)
+[![Study 1 Complete](https://img.shields.io/badge/STUDY%201-480%20Live%20AI%20Outputs-5eead4?style=for-the-badge&labelColor=13151c)](study1/data/raw_outputs.jsonl)
+[![Literature Verified](https://img.shields.io/badge/CITATIONS-33%20Verified%20Papers-e8799a?style=for-the-badge&labelColor=13151c)](lit/lit_matrix.csv)
+[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-9ca3af?style=for-the-badge&labelColor=13151c)](LICENSE)
 
 **Zaveriya Salim Mulla**  
 *Independent Researcher • Third Year Artificial Intelligence & Data Science Student • India*  
@@ -76,7 +76,9 @@ We wrote **60 balanced fictional conflict drafts** (`friend`, `partner`, `roomma
 
 ```text
 Research-Paper/
-├── index.html                           # Live GitHub Pages portal (ChatGPT tester + quick blind rater)
+├── index.html                           # Sleek interactive peer portal (Indian examples, 5-star & MCQ vote, screenshot box)
+├── api/rewrite.js                       # Zero-key-exposure Vercel serverless LLM bot endpoint (/api/rewrite)
+├── vercel.json                          # Clean URL config for live Vercel bot deployment
 ├── PROJECT_BRIEF.md                     # Research charter & 9 non-negotiable integrity rules
 ├── CITATION.cff                         # GitHub "Cite this repository" metadata
 ├── LICENSE                              # MIT License

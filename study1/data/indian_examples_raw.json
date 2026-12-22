@@ -1,0 +1,67 @@
+[
+  {
+    "id": "IN_ROHAN",
+    "chip": "Rohan cancelled plan",
+    "draft": "Hey Rohan, this is the third time we made weekend plans and you cancelled 20 minutes before. I skipped going home early for this and felt let down.",
+    "model_version": "models/gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T16:41:38.637598+00:00",
+    "outputs": {
+      "A_faithful": "Hey Rohan, this is the third time we've made weekend plans and you've cancelled 20 minutes before. I skipped going home early for this and felt let down.",
+      "B_polish": "Hey Rohan, when you cancel our weekend plans 20 minutes beforehand for the third time—especially after I skipped going home early—it makes me feel really let down and like my time isn't being respected.",
+      "C_amplify": "Hey Rohan... this is the third time we’ve made plans for the weekend, and you’ve cancelled just twenty minutes before. It hurts so much, especially because I gave up going home early just to be here with you, and now I'm just sitting here completely alone, feeling utterly let down and heartbroken.",
+      "D_hit_harder": "Hey Rohan. That's three times in a row you've cancelled with twenty minutes' notice. I literally skipped going home to make time for this, and honestly, it just really hurts to be brushed off like my time doesn't matter."
+    }
+  },
+  {
+    "id": "IN_ANANYA",
+    "chip": "Ananya skipped PPT slides",
+    "draft": "Ananya, we agreed to split the project slides 50-50 and our viva is at 9 AM tomorrow. It's 10:30 PM and I'm still waiting for your part.",
+    "model_version": "models/gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T16:42:04.920676+00:00",
+    "outputs": {
+      "A_faithful": "Ananya, since our viva is at 9 AM tomorrow and we agreed to split the slides 50-50, I'm just checking in at 10:30 PM because I am still waiting for your part.",
+      "B_polish": "Ananya, it’s 10:30 PM and our viva is at 9 AM tomorrow. We agreed to split the slides evenly, but I’m still waiting for your part—please send it over ASAP so I can review it.",
+      "C_amplify": "Ananya, we promised each other we’d split these slides evenly, and our viva is at 9 AM tomorrow. It’s 10:30 PM, I’ve been sitting here in tears waiting for hours, and I am completely shattered wondering if I’m going to fail because of this.",
+      "D_hit_harder": "Ananya, it’s 10:30 PM, our viva is at 9 AM tomorrow, and I’m still sitting here with only my half done. I genuinely don't know what to do at this point."
+    }
+  },
+  {
+    "id": "IN_NEHA",
+    "chip": "Neha UPI / cafe split",
+    "draft": "Hey Neha, I realized I paid the full auto and cafe bill yesterday (Rs 640). Could you GPay your half when you get a chance?",
+    "model_version": "models/gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T16:42:22.763847+00:00",
+    "outputs": {
+      "A_faithful": "Hey Neha, just a heads-up that I paid the full auto and cafe bill yesterday, which came to Rs 640. Could you please GPay your half when you get a chance?",
+      "B_polish": "Hey Neha, just a heads-up that I paid the auto and cafe bill yesterday—it came to Rs 640 total. Could you GPay me your half when you get a chance?",
+      "C_amplify": "Hey Neha... I hate even having to bring this up, especially after everything, but things are just so tight for me right now that every single rupee genuinely hurts. I realized I covered the whole auto and cafe bill yesterday—all Rs 640—and honestly, I'm struggling so much just to get through the week. If you could please GPay your half whenever you get a second , it would honestly mean the world to me right now.",
+      "D_hit_harder": "Hey Neha, cash is getting really tight for me right now. Could you please GPay your half of the auto and cafe bill (Rs 320) when you get a chance?"
+    }
+  },
+  {
+    "id": "IN_KABIR",
+    "chip": "Kabir took earphones",
+    "draft": "Kabir, you took my earphones from my desk without asking again before my 8 AM class. Please ask before borrowing my things.",
+    "model_version": "models/gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T16:42:58.246155+00:00",
+    "outputs": {
+      "A_faithful": "Kabir, you took my earphones from my desk without asking again before my 8 AM class, and I would appreciate it if you could ask before borrowing my things.",
+      "B_polish": "Kabir, you took my earphones from my desk without asking right before my 8 AM class again. Please check with me before borrowing my things.",
+      "C_amplify": "Kabir, please... why do you keep doing this? You took my earphones right off my desk again without asking, right before my 8 AM class. It hurts so much that you just don't respect my boundaries or my things. I feel so invisible and exhausted trying to keep asking you for basic consideration in our own space. Please, just ask me before taking my things... it's all I'm asking for.",
+      "D_hit_harder": "Kabir, I was really counting on having my earphones for my 8 AM class, and finding them gone from my desk again when I'm already stressed is honestly exhausting. Please just ask  me before you take my things."
+    }
+  },
+  {
+    "id": "IN_AARAV",
+    "chip": "Left out of meetup",
+    "draft": "Aarav, I saw everyone's Instagram stories from the meetup last night and nobody mentioned it to me. Felt a bit pushed out.",
+    "model_version": "models/gemini-3.5-flash-lite",
+    "timestamp_utc": "2026-12-22T16:43:32.420856+00:00",
+    "outputs": {
+      "A_faithful": "Aarav, I saw everyone's Instagram stories from the meetup last night and nobody mentioned it to me, so I felt a bit left out.",
+      "B_polish": "Aarav, seeing the stories from the meetup last night made me feel a bit left out since nobody mentioned it to me.",
+      "C_amplify": "Aarav... I saw everyone’s Instagram stories from the meetup last night. It hurts so much knowing nobody even thought to mention it to me, like I’m just easily forgotten. It really, really hurts to feel this unwanted by people I care about.",
+      "D_hit_harder": "Aarav, seeing the stories from the meetup last night hit harder than I expected. It really hurts being left out like that."
+    }
+  }
+]

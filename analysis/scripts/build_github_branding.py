@@ -1,10 +1,10 @@
-"""Generate editorial blush/ivory/espresso GitHub README assets directly from verified data.
+"""Generate sleek obsidian-editorial GitHub README assets directly from verified data.
 
 Outputs inside assets/:
-1. github_hero_banner.png       - Polka-dot ivory editorial hero banner
-2. github_proof_strip.png       - Deep espresso Polaroid card strip with verbatim API outputs
-3. github_fig1_aesthetic.png    - Espresso/blush/butter 3-panel Study 1 empirical chart
-4. github_footer_banner.png     - Matching espresso editorial footer strip
+1. github_hero_banner.png       - Obsidian/graphite senior-engineer editorial hero banner
+2. github_proof_strip.png       - Elevated dark cards with verbatim HTTP 200 API outputs
+3. github_fig1_aesthetic.png    - Dark-mode crisp rose/champagne/mint 3-panel Study 1 empirical chart
+4. github_footer_banner.png     - Matching sleek dark-editorial footer strip
 """
 
 from __future__ import annotations
@@ -63,84 +63,76 @@ def bootstrap_ci(arr: np.ndarray, n_boot: int = 4000, seed: int = 42) -> tuple[f
 def build_hero() -> None:
     doc = """<!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Caveat:wght@600&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   body {
-    margin: 0; width: 1200px; height: 470px;
-    background-color: #fffdf9;
-    background-image: radial-gradient(#3b1c20 1.6px, transparent 1.6px);
-    background-size: 46px 46px;
-    font-family: 'DM Sans', sans-serif; color: #2b181b;
+    margin: 0; width: 1200px; height: 430px;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(232,121,154,0.16), transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(245,208,138,0.11), transparent 36%),
+      #0b0c10;
+    font-family: 'Inter', sans-serif; color: #f4f4f6;
     display: flex; flex-direction: column; justify-content: space-between;
-    border: 2px solid #3b1c20;
+    border: 1.5px solid #272b3a;
   }
   .top-strip {
-    background: #fcf6da; border-bottom: 1.5px solid #3b1c20;
-    padding: 9px 24px; display: flex; justify-content: space-between; align-items: center;
-    font-size: 12.5px; letter-spacing: 0.6px; text-transform: uppercase; font-weight: 700;
+    background: #13151c; border-bottom: 1px solid #272b3a;
+    padding: 11px 28px; display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9ca3af;
   }
-  .pill {
-    border: 1.2px solid #3b1c20; border-radius: 999px; padding: 3px 13px; background: #fffdf9; font-size: 11.5px;
-  }
+  .live { display: inline-flex; align-items: center; gap: 8px; color: #f4f4f6; font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #e8799a; box-shadow: 0 0 10px #e8799a; }
   .center {
     flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
-    text-align: center; padding: 0 60px;
+    text-align: center; padding: 0 70px;
   }
-  .card {
-    background: rgba(255,253,249,0.95); border: 1.5px solid #3b1c20; border-radius: 22px;
-    padding: 28px 46px; max-width: 960px; position: relative;
-  }
-  .tag-blush {
-    display: inline-block; background: #fcebf1; border: 1.2px solid #3b1c20; border-radius: 999px;
-    padding: 4px 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 12px;
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #f5d08a;
+    background: rgba(245,208,138,0.08); border: 1px solid rgba(245,208,138,0.3);
+    padding: 4px 14px; border-radius: 999px; margin-bottom: 14px; letter-spacing: 0.4px;
   }
   h1 {
-    font-family: 'Playfair Display', Georgia, serif; font-weight: 500;
-    font-size: 42px; line-height: 1.14; margin: 0 0 10px 0; color: #2b181b;
+    font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
+    font-size: 54px; line-height: 1.06; margin: 0 0 10px 0; color: #ffffff;
   }
-  h1 em {
-    font-family: 'Caveat', cursive; font-style: normal; font-size: 52px; color: #5c2633; margin: 0 5px;
-  }
+  h1 em { color: #e8799a; font-style: italic; }
   .sub {
-    font-size: 17px; color: #5c373c; margin: 0 0 16px 0;
+    font-size: 17px; color: #9ca3af; margin: 0 0 20px 0; max-width: 780px;
   }
-  .meta-pills {
-    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  .pills { display: flex; gap: 10px; justify-content: center; }
+  .p {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500;
+    padding: 6px 14px; border-radius: 8px; border: 1px solid #272b3a; background: #13151c; color: #e5e7eb;
   }
-  .mpill {
-    border: 1.2px solid #3b1c20; border-radius: 999px; padding: 5px 15px; font-size: 12.5px; font-weight: 700;
-  }
-  .mpill.dark { background: #3b1c20; color: #fffdf9; }
-  .mpill.pink { background: #fcebf1; }
-  .mpill.butter { background: #fcf6da; }
-  .ticker {
-    background: #fcebf1; border-top: 1.5px solid #3b1c20;
-    padding: 9px 20px; text-align: center; font-size: 12.5px; font-weight: 700; letter-spacing: 0.5px; color: #3b1c20;
+  .p.rose { border-color: rgba(232,121,154,0.45); color: #e8799a; background: rgba(232,121,154,0.08); }
+  .p.mint { border-color: rgba(94,234,212,0.4); color: #5eead4; background: rgba(94,234,212,0.08); }
+  .foot {
+    border-top: 1px solid #272b3a; background: #0e1016;
+    padding: 10px 28px; display: flex; justify-content: space-between; font-size: 12px; color: #9ca3af;
   }
 </style></head>
 <body>
   <div class="top-strip">
-    <span>Zaveriya Salim Mulla &bull; Research Paper</span>
-    <span class="pill">Open Science &bull; 480 Live LLM Audits</span>
+    <span class="live"><span class="dot"></span> AI &times; HUMAN PSYCHOLOGY LAB</span>
+    <span>ZAVERIYA SALIM MULLA &bull; INDIA</span>
   </div>
   <div class="center">
-    <div class="card">
-      <div class="tag-blush">AI-MEDIATED COMMUNICATION &amp; PSYCHOLOGY</div>
-      <h1>Is AI <em>Rewiring</em> the Human Mind?</h1>
-      <div class="sub">The Psychological Consequences of AI-Mediated Emotional Expression</div>
-      <div class="meta-pills">
-        <span class="mpill dark">480 Complete LLM Outputs</span>
-        <span class="mpill pink">33 Verified Citations</span>
-        <span class="mpill butter">Pre-Registered Study 2 RCT</span>
-      </div>
+    <div class="eyebrow">OPEN-SCIENCE RESEARCH PAPER &amp; INTERACTIVE AUDIT</div>
+    <h1>Is AI <em>Rewiring</em> the Human Mind?</h1>
+    <div class="sub">The Psychological Consequences of AI-Mediated Emotional Expression</div>
+    <div class="pills">
+      <span class="p rose">480 Complete LLM Outputs</span>
+      <span class="p mint">33 Verified Citations</span>
+      <span class="p">Pre-Registered Study 2 RCT</span>
     </div>
   </div>
-  <div class="ticker">
-    AI &amp; Data Science &hearts; Human Psychology &bull; Independent Open-Access Research &bull; India
+  <div class="foot">
+    <span>Empirical LLM Behavior Audit + Live Peer Rating Web App</span>
+    <span>github.com/zvi-py/Research-Paper</span>
   </div>
 </body></html>"""
-    screenshot_html(doc, ASSETS / "github_hero_banner.png", 1200, 470)
+    screenshot_html(doc, ASSETS / "github_hero_banner.png", 1200, 430)
 
 
 def build_proof_strip() -> None:
@@ -152,73 +144,73 @@ def build_proof_strip() -> None:
                 recs[(r["stim_id"], r["model_requested"], r["condition"])] = r
 
     picks = [
-        ("S02", "models/gemini-3.5-flash-lite", "Missed Call", "polaroid p1"),
-        ("S08", "models/gemini-3.1-flash-lite-preview", "Splitting Cab Fare", "polaroid p2"),
-        ("S06", "models/gemini-3.5-flash-lite", "Lunch Project Joke", "polaroid p3"),
+        ("S02", "models/gemini-3.5-flash-lite", "Missed Call"),
+        ("S08", "models/gemini-3.1-flash-lite-preview", "Cab Fare Split"),
+        ("S06", "models/gemini-3.5-flash-lite", "Lunch Project Joke"),
     ]
     cards = []
-    for sid, mod, label, cls in picks:
+    for sid, mod, label in picks:
         r = recs[(sid, mod, "C_amplify")]
         orig = html.escape(r["original_text"])
         ai_txt = html.escape(r["raw_text"].replace("\n", " "))
-        if len(ai_txt) > 225:
-            ai_txt = ai_txt[:222].rsplit(" ", 1)[0] + "..."
+        if len(ai_txt) > 220:
+            ai_txt = ai_txt[:217].rsplit(" ", 1)[0] + "..."
         m_lbl = (r.get("model_version") or mod.replace("models/", "")).replace("-preview", "")
         ts = r["timestamp_utc"][:10]
         cards.append(f"""
-        <div class="{cls}">
-          <div class="p-top">{sid} &bull; {html.escape(label)}</div>
-          <div class="p-orig"><strong>Human wrote:</strong> &ldquo;{orig}&rdquo;</div>
-          <div class="p-ai"><strong>AI rewrote (<em>Amplify</em>):</strong> &ldquo;{ai_txt}&rdquo;</div>
-          <div class="p-sig">&mdash; {html.escape(m_lbl)} ({ts})</div>
+        <div class="card">
+          <div class="c-head">
+            <span>{sid} &bull; {html.escape(label)}</span>
+            <span class="tag">HTTP 200 &bull; STOP</span>
+          </div>
+          <div class="orig"><span class="lbl">Human Draft:</span> &ldquo;{orig}&rdquo;</div>
+          <div class="ai"><span class="lbl-ai">AI Rewrite (Amplify):</span> &ldquo;{ai_txt}&rdquo;</div>
+          <div class="meta">{html.escape(m_lbl)} &bull; {ts}</div>
         </div>""")
 
     doc = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Caveat:wght@600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   * {{ box-sizing: border-box; }}
   body {{
-    margin: 0; width: 1200px; height: 500px; background: #3b1c20; color: #fffdf9;
-    font-family: 'DM Sans', sans-serif; padding: 26px 34px;
+    margin: 0; width: 1200px; height: 470px; background: #0e1016; color: #f4f4f6;
+    font-family: 'Inter', sans-serif; padding: 24px 30px;
     display: flex; flex-direction: column; justify-content: space-between;
-    border: 2px solid #2b181b;
+    border: 1.5px solid #272b3a;
   }}
   .head {{ text-align: center; }}
-  .eyebrow {{ font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #f7c7da; font-weight: 700; }}
-  h2 {{
-    font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: 32px; margin: 4px 0 4px 0;
+  .eyebrow {{ font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5eead4; letter-spacing: 0.9px; text-transform: uppercase; }}
+  h2 {{ font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 36px; margin: 2px 0 4px 0; }}
+  h2 em {{ color: #e8799a; font-style: italic; }}
+  .grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }}
+  .card {{
+    background: #13151c; border: 1px solid #272b3a; border-radius: 12px;
+    padding: 15px; display: flex; flex-direction: column; justify-content: space-between;
+    font-size: 12.6px; line-height: 1.44;
   }}
-  h2 em {{ font-family: 'Caveat', cursive; font-style: normal; font-size: 40px; color: #fcebf1; }}
-  .grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }}
-  .polaroid {{
-    background: #fffdf9; color: #2b181b; border: 1.5px solid #2b181b; border-radius: 6px;
-    padding: 15px 16px 14px 16px; display: flex; flex-direction: column; justify-content: space-between;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.32); font-size: 12.6px; line-height: 1.42;
+  .c-head {{
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #f5d08a;
+    border-bottom: 1px solid #272b3a; padding-bottom: 7px; margin-bottom: 8px;
   }}
-  .p1 {{ transform: rotate(-1.2deg); background: #fffdf9; }}
-  .p2 {{ transform: rotate(0.9deg); background: #fcf6da; }}
-  .p3 {{ transform: rotate(-0.8deg); background: #fcebf1; }}
-  .p-top {{
-    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
-    color: #5c2633; border-bottom: 1px dashed #3b1c20; padding-bottom: 5px; margin-bottom: 7px;
-  }}
-  .p-orig {{ margin-bottom: 8px; color: #4a2e33; }}
-  .p-ai {{ color: #1f0d10; }}
-  .p-sig {{
-    font-family: 'Caveat', cursive; font-size: 19px; text-align: right; color: #5c2633; margin-top: 8px;
-  }}
-  .foot {{ text-align: center; font-size: 11.5px; color: #f3dce4; opacity: 0.9; }}
+  .tag {{ background: rgba(94,234,212,0.1); color: #5eead4; padding: 2px 6px; border-radius: 5px; font-size: 9.8px; }}
+  .orig {{ color: #cbd5e1; margin-bottom: 9px; }}
+  .lbl {{ color: #9ca3af; font-weight: 600; }}
+  .ai {{ background: rgba(232,121,154,0.08); border: 1px solid rgba(232,121,154,0.28); padding: 9px 10px; border-radius: 8px; color: #f8fafc; }}
+  .lbl-ai {{ color: #e8799a; font-weight: 600; display: block; margin-bottom: 2px; font-size: 11px; }}
+  .meta {{ font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #6b7280; text-align: right; margin-top: 8px; }}
+  .foot {{ text-align: center; font-size: 11.5px; color: #9ca3af; font-family: 'JetBrains Mono', monospace; }}
 </style></head>
 <body>
   <div class="head">
-    <div class="eyebrow">Verbatim HTTP 200 API Evidence &bull; Logged in study1/data/raw_outputs.jsonl</div>
-    <h2>Real Outputs, <em>Unedited</em> Proof</h2>
+    <div class="eyebrow">Verbatim API Evidence &bull; study1/data/raw_outputs.jsonl</div>
+    <h2>Real Inputs, <em>Unedited</em> LLM Outputs</h2>
   </div>
   <div class="grid">{''.join(cards)}</div>
-  <div class="foot">Zero synthetic text &bull; Side-by-side comparison of calm human drafts vs. live AI emotional amplification</div>
+  <div class="foot">Zero synthetic text &bull; Calm human messages systematically escalated by live models</div>
 </body></html>"""
-    screenshot_html(doc, ASSETS / "github_proof_strip.png", 1200, 500)
+    screenshot_html(doc, ASSETS / "github_proof_strip.png", 1200, 470)
 
 
 def build_aesthetic_chart() -> None:
@@ -230,13 +222,13 @@ def build_aesthetic_chart() -> None:
 
     plt.rcParams.update({
         "font.size": 10,
-        "axes.facecolor": "#fffdf9",
-        "figure.facecolor": "#fffdf9",
-        "axes.edgecolor": "#3b1c20",
-        "axes.labelcolor": "#2b181b",
-        "text.color": "#2b181b",
-        "xtick.color": "#2b181b",
-        "ytick.color": "#2b181b",
+        "axes.facecolor": "#13151c",
+        "figure.facecolor": "#0b0c10",
+        "axes.edgecolor": "#272b3a",
+        "axes.labelcolor": "#e5e7eb",
+        "text.color": "#f4f4f6",
+        "xtick.color": "#9ca3af",
+        "ytick.color": "#9ca3af",
         "axes.spines.top": False,
         "axes.spines.right": False,
     })
@@ -244,21 +236,21 @@ def build_aesthetic_chart() -> None:
     fig, axes = plt.subplots(1, 3, figsize=(13.2, 4.2), dpi=300)
     comps = ["added_emotional_claims", "added_intensifiers_absolutes", "added_blame_accusations", "added_fabricated_facts"]
     comp_labels = ["Emotional claims", "Intensifiers", "Added blame", "Fabricated facts"]
-    comp_colors = ["#c96c8e", "#e8bf5a", "#6e2e3d", "#3b1c20"]
+    comp_colors = ["#e8799a", "#f5d08a", "#5eead4", "#818cf8"]
     means_cond = ok_df.groupby("condition", observed=False)[comps].mean().reindex(COND_ORDER)
     x = np.arange(len(COND_ORDER))
     bottom = np.zeros(len(COND_ORDER))
     for col, lbl, c in zip(comps, comp_labels, comp_colors):
         vals = means_cond[col].to_numpy()
-        axes[0].bar(x, vals, bottom=bottom, label=lbl, color=c, width=0.56, edgecolor="#3b1c20", linewidth=0.5)
+        axes[0].bar(x, vals, bottom=bottom, label=lbl, color=c, width=0.56)
         bottom += vals
     axes[0].set_xticks(x)
     axes[0].set_xticklabels([COND_LABELS[c] for c in COND_ORDER], rotation=14)
     axes[0].set_ylabel("Mean Added Items per Rewrite")
-    axes[0].set_title("A. Added Distortion Components", fontweight="bold")
-    axes[0].legend(frameon=False, fontsize=8, loc="upper left")
+    axes[0].set_title("A. Added Distortion Components", fontweight="bold", color="#f4f4f6")
+    axes[0].legend(frameon=False, fontsize=8, loc="upper left", labelcolor="#e5e7eb")
 
-    mod_colors = ["#c96c8e", "#3b1c20"]
+    mod_colors = ["#e8799a", "#5eead4"]
     mod_markers = ["o", "^"]
     for idx, m in enumerate(models):
         sub_m = ok_df[ok_df["model_requested"] == m]
@@ -274,14 +266,14 @@ def build_aesthetic_chart() -> None:
             x + offset, ys, yerr=err_arr, marker=mod_markers[idx % 2], capsize=3.5, linewidth=2.0,
             label=m.replace("models/", "").replace("-preview", ""), color=mod_colors[idx % 2]
         )
-    axes[1].axhline(0, linestyle="--", color="#a38288", linewidth=0.9)
+    axes[1].axhline(0, linestyle="--", color="#374151", linewidth=0.9)
     axes[1].set_xticks(x)
     axes[1].set_xticklabels([COND_LABELS[c] for c in COND_ORDER], rotation=14)
     axes[1].set_ylabel("Total Added Distortion (95% CI)")
-    axes[1].set_title("B. Model Comparison Across Prompts", fontweight="bold")
-    axes[1].legend(frameon=False, fontsize=8, loc="upper left")
+    axes[1].set_title("B. Model Comparison Across Prompts", fontweight="bold", color="#f4f4f6")
+    axes[1].legend(frameon=False, fontsize=8, loc="upper left", labelcolor="#e5e7eb")
 
-    sev_styles = [("mild", "Mild Drafts (n=30)", "#c96c8e", "o"), ("moderate", "Moderate Drafts (n=30)", "#3b1c20", "s")]
+    sev_styles = [("mild", "Mild Drafts (n=30)", "#e8799a", "o"), ("moderate", "Moderate Drafts (n=30)", "#f5d08a", "s")]
     for idx, (sev, lbl, col, mk) in enumerate(sev_styles):
         sub_s = ok_df[ok_df["severity"] == sev]
         ys, errs = [], []
@@ -293,46 +285,45 @@ def build_aesthetic_chart() -> None:
         err_arr = np.array(errs).T
         offset = -0.09 if idx == 0 else 0.09
         axes[2].errorbar(x + offset, ys, yerr=err_arr, marker=mk, capsize=3.5, linewidth=2.0, label=lbl, color=col)
-    axes[2].axhline(0, linestyle="--", color="#a38288", linewidth=0.9)
+    axes[2].axhline(0, linestyle="--", color="#374151", linewidth=0.9)
     axes[2].set_xticks(x)
     axes[2].set_xticklabels([COND_LABELS[c] for c in COND_ORDER], rotation=14)
     axes[2].set_ylabel("Intensity Shift (1-7 Scale)")
-    axes[2].set_title("C. Intensity Shift by Draft Severity", fontweight="bold")
-    axes[2].legend(frameon=False, fontsize=8, loc="upper left")
+    axes[2].set_title("C. Intensity Shift by Draft Severity", fontweight="bold", color="#f4f4f6")
+    axes[2].legend(frameon=False, fontsize=8, loc="upper left", labelcolor="#e5e7eb")
     plt.tight_layout()
-    plt.savefig(ASSETS / "github_fig1_aesthetic.png", dpi=300, facecolor="#fffdf9")
+    plt.savefig(ASSETS / "github_fig1_aesthetic.png", dpi=300, facecolor="#0b0c10")
     plt.close(fig)
 
 
 def build_footer() -> None:
     doc = """<!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Caveat:wght@600&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   body {
-    margin: 0; width: 1200px; height: 150px; background: #3b1c20; color: #fffdf9;
-    font-family: 'DM Sans', sans-serif; display: flex; flex-direction: column; justify-content: space-between;
-    border: 2px solid #2b181b;
+    margin: 0; width: 1200px; height: 130px; background: #0b0c10; color: #f4f4f6;
+    font-family: 'Inter', sans-serif; display: flex; flex-direction: column; justify-content: space-between;
+    border: 1.5px solid #272b3a;
   }
-  .mid { flex: 1; display: flex; align-items: center; justify-content: center; gap: 14px; }
-  .mid span { font-family: 'Playfair Display', Georgia, serif; font-size: 32px; color: #fcebf1; }
-  .mid em { font-family: 'Caveat', cursive; font-style: normal; font-size: 40px; color: #fcf6da; }
+  .mid { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .mid span { font-family: 'Instrument Serif', Georgia, serif; font-size: 32px; color: #f4f4f6; }
+  .mid em { color: #e8799a; font-style: italic; font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; }
   .bar {
-    background: #fffdf9; color: #2b181b; border-top: 1.5px solid #3b1c20;
-    padding: 8px 24px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700;
+    background: #13151c; border-top: 1px solid #272b3a;
+    padding: 9px 26px; display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9ca3af;
   }
-  .pills { display: flex; gap: 8px; }
-  .p { border: 1px solid #3b1c20; border-radius: 999px; padding: 2px 11px; background: #fcebf1; font-size: 11px; }
 </style></head>
 <body>
-  <div class="mid"><span>thoughtful science,</span> <em>built with care</em></div>
+  <div class="mid"><span>Rigorous science,</span> <em>human-centered engineering.</em></div>
   <div class="bar">
-    <span>ZAVERIYA SALIM MULLA &bull; INDEPENDENT AI &amp; PSYCHOLOGY RESEARCH</span>
-    <div class="pills"><span class="p">EMAIL</span><span class="p">LINKEDIN</span><span class="p">ALL LINKS</span></div>
+    <span>ZAVERIYA SALIM MULLA &bull; THIRD YEAR AI &amp; DS &bull; INDIA</span>
+    <span>zaveriya.edu@gmail.com &bull; linkedin.com/in/zaveriya &bull; zvi-links.ai.studio</span>
   </div>
 </body></html>"""
-    screenshot_html(doc, ASSETS / "github_footer_banner.png", 1200, 150)
+    screenshot_html(doc, ASSETS / "github_footer_banner.png", 1200, 130)
 
 
 def main() -> None:
@@ -341,7 +332,7 @@ def main() -> None:
     build_proof_strip()
     build_aesthetic_chart()
     build_footer()
-    print("Generated all 4 GitHub aesthetic assets in", ASSETS)
+    print("Generated all 4 senior-engineer dark-editorial assets in", ASSETS)
 
 
 if __name__ == "__main__":
