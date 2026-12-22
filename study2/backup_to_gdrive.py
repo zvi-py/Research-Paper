@@ -27,6 +27,9 @@ FILES_TO_BACKUP = [
     ROOT / "study1" / "data" / "nameless_examples_raw.json",
     ROOT / "analysis" / "study1_stats_report.md",
     ROOT / "analysis" / "peer_validation_summary.json",
+    ROOT / "study1" / "data" / "peer_validation.csv",
+    ROOT / "logs" / "private_participant_proofs.csv",
+    ROOT / "study2" / "google_sheets_webhook.gs",
 ]
 
 

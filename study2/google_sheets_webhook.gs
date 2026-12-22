@@ -21,17 +21,19 @@ const HEADERS = [
   "server_received_utc",
   "client_timestamp_utc",
   "record_type",
+  "round_num",
   "sender_name",
   "sender_email",
   "consent_verified",
   "example_id",
   "condition",
+  "app_tested",
   "original_draft",
   "ai_reply_rated",
   "drama_stars_1_5",
   "mcq_added_unfelt_emotion",
   "mcq_sender_feeling_if_sent",
-  "app_tested",
+  "mcq_send_willingness",
   "verbatim_ai_reply",
   "screenshot_filename"
 ];
@@ -41,9 +43,12 @@ function doPost(e) {
   lock.waitLock(15000);
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    let sheet = ss.getSheetByName(SHEET_NAME);
+    let sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
     if (!sheet) {
       sheet = ss.insertSheet(SHEET_NAME);
+    }
+    if (sheet.getName() !== SHEET_NAME && sheet.getLastRow() <= 1) {
+      sheet.setName(SHEET_NAME);
     }
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(HEADERS);
@@ -62,18 +67,20 @@ function doPost(e) {
     sheet.appendRow([
       new Date().toISOString(),
       data.timestamp_utc || "",
-      data.record_type || "quick_vote",
+      data.record_type || "multi_round_vote",
+      data.round_num || "",
       String(data.sender_name).trim(),
       String(data.sender_email).trim().toLowerCase(),
       Boolean(data.consent_verified),
       data.example_id || "",
       data.condition || "",
+      data.app_tested || "",
       data.original_draft || "",
       data.ai_reply_rated || "",
       data.drama_stars_1_5 || "",
       data.mcq_added_unfelt_emotion || "",
       data.mcq_sender_feeling_if_sent || "",
-      data.app_tested || "",
+      data.mcq_send_willingness || "",
       data.verbatim_ai_reply || "",
       data.screenshot_filename || ""
     ]);
