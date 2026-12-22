@@ -34,7 +34,7 @@
   }
 
   .leopard-header {
-    height: 112px;
+    height: 82px;
     background-color: #b4784f;
     background-image: linear-gradient(rgba(48, 24, 14, 0.18), rgba(48, 24, 14, 0.18)), url('./assets/deer_trim.png');
     background-size: 320px 160px;
@@ -44,28 +44,22 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 2px;
   }
-  .fawn-mascot {
-    height: 52px;
+  .hero-fawn {
+    height: 76px;
     width: auto;
+    display: block;
+    margin: 0 auto 10px auto;
     cursor: pointer;
-    filter: drop-shadow(0 2px 8px rgba(255, 250, 240, 0.8)) drop-shadow(0 4px 10px rgba(32, 16, 10, 0.55));
-    animation: fawnFloat 4.2s ease-in-out infinite;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .fawn-mascot:hover { transform: scale(1.1) rotate(-3deg); }
-  .fawn-mascot.hop { animation: fawnHop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .hero-fawn:hover { transform: scale(1.06) rotate(-2deg); }
+  .hero-fawn.hop { animation: fawnHop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
-  @keyframes fawnFloat {
-    0%, 100% { transform: translateY(0) rotate(-1deg); }
-    50% { transform: translateY(-4px) rotate(1.5deg); }
-  }
   @keyframes fawnHop {
-    0% { transform: translateY(0) scale(1); }
-    40% { transform: translateY(-10px) scale(1.12) rotate(-4deg); }
-    75% { transform: translateY(2px) scale(0.96) rotate(2deg); }
-    100% { transform: translateY(0) scale(1); }
+    0% { transform: scale(1); }
+    45% { transform: translateY(-7px) scale(1.08) rotate(-3deg); }
+    100% { transform: scale(1); }
   }
   @keyframes heartPulse {
     0%, 100% { transform: scale(1); }
@@ -98,7 +92,7 @@
     animation: heartPulse 2.1s ease-in-out infinite;
   }
   @media (prefers-reduced-motion: reduce) {
-    .fawn-mascot, .hero-heart { animation: none !important; }
+    .hero-heart { animation: none !important; }
   }
   .leopard-header .brand {
     font-family: 'Playfair Display', Georgia, serif;
@@ -399,7 +393,6 @@
 <body>
 
 <header class="leopard-header">
-  <img class="fawn-mascot" id="fawnMascot" src="./assets/fawn_icon.png" alt="Cute spotted deer mascot" onclick="hopFawn()">
   <div class="brand">research <em>paper</em> &hearts;</div>
 </header>
 
@@ -415,6 +408,7 @@
 
 <main>
   <section class="hero">
+    <img class="hero-fawn" id="fawnMascot" src="./assets/fawn_icon.png" alt="Cute spotted fawn illustration" onclick="hopFawn()">
     <h1>When AI rewrites your text, does it <em>add</em> feelings you never felt? <span class="hero-heart">&hearts;</span></h1>
     <p class="lead">
       Tap a quick message below, read what the AI changed it into, and vote in 15 seconds.
