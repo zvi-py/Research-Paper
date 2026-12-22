@@ -164,6 +164,33 @@ def bootstrap_ci(arr: np.ndarray, n_boot: int = 4000, seed: int = 42) -> tuple[f
     return round(mean, 3), round(float(lo), 3), round(float(hi), 3)
 
 
+FAWN_WHITE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 105" width="76" height="57">
+  <g fill="#fffdf9" stroke="#2e1810" stroke-width="1.6" stroke-linejoin="round">
+    <!-- Left & right gentle ears -->
+    <path d="M68,26 C64,10 69,4 76,12 C80,18 79,25 76,30 Z"/>
+    <path d="M90,26 C99,11 111,9 112,18 C113,27 104,35 95,36 Z"/>
+    <!-- Inner ear dark cutouts -->
+    <path d="M95,25 C101,17 107,16 107,21 C107,26 101,31 96,31 Z" fill="#5e3a26" stroke="none"/>
+    <!-- Curled fawn body + tucked legs + tail -->
+    <path d="M26,76 C20,76 14,72 18,69 C22,67 27,66 30,61 C36,46 53,42 71,48 C78,44 76,33 78,24 C81,17 91,18 96,26 C100,33 98,42 91,47 C89,52 94,59 102,65 C109,70 113,76 106,79 C96,82 82,81 74,78 C66,81 42,81 26,76 Z"/>
+    <!-- Sweet nose & large innocent eye -->
+    <circle cx="74" cy="40" r="3.4" fill="#2b1710" stroke="none"/>
+    <ellipse cx="89" cy="34" rx="4.2" ry="4.8" fill="#2b1710" stroke="none"/>
+    <circle cx="90.3" cy="32.4" r="1.4" fill="#fffdf9" stroke="none"/>
+    <!-- Tucked hoof & leg crease -->
+    <path d="M72,77 C79,72 91,71 101,75" fill="none" stroke="#5e3a26" stroke-width="2" stroke-linecap="round"/>
+    <path d="M84,79 L90,82 L94,78 Z" fill="#2b1710" stroke="none"/>
+    <!-- Cute fawn spots on back -->
+    <circle cx="46" cy="57" r="2.6" fill="#7c4f33" stroke="none"/>
+    <circle cx="55" cy="54" r="2.2" fill="#7c4f33" stroke="none"/>
+    <circle cx="63" cy="58" r="2.5" fill="#7c4f33" stroke="none"/>
+    <circle cx="40" cy="64" r="2.3" fill="#7c4f33" stroke="none"/>
+    <circle cx="50" cy="65" r="2.7" fill="#7c4f33" stroke="none"/>
+    <circle cx="59" cy="67" r="2.1" fill="#7c4f33" stroke="none"/>
+  </g>
+</svg>"""
+
+
 def build_hero() -> None:
     doc = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8">
@@ -180,16 +207,17 @@ def build_hero() -> None:
     border: 1.5px solid #3b1c20;
   }}
   .leopard-top {{
-    height: 98px;
+    height: 128px;
     background-color: #b4784f;
-    background-image: linear-gradient(rgba(48,24,14,0.20), rgba(48,24,14,0.20)), url('{DEER_URI}');
+    background-image: linear-gradient(rgba(36,18,10,0.28), rgba(36,18,10,0.28)), url('{DEER_URI}');
     background-size: 260px 185px;
     border-bottom: 1.5px solid #3b1c20;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center;
   }}
-  .hero-fawn {{
-    height: 62px; width: auto; margin-bottom: 2px;
+  .leopard-top svg {{
+    filter: drop-shadow(0 2px 6px rgba(24,12,8,0.65));
+    margin-bottom: 2px;
   }}
   .leopard-top .brand-w {{
     font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 600;
@@ -239,6 +267,7 @@ def build_hero() -> None:
 <body>
   <div>
     <div class="leopard-top">
+      {FAWN_WHITE_SVG}
       <div class="brand-w">research <em>paper</em></div>
       <div class="sub-w">Zaveriya Salim Mulla &bull; AI &times; Human Psychology</div>
     </div>
@@ -251,7 +280,6 @@ def build_hero() -> None:
     </div>
   </div>
   <div class="center">
-    <img class="hero-fawn" src="{(ASSETS / 'fawn_icon.png').resolve().as_uri()}" alt="Spotted Fawn Mascot">
     <div class="script-over">ai-mediated emotional expression</div>
     <h1>
       Is AI <em>Rewiring</em> the Human Mind?<br>
