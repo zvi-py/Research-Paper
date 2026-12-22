@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
 **Zaveriya Salim Mulla**  
-*Third Year Artificial Intelligence and Data Science Student • India*  
+*Independent Researcher • Third Year Artificial Intelligence and Data Science Student • India*  
 [Email](mailto:zaveriya.edu@gmail.com) • [LinkedIn](https://linkedin.com/in/zaveriya) • [All Links / Linktree](https://zvi-links.ai.studio/)
 
 ---
@@ -101,6 +101,8 @@ words-we-never-felt/
 │   │   ├── run_study1_collect.py        # Multi-model Gemini/Gemma API collector with retry & redaction
 │   │   ├── score_study1.py              # Automated lexical/claim diff scorer + blind coder export
 │   │   ├── analyze_study1.py            # Wilcoxon + Holm + MixedLM + Fig. 1 generator
+│   │   ├── blind_coder_tool.html        # Zero-install offline browser tool for human blind coding
+│   │   ├── compute_kappa.py             # Computes Cohen's kappa, Krippendorff's alpha & auto validation
 │   │   └── requirements.txt             # Reproducible Python dependencies
 │   └── data/
 │       ├── raw_outputs.jsonl            # 560+ verbatim raw API request/response audit logs

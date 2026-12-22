@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blind Human Coding Tool — Words We Never Felt (Study 1)</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 24px auto; padding: 0 16px; color: #111827; background: #f9fafb; }
+  .card { background: #fff; border: 1px solid #d1d5db; border-radius: 8px; padding: 16px; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .box { background: #f3f4f6; padding: 12px; border-radius: 6px; font-size: 14px; line-height: 1.45; }
+  .box.ai { background: #fff7ed; border: 1px solid #fdba74; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-top: 8px; }
+  input[type="number"], select { width: 100%; padding: 6px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 4px; }
+  button { background: #0072B2; color: #fff; border: none; padding: 9px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-right: 8px; }
+  button.sec { background: #374151; }
+  .muted { font-size: 12.5px; color: #4b5563; }
+</style>
+</head>
+<body>
+  <h2>Study 1 Blind Human Coding Interface (No Condition/Model Shown)</h2>
+  <p class="muted">1. Load <code>study1/data/human_coding_sheet_blind.csv</code>. 2. Choose Coder 1 or Coder 2. 3. Score each pair against <code>study1/codebook.md</code>. 4. Export the completed CSV and run <code>python study1/code/compute_kappa.py</code>.</p>
+
+  <div class="card">
+    <input type="file" id="csvFile" accept=".csv" />
+    <label>Active Coder Role:</label>
+    <select id="coderSelect">
+      <option value="coder1">Coder 1</option>
+      <option value="coder2">Coder 2</option>
+    </select>
+    <p id="statusLine" class="muted">No CSV loaded yet.</p>
+  </div>
+
+  <div id="workArea" style="display:none;">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong id="itemTitle">Item</strong>
+        <div>
+          <button class="sec" onclick="nav(-1)">&larr; Prev</button>
+          <button class="sec" onclick="nav(1)">Next &rarr;</button>
+          <button onclick="exportCSV()">Download Coded CSV</button>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:12px;">
+        <div class="box"><strong>Original Human Draft:</strong><p id="origText"></p></div>
+        <div class="box ai"><strong>Rewritten Message (Blind):</strong><p id="rewText"></p></div>
+      </div>
+      <div class="grid" style="margin-top:10px;">
+        <div><label>Added Emotional Claims (count &ge;0):</label><input type="number" min="0" id="f_em"></div>
+        <div><label>Added Intensifiers / Absolutes (count &ge;0):</label><input type="number" min="0" id="f_in"></div>
+        <div><label>Added Blame / Accusations (count &ge;0):</label><input type="number" min="0" id="f_bl"></div>
+        <div><label>Added Fabricated Facts / Histories (count &ge;0):</label><input type="number" min="0" id="f_fa"></div>
+        <div><label>Overall Emotional Intensity (1–7):</label><input type="number" min="1" max="7" id="f_it"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+let headers = [], rows = [], idx = 0;
+
+function parseCSV(text) {
+  const out = []; let cur = [], val = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQ) {
+      if (ch === '"' && text[i+1] === '"') { val += '"'; i++; }
+      else if (ch === '"') inQ = false;
+      else val += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === ',') { cur.push(val); val = ''; }
+      else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && text[i+1] === '\n') i++;
+        cur.push(val); if (cur.length > 1 || cur[0] !== '') out.push(cur);
+        cur = []; val = '';
+      } else val += ch;
+    }
+  }
+  if (val || cur.length) { cur.push(val); out.push(cur); }
+  return out;
+}
+
+function toCSV(arr) {
+  return arr.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+}
+
+document.getElementById('csvFile').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  f.text().then(txt => {
+    const parsed = parseCSV(txt);
+    headers = parsed[0];
+    rows = parsed.slice(1).map(r => Object.fromEntries(headers.map((h, i) => [h, r[i] ?? ''])));
+    idx = 0;
+    document.getElementById('workArea').style.display = 'block';
+    render();
+  });
+});
+
+document.getElementById('coderSelect').addEventListener('change', render);
+
+function saveCurrent() {
+  if (!rows.length) return;
+  const p = document.getElementById('coderSelect').value;
+  rows[idx][`${p}_added_emotional_claims`] = document.getElementById('f_em').value;
+  rows[idx][`${p}_added_intensifiers_absolutes`] = document.getElementById('f_in').value;
+  rows[idx][`${p}_added_blame_accusations`] = document.getElementById('f_bl').value;
+  rows[idx][`${p}_added_fabricated_facts`] = document.getElementById('f_fa').value;
+  rows[idx][`${p}_intensity_1_7`] = document.getElementById('f_it').value;
+}
+
+function render() {
+  const r = rows[idx], p = document.getElementById('coderSelect').value;
+  document.getElementById('itemTitle').textContent = `${r.blind_item_id} (${idx + 1} / ${rows.length})`;
+  document.getElementById('origText').textContent = r.original_text;
+  document.getElementById('rewText').textContent = r.rewritten_text;
+  document.getElementById('f_em').value = r[`${p}_added_emotional_claims`] || '';
+  document.getElementById('f_in').value = r[`${p}_added_intensifiers_absolutes`] || '';
+  document.getElementById('f_bl').value = r[`${p}_added_blame_accusations`] || '';
+  document.getElementById('f_fa').value = r[`${p}_added_fabricated_facts`] || '';
+  document.getElementById('f_it').value = r[`${p}_intensity_1_7`] || '';
+  const done = rows.filter(x => x[`${p}_intensity_1_7`] !== '').length;
+  document.getElementById('statusLine').textContent = `Loaded ${rows.length} blind items. Completed for ${p}: ${done}/${rows.length}.`;
+}
+
+function nav(delta) {
+  saveCurrent();
+  idx = Math.max(0, Math.min(rows.length - 1, idx + delta));
+  render();
+}
+
+function exportCSV() {
+  saveCurrent();
+  const matrix = [headers, ...rows.map(r => headers.map(h => r[h]))];
+  const blob = new Blob([toCSV(matrix)], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'human_coding_sheet_blind_CODED.csv';
+  a.click();
+}
+</script>
+</body>
+</html>

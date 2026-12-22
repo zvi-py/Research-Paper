@@ -15,6 +15,7 @@ from __future__ import annotations
 import base64
 import html
 import subprocess
+import tempfile
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -391,7 +392,7 @@ def main() -> None:
   <h1 class="title">Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression</h1>
   <div class="author-name">Zaveriya Salim Mulla</div>
   <div class="author-affil">
-    Third Year Artificial Intelligence and Data Science Student<br>
+    Independent Researcher &bull; Third Year Artificial Intelligence and Data Science Student<br>
     India
   </div>
   <div class="author-email">
@@ -475,7 +476,7 @@ def main() -> None:
 {''.join(ex_html)}
 
 <h2>4. Study 2: Pre-Registered Experiment Protocol</h2>
-<p class="noindent"><strong>Ethics Status (Rule 7):</strong> Zero human data have been collected. Consent, debrief, privacy, and server specifications reside in <code>study2/ethics/</code> and <code>study2/app/</code> awaiting institutional ethics review and OSF pre-registration lock.</p>
+<p class="noindent"><strong>Ethics &amp; Independent Publication Scope (Rule 7):</strong> Zero human data have been collected. Because Study 2 involves affective conflict induction requiring formal ethics board approval, Study 1 stands alone as an IRB-exempt computational audit suitable for independent, zero-fee publication, while consent, debrief, privacy, and server specifications reside openly in <code>study2/ethics/</code> and <code>study2/app/</code> as a pre-registered future protocol pending an IRB-affiliated collaboration.</p>
 
 <h3>4.1 Randomized Experimental Procedure</h3>
 <p class="noindent">Consenting adults (18+) read one randomly assigned mild-to-moderate fictional second-person vignette (close friend cancelling last minute; project teammate skipping shared slides at 10:30 PM; roommate borrowing headphones without asking before an 8:00 AM presentation). Participants rate baseline hurt, anger/irritation, and conflict seriousness (<strong>T0</strong>, 1&ndash;7) and compose a 2&ndash;4 sentence draft reply. Stratified server-side block randomization (1:1:1) assigns: (1) <strong>Own words</strong> (manual self-edit, zero AI), (2) <strong>Faithful AI</strong> (Condition A rewrite), or (3) <strong>Amplified AI</strong> (validated Study 1 Condition C/D rewrite). Participants may accept or edit their message (edit distance logged), rate immediate affect plus perceived emotional accuracy, psychological ownership, send likelihood, and repair openness (<strong>T1</strong>), and repeat outcomes 24 hours later with zero AI exposure (<strong>T2</strong>), followed by full debriefing (<code>Tele-MANAS 14416</code> / <code>FindAHelpline</code>).</p>
@@ -567,7 +568,7 @@ def main() -> None:
 \geometry{{margin=0.72in}}
 
 \title{{Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression}}
-\author{{Zaveriya Salim Mulla\\Third Year Artificial Intelligence and Data Science Student, India\\\texttt{{zaveriya.edu@gmail.com}} $\cdot$ \href{{https://linkedin.com/in/zaveriya}}{{linkedin.com/in/zaveriya}} $\cdot$ \href{{https://zvi-links.ai.studio/}}{{zvi-links.ai.studio}}}}
+\author{{Zaveriya Salim Mulla\\Independent Researcher $\cdot$ Third Year Artificial Intelligence and Data Science Student, India\\\texttt{{zaveriya.edu@gmail.com}} $\cdot$ \href{{https://linkedin.com/in/zaveriya}}{{linkedin.com/in/zaveriya}} $\cdot$ \href{{https://zvi-links.ai.studio/}}{{zvi-links.ai.studio}}}}
 \date{{December 22, 2026 (Working Pre-Study-2 Draft)}}
 
 \begin{{document}}
@@ -632,7 +633,7 @@ Adults (18+) read one of three fictional conflict vignettes, report baseline hur
 \end{{figure*}}
 
 \section{{Limitations, Ethics, and Data Availability}}
-Study 1 full-dataset coverage spans {len(models_ok)} model(s) (\texttt{{{models_short}}}; $N={n_ok_stop}$) and automated lexical pre-screen counts pending non-Google open-weight comparison and blind human $\kappa$ coding. Study 2 awaits institutional ethics clearance. Code, raw API logs, stimuli, and ethics materials reside in the project repository. AI assistance (Antigravity) supported search scripting, collection orchestration, statistical code, and editorial formatting under researcher oversight.
+Study 1 full-dataset coverage spans {len(models_ok)} model(s) (\texttt{{{models_short}}}; $N={n_ok_stop}$) and automated lexical pre-screen counts pending non-Google open-weight comparison and blind human $\kappa$ coding. Study 2 remains an open pre-registered protocol requiring formal IRB approval before any human data collection. Code, raw API logs, stimuli, and ethics materials reside in the project repository. AI assistance (Antigravity) supported search scripting, collection orchestration, statistical code, and editorial formatting under researcher oversight.
 
 \bibliographystyle{{apalike}}
 \bibliography{{references}}
@@ -640,18 +641,22 @@ Study 1 full-dataset coverage spans {len(models_ok)} model(s) (\texttt{{{models_
 """
     (ROOT / "paper" / "draft.tex").write_text(latex_doc, encoding="utf-8")
 
-    # Render PDF cleanly via Edge
-    cmd = [
-        str(EDGE_EXE),
-        "--headless=new",
-        "--disable-gpu",
-        "--no-pdf-header-footer",
-        f"--print-to-pdf={pdf_out}",
-        html_out.resolve().as_uri(),
-    ]
-    res = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    # Render PDF cleanly via isolated browser profile (prevents existing profile locks)
+    chrome_exe = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+    browser = EDGE_EXE if EDGE_EXE.exists() else chrome_exe
+    with tempfile.TemporaryDirectory() as tmp_prof:
+        cmd = [
+            str(browser),
+            "--headless=new",
+            "--disable-gpu",
+            "--no-pdf-header-footer",
+            f"--user-data-dir={tmp_prof}",
+            f"--print-to-pdf={pdf_out}",
+            html_out.resolve().as_uri(),
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
     if res.returncode != 0 or not pdf_out.exists():
-        raise RuntimeError(f"Edge PDF build failed: {res.returncode} {res.stderr}")
+        raise RuntimeError(f"PDF build failed: {res.returncode} {res.stderr}")
     print(f"Built {pdf_out} ({pdf_out.stat().st_size} bytes) and LaTeX source paper/draft.tex")
 
 

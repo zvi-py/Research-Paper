@@ -1,10 +1,30 @@
-# Cover Letter Draft & One-Page Plain-Language Summary (`publish/cover_letter_and_summary.md`)
+# Independent Cover Letter, Pre-Submission Inquiry & Launch Checklist (`publish/cover_letter_and_summary.md`)
 
-**Status:** Draft prepared ahead of human data collection (`Study 2` pending IRB approval and completion). Update the bracketed empirical Study 2 placeholders *only* after pre-registered Study 2 human results exist.
+**Independent Zero-Cost Publishing Note:** You do **not** need university affiliation or any publication fee (`$0`) to publish **Study 1** (computational LLM behavior audit, zero human subjects). Below are ready-to-send templates aligned strictly with independent submission.
 
 ---
 
-## 1. Draft Cover Letter (Target: *Cyberpsychology* / *ACM CSCW* / *CHI SRC*)
+## 0. Ready-to-Send Pre-Submission Scope Inquiry (Email to `info@cyberpsychology.eu`)
+
+**To:** `info@cyberpsychology.eu`  
+**Subject:** Pre-submission scope inquiry (Independent Author) — LLM conflict-rewriting audit
+
+Dear Editorial Team,
+
+I am an independent AI & Data Science researcher from India (`ORCID: [add-your-orcid]`). I note from your author guidelines that *Cyberpsychology: Journal of Psychosocial Research on Cyberspace* welcomes submissions regardless of institutional affiliation with zero author fees.
+
+Before completing final blind human-coder validation ($\kappa$) and cross-model checks, I would like to ask whether an empirical **LLM behavioral audit** quantifying how commercial language models inject unrequested emotional claims, intensifiers, blame, and fabricated relational histories into 60 personal conflict drafts across four user instructions (with zero human participants yet tested) falls within the journal's scope as a brief empirical report, or whether you require human experimental data (`Study 2`) for initial consideration.
+
+Manuscript archive & pre-screen code: https://github.com/zvi-py/words-we-never-felt
+
+Thank you for your guidance,  
+**Zaveriya Salim Mulla**  
+Independent Researcher • India  
+`zaveriya.edu@gmail.com` | https://linkedin.com/in/zaveriya | https://zvi-links.ai.studio/
+
+---
+
+## 1. Draft Cover Letter (Target: PsyArXiv / OSF Preprints / *Cyberpsychology* / Zero-Fee NLP-HCI Workshops)
 
 **To:** The Editors, *[Target Venue Name]*  
 **Date:** [Submission Date]  
@@ -12,23 +32,21 @@
 
 Dear Editors,
 
-We are pleased to submit our manuscript, *"Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression"*, for consideration as a [research article / extended abstract] in *[Target Venue Name]*.
+We are pleased to submit our manuscript, *"Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression"*, for consideration as a [brief empirical report / workshop paper / preprint] in *[Target Venue Name]*.
 
-Large language models are increasingly used as interpersonal writing assistants when people navigate awkward or hurtful personal conflicts. Prior AI-Mediated Communication (AI-MC) research has established that AI rewriting shifts emotional tone and shapes how *recipients* judge the sender, and recent conflict studies show that third-person chatbot advice increases senders' conviction of being right. However, whether asking an AI to rewrite a *first-person conflict message* alters the **sender's own felt hurt, anger, and appraisal of the conflict** remains untested.
+Large language models are increasingly used as interpersonal writing assistants when people navigate awkward or hurtful personal conflicts. Prior AI-Mediated Communication (AI-MC) research has established that AI rewriting shifts emotional tone and shapes how *recipients* judge the sender, and recent conflict studies show that third-person chatbot advice increases senders' conviction of being right. However, how frequently LLMs fabricate unrequested distress inside first-person conflict rewrites—and how to test the resulting psychological shift cleanly—remains under-examined.
 
-In this two-part investigation:
-- **Study 1** audits how modern LLMs rewrite 60 fictional interpersonal conflict drafts under four realistic user prompts (*Faithful*, *Polish*, *Amplify*, *Hit harder*), documenting systematic unrequested injection of emotional claims, intensifiers, blame, and fabricated relational histories.
-- **Study 2** [in progress / completed] tests the downstream human causal effect in a pre-registered 3-arm randomized experiment comparing *Own words*, *Faithful AI*, and *Amplified AI* rewrites at baseline (`T0`), immediately post-exposure (`T1`), and 24 hours later (`T2`).
+In this work:
+- **Study 1 (Completed Live Audit)** evaluates 60 balanced fictional interpersonal conflict drafts across four realistic user prompts (*Faithful*, *Polish*, *Amplify*, *Hit harder*) and multiple live LLM endpoints ($N = 480$ complete completions), documenting systematic injection of unrequested emotional claims, intensifiers, blame, and fabricated relational histories.
+- **Study 2 (Open Pre-Registered Protocol)** details a three-arm randomized human RCT (`Own words`, `Faithful AI`, `Amplified AI`) archived for future ethical implementation with a collaborating IRB.
 
-This work is original, has not been published or submitted elsewhere, and follows transparent open-science practices (pre-registration on OSF, anonymized data/code repository with DOI, and full AI-assistance disclosure). All authors approve the manuscript for submission.
+This work is original, independent, requires no institutional co-authorship, and follows open-science practices (pre-registration draft, anonymized data/code repository on GitHub, and full AI-assistance disclosure).
 
 Sincerely,
 
 **Zaveriya Salim Mulla**  
-Third Year Artificial Intelligence and Data Science Student, India  
-Email: `zaveriya.edu@gmail.com` | LinkedIn: https://linkedin.com/in/zaveriya | Linktree / All Links: https://zvi-links.ai.studio/ | [ORCID: To be linked]
-
-*(Note for CHI 2027 Student Research Competition: Per official CHI 2027 SRC rules, advisors/supervisors are acknowledged rather than listed as co-authors.)*
+Independent Researcher • Third Year Artificial Intelligence and Data Science Student, India  
+Email: `zaveriya.edu@gmail.com` | LinkedIn: https://linkedin.com/in/zaveriya | Links Hub: https://zvi-links.ai.studio/ | ORCID: `[register free at orcid.org]`
 
 ---
 
