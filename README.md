@@ -24,13 +24,22 @@
 
 **Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression**
 
-Millions of people now use ChatGPT, Gemini, and AI writing assistants to rewrite delicate personal messages—texts to friends, partners, roommates, or family during disagreements. When someone asks an AI to *"make this sound sadder"* or *"make it hit harder,"* two psychological questions arise:
+Every day, millions of people open ChatGPT or Gemini during an interpersonal disagreement and type: *"Make this text sound sadder,"* or *"Make it hit harder."* Instead of merely polishing grammar, **modern LLMs systematically invent hurt, helplessness, and interpersonal blame that the human writer never felt**—turning calm conflict drafts into melodramatic accusations (*e.g., `"I felt let down"` → `"sitting here completely alone, heartbroken"`*).
 
-1. **What does the AI actually inject? (Study 1 — Completed):** Does the model merely clean up phrasing, or does it fabricate emotional claims (*"completely crushed"*), absolutist blame, and stories the human never felt?
-2. **Does reading "your own" AI-amplified draft change how you feel? (Study 2 — Pre-Registered Protocol):** Under *Self-Perception Theory* (Bem, 1972) and *Anger Rumination* (Bushman, 2002), seeing intensified hurt in first-person voice could escalate negative emotion; under *Affect Labeling* (Lieberman et al., 2007), externalizing distress might calm it. Study 2 sets up a 3-arm human RCT (`N = 471`) to test these competing predictions directly.
+This open-science project investigates the full psychological feedback loop across **two complementary studies**:
 
-> **Interactive Peer Demo (No Coding Needed):**  
-> Try real everyday text examples, test the built-in AI rewrite bot, vote in 20 seconds, or upload real ChatGPT screenshots:  
+| Headline Metric (Verified Live Outputs) | Value | What It Means |
+|---|---:|---|
+| **Emotional Amplification Rate (`C: Amplify`)** | **`97.5%`** (`117/120`) | Nearly every rewrite injected unrequested emotional claims, absolutists, blame, or fabricated details |
+| **Added Distortion Items per Rewrite (`C: Amplify`)** | **`3.87`** ($d_z = 2.39, p < .001$) | Mean emotional shift of **`+2.49` points** (1–7 intensity scale) and **`2.46×` length expansion** |
+| **Even Plain *"Make this better"* (`B: Polish`)** | **`35.8%`** (`43/120`) | Casual grammar/style polishing still altered affective or intensifier framing ($d_z = 0.68, p < .001$) |
+| **Pre-Registered Human Experiment (`Study 2`)** | **`N = 471`** *(protocol ready)* | Tests *Self-Perception Theory* (Bem, 1972) vs. *Affect Labeling* (Lieberman et al., 2007) at `T0 / T1 / +24h` |
+
+1. **Study 1 — Live Empirical LLM Audit (Completed, `N = 480` outputs):** Audits 60 balanced conflict drafts × 4 prompt conditions × 2 Gemini models (`100% STOP` completions, zero missing rows, full raw logs preserved).
+2. **Study 2 — Human RCT & Ethics Suite (Pre-Registered, Zero Fabricated Data):** Compares reading *Your Own Edit* vs. *Faithful AI* vs. *Amplified AI* to measure whether seeing AI-amplified distress in your own first-person voice escalates or calms how *you* actually feel afterward.
+
+> **Interactive Light Web Demo (No Coding Required):**  
+> Compare everyday before-and-after messages and cast a 15-second vote:  
 > **[https://zvi-py.github.io/Research-Paper/](https://zvi-py.github.io/Research-Paper/)**
 
 ---

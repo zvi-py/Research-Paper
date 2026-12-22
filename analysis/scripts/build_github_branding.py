@@ -14,14 +14,83 @@ from __future__ import annotations
 
 import html
 import json
-import time
 import shutil
 import subprocess
 import tempfile
-from pathlib import Path
+import time
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from pathlib import Path
+from PIL import Image, ImageFilter
+
+def build_leopard_tile(out_path: Path, w: int = 480, h: int = 240, seed: int = 7) -> str:
+    """Create a seamless toroidal muted taupe/espresso leopard-fur tile matching the reference."""
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+
+    base = np.zeros((h, w), dtype=np.float32)
+    for k in range(1, 5):
+        phx, phy = rng.uniform(0, 2 * np.pi, 2)
+        base += (0.55 / k) * np.sin(2 * np.pi * k * xx / w + phx) * np.cos(2 * np.pi * k * yy / h + phy)
+    base = (base - base.min()) / (base.max() - base.min() + 1e-6)
+
+    r = 148 + 64 * base
+    g = 128 + 58 * base
+    b = 104 + 52 * base
+    img = np.stack([r, g, b], axis=-1)
+
+    n_spots = 38
+    centers_x = rng.uniform(0, w, n_spots)
+    centers_y = rng.uniform(0, h, n_spots)
+    radii_a = rng.uniform(11.0, 20.0, n_spots)
+    radii_b = radii_a * rng.uniform(0.65, 0.92, n_spots)
+    angles = rng.uniform(0, np.pi, n_spots)
+    gap_angles = rng.uniform(0, 2 * np.pi, n_spots)
+
+    for cx, cy, ra, rb, ang, ga in zip(centers_x, centers_y, radii_a, radii_b, angles, gap_angles):
+        dx = ((xx - cx + w / 2) % w) - w / 2
+        dy = ((yy - cy + h / 2) % h) - h / 2
+        xr = dx * np.cos(ang) + dy * np.sin(ang)
+        yr = -dx * np.sin(ang) + dy * np.cos(ang)
+        norm_r = np.sqrt((xr / ra) ** 2 + (yr / rb) ** 2)
+        theta = np.arctan2(yr, xr)
+        wobble = 0.14 * np.sin(3 * theta + ga) + 0.08 * np.cos(5 * theta - ga)
+        nr = norm_r + wobble
+
+        core = np.clip(1.0 - (nr / 0.72) ** 4, 0, 1)
+        img[:, :, 0] = img[:, :, 0] * (1 - 0.52 * core) + 122 * (0.52 * core)
+        img[:, :, 1] = img[:, :, 1] * (1 - 0.52 * core) + 92 * (0.52 * core)
+        img[:, :, 2] = img[:, :, 2] * (1 - 0.52 * core) + 65 * (0.52 * core)
+
+        ring = np.exp(-((nr - 0.88) ** 2) / 0.042)
+        ang_diff = np.abs(np.arctan2(np.sin(theta - ga), np.cos(theta - ga)))
+        ang_mask = np.clip((ang_diff - 0.48) * 2.5, 0.18, 1.0)
+        ring_alpha = np.clip(ring * ang_mask * 0.94, 0, 0.95)
+        img[:, :, 0] = img[:, :, 0] * (1 - ring_alpha) + 36 * ring_alpha
+        img[:, :, 1] = img[:, :, 1] * (1 - ring_alpha) + 23 * ring_alpha
+        img[:, :, 2] = img[:, :, 2] * (1 - ring_alpha) + 18 * ring_alpha
+
+    for _ in range(28):
+        fx, fy = rng.uniform(0, w), rng.uniform(0, h)
+        fr = rng.uniform(3.2, 6.2)
+        dx = ((xx - fx + w / 2) % w) - w / 2
+        dy = ((yy - fy + h / 2) % h) - h / 2
+        spot = np.clip(1.0 - (dx * dx + dy * dy) / (fr * fr), 0, 1)
+        img[:, :, 0] = img[:, :, 0] * (1 - 0.85 * spot) + 34 * (0.85 * spot)
+        img[:, :, 1] = img[:, :, 1] * (1 - 0.85 * spot) + 22 * (0.85 * spot)
+        img[:, :, 2] = img[:, :, 2] * (1 - 0.85 * spot) + 18 * (0.85 * spot)
+
+    hair = rng.normal(0, 11, (h, w // 2))
+    hair = np.repeat(hair, 2, axis=1)
+    img += hair[:, :, None]
+    pil_img = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), mode="RGB")
+    pil_img = pil_img.filter(ImageFilter.GaussianBlur(radius=0.75))
+    pil_img.save(out_path, optimize=True)
+    return out_path.resolve().as_uri()
+
+
+LEOPARD_URI = ""
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 ASSETS = ROOT / "assets"
@@ -91,86 +160,101 @@ def bootstrap_ci(arr: np.ndarray, n_boot: int = 4000, seed: int = 42) -> tuple[f
 
 
 def build_hero() -> None:
-    doc = """<!DOCTYPE html>
+    doc = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Caveat:wght@600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; width: 1200px; height: 470px;
+  * {{ box-sizing: border-box; }}
+  body {{
+    margin: 0; width: 1200px; height: 515px;
     background-color: #fffdf9;
-    background-image: radial-gradient(#2b181b 2.2px, transparent 2.2px);
-    background-size: 56px 56px;
+    background-image: radial-gradient(#2b181b 2px, transparent 2px);
+    background-size: 52px 52px;
     font-family: 'DM Sans', sans-serif; color: #2b181b;
     display: flex; flex-direction: column; justify-content: space-between;
     border: 1.5px solid #3b1c20;
-  }
-  .olive-bar {
-    background: #878f2e; color: #fffdf9;
-    text-align: center; padding: 6px 16px;
-    font-size: 11.5px; letter-spacing: 0.4px; font-weight: 500;
-  }
-  .top-nav {
-    background: rgba(255,253,249,0.95); border-bottom: 1px solid #d6ccca;
-    padding: 10px 36px; display: flex; justify-content: space-between; align-items: center;
-    font-size: 12.5px; color: #3b1c20;
-  }
-  .nav-left, .nav-right { display: flex; gap: 18px; align-items: center; font-weight: 500; }
-  .brand { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 600; color: #2b181b; }
-  .brand em { font-family: 'Caveat', cursive; font-style: normal; font-size: 25px; margin-left: 3px; }
-  .pill-btn {
-    border: 1px solid #3b1c20; border-radius: 999px; padding: 3px 13px; background: #fffdf9; font-size: 11.5px; font-weight: 600;
-  }
-  .center {
+  }}
+  .leopard-top {{
+    height: 108px;
+    background-color: #9e846a;
+    background-image: linear-gradient(rgba(32,18,14,0.28), rgba(32,18,14,0.28)), url('{LEOPARD_URI}');
+    background-size: 260px 185px;
+    border-bottom: 1.5px solid #3b1c20;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+  }}
+  .leopard-top .brand-w {{
+    font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 600;
+    color: #fffdf9; text-shadow: 0 2px 10px rgba(20,10,8,0.85); letter-spacing: 0.4px;
+  }}
+  .leopard-top .brand-w em {{
+    font-family: 'Caveat', cursive; font-style: normal; font-size: 38px; color: #fcf4d4; margin-left: 4px;
+  }}
+  .leopard-top .sub-w {{
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: #f6dfea; font-weight: 700; text-shadow: 0 1px 6px rgba(20,10,8,0.9);
+  }}
+  .pill-nav {{
+    background: #fffdf9; border-bottom: 1.2px solid #d6ccca;
+    padding: 9px 36px; display: flex; justify-content: center; gap: 14px; align-items: center;
+  }}
+  .pill-btn {{
+    border: 1.2px solid #3b1c20; border-radius: 999px; padding: 3px 15px; background: #fffdf9;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #2b181b;
+  }}
+  .pill-btn.pk {{ background: #f6dfea; }}
+  .pill-btn.bt {{ background: #fcf4d4; }}
+  .center {{
     flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
-    text-align: center; padding: 0 70px;
-  }
-  .script-over { font-family: 'Caveat', cursive; font-size: 22px; color: #3b1c20; margin-bottom: 2px; }
-  .caps-sub { font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; color: #5c373c; margin-bottom: 8px; }
-  h1 {
-    font-family: 'Playfair Display', Georgia, serif; font-weight: 400;
-    font-size: 46px; line-height: 1.14; margin: 0 0 12px 0; color: #2b181b;
-    background: rgba(255,253,249,0.88); padding: 6px 18px; border-radius: 14px;
-  }
-  h1 em { font-family: 'Caveat', cursive; font-style: normal; font-size: 56px; color: #3b1c20; margin: 0 4px; }
-  .tag-blue {
+    text-align: center; padding: 0 60px;
+  }}
+  .script-over {{ font-family: 'Caveat', cursive; font-size: 22px; color: #3b1c20; margin-bottom: 2px; }}
+  h1 {{
+    font-family: 'Playfair Display', Georgia, serif; font-weight: 500;
+    font-size: 44px; line-height: 1.14; margin: 0 0 11px 0; color: #2b181b;
+    background: rgba(255,253,249,0.9); padding: 6px 18px; border-radius: 14px;
+  }}
+  h1 em {{ font-family: 'Caveat', cursive; font-style: normal; font-size: 54px; color: #8b1e2b; margin: 0 4px; }}
+  .tag-blue {{
     display: inline-block; background: #dcecf6; color: #2b181b;
     border-radius: 999px; padding: 3px 11px; font-size: 11.5px; font-weight: 600; vertical-align: middle; margin-right: 6px;
-  }
-  .heart { color: #8b1e2b; font-size: 32px; vertical-align: middle; margin-left: 4px; }
-  .cta-pill {
+  }}
+  .cta-pill {{
     display: inline-block; background: #fcf4d4; border: 1.2px dashed #3b1c20;
-    border-radius: 999px; padding: 6px 20px; font-size: 12.5px; font-weight: 600; color: #2b181b;
-  }
-  .ticker {
+    border-radius: 999px; padding: 5px 18px; font-size: 12px; font-weight: 600; color: #2b181b;
+  }}
+  .ticker {{
     background: #dcecf6; border-top: 1.2px solid #3b1c20;
-    padding: 8px 20px; text-align: center; font-size: 12px; font-weight: 500; color: #2b181b;
-    letter-spacing: 0.2px;
-  }
+    padding: 8px 20px; text-align: center; font-size: 12px; font-weight: 600; color: #2b181b;
+  }}
 </style></head>
 <body>
   <div>
-    <div class="olive-bar">Open-Science Research Paper &amp; Live Audit &bull; Independent Author (2026)</div>
-    <div class="top-nav">
-      <div class="nav-left"><span>Study 1 Audit</span><span>Study 2 RCT</span><span>Interactive Bot</span></div>
-      <div class="brand">research <em>paper</em></div>
-      <div class="nav-right"><span>Verified Lit (33)</span><span class="pill-btn">Read PDF</span></div>
+    <div class="leopard-top">
+      <div class="brand-w">research <em>paper</em></div>
+      <div class="sub-w">Zaveriya Salim Mulla &bull; AI &times; Human Psychology</div>
+    </div>
+    <div class="pill-nav">
+      <span class="pill-btn pk">Study 1 (N=480)</span>
+      <span class="pill-btn">Study 2 RCT</span>
+      <span class="pill-btn bt">Live Demo</span>
+      <span class="pill-btn">Verified Lit (33)</span>
+      <span class="pill-btn">Read PDF</span>
     </div>
   </div>
   <div class="center">
-    <div class="script-over">ai &amp; human psychology</div>
-    <div class="caps-sub">(EMPIRICAL LLM BEHAVIOR AUDIT &bull; ZAVERIYA SALIM MULLA)</div>
+    <div class="script-over">ai-mediated emotional expression</div>
     <h1>
       Is AI <em>Rewiring</em> the Human Mind?<br>
-      <span class="tag-blue">evidence-led</span> <em>Psychological</em> Effects of AI Texts <span class="heart">&hearts;</span>
+      <span class="tag-blue">evidence-led</span> Does It <em>Add</em> Feelings You Never Felt? &hearts;
     </h1>
-    <div class="cta-pill">480 Live LLM Rewrites &bull; Interactive Peer Study &bull; Pre-Registered Protocol</div>
+    <div class="cta-pill">480 Live LLM Rewrites Audited &bull; Pre-Registered Protocol &bull; Open Code &amp; Data</div>
   </div>
   <div class="ticker">
-    AI-Mediated Communication &nbsp;&#10042;&nbsp; Emotional Amplification Audit &nbsp;&#10042;&nbsp; Self-Perception Theory &nbsp;&#10042;&nbsp; Affect Labeling &nbsp;&#10042;&nbsp; Open Data &amp; Code
+    97.5% Emotional Amplification Rate &nbsp;&#10042;&nbsp; +2.49 Intensity Shift &nbsp;&#10042;&nbsp; Self-Perception vs. Affect Labeling
   </div>
 </body></html>"""
-    screenshot_html(doc, ASSETS / "github_hero_banner.png", 1200, 470)
+    screenshot_html(doc, ASSETS / "github_hero_banner.png", 1200, 515)
 
 
 def build_proof_strip() -> None:
@@ -335,27 +419,38 @@ def build_aesthetic_chart() -> None:
 
 
 def build_footer() -> None:
-    doc = """<!DOCTYPE html>
+    doc = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Caveat:wght@600&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; width: 1200px; height: 150px; background: #3b1c20; color: #fffdf9;
+  * {{ box-sizing: border-box; }}
+  body {{
+    margin: 0; width: 1200px; height: 165px; background: #fffdf9; color: #2b181b;
     font-family: 'DM Sans', sans-serif; display: flex; flex-direction: column; justify-content: space-between;
-    border: 1.5px solid #2b181b;
-  }
-  .mid { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; }
-  .mid span { font-family: 'Playfair Display', Georgia, serif; font-size: 32px; color: #f6dfea; }
-  .mid em { font-family: 'Caveat', cursive; font-style: normal; font-size: 42px; color: #fcf4d4; }
-  .bar {
+    border: 1.5px solid #3b1c20;
+  }}
+  .mid {{
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px;
+    background-color: #9e846a;
+    background-image: linear-gradient(rgba(32,18,14,0.28), rgba(32,18,14,0.28)), url('{LEOPARD_URI}');
+    background-size: 260px 185px;
+  }}
+  .mid span {{
+    font-family: 'Playfair Display', Georgia, serif; font-size: 32px; color: #fffdf9;
+    text-shadow: 0 2px 10px rgba(20,10,8,0.88);
+  }}
+  .mid em {{
+    font-family: 'Caveat', cursive; font-style: normal; font-size: 42px; color: #fcf4d4;
+    text-shadow: 0 2px 10px rgba(20,10,8,0.88);
+  }}
+  .bar {{
     background: #fffdf9; color: #2b181b; border-top: 1.5px solid #3b1c20;
     padding: 8px 24px; display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700;
-  }
-  .pills { display: flex; gap: 8px; }
-  .p { border: 1px solid #3b1c20; border-radius: 999px; padding: 2px 12px; background: #f6dfea; font-size: 11px; }
-  .p.b { background: #dcecf6; }
-  .p.y { background: #fcf4d4; }
+  }}
+  .pills {{ display: flex; gap: 8px; }}
+  .p {{ border: 1px solid #3b1c20; border-radius: 999px; padding: 2px 12px; background: #f6dfea; font-size: 11px; }}
+  .p.b {{ background: #dcecf6; }}
+  .p.y {{ background: #fcf4d4; }}
 </style></head>
 <body>
   <div class="mid"><span>honest research,</span> <em>built with care &hearts;</em></div>
@@ -364,16 +459,18 @@ def build_footer() -> None:
     <div class="pills"><span class="p">EMAIL</span><span class="p b">LINKEDIN</span><span class="p y">ALL LINKS</span></div>
   </div>
 </body></html>"""
-    screenshot_html(doc, ASSETS / "github_footer_banner.png", 1200, 150)
+    screenshot_html(doc, ASSETS / "github_footer_banner.png", 1200, 165)
 
 
 def main() -> None:
+    global LEOPARD_URI
     ASSETS.mkdir(parents=True, exist_ok=True)
+    LEOPARD_URI = build_leopard_tile(ASSETS / "leopard_trim.png")
     build_hero()
     build_proof_strip()
     build_aesthetic_chart()
     build_footer()
-    print("Generated all 4 Light Editorial GitHub assets in", ASSETS)
+    print("Generated seamless leopard tile + 4 Light Editorial GitHub assets in", ASSETS)
 
 
 if __name__ == "__main__":

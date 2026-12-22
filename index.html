@@ -32,6 +32,32 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  .leopard-header {
+    height: 82px;
+    background-color: #9e846a;
+    background-image: linear-gradient(rgba(28, 16, 12, 0.25), rgba(28, 16, 12, 0.25)), url('./assets/leopard_trim.png');
+    background-size: 320px 160px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .leopard-header .brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.48rem;
+    color: #fffdf9;
+    text-shadow: 0 2px 10px rgba(18, 10, 8, 0.9);
+  }
+  .leopard-header .brand em {
+    font-family: 'Caveat', cursive;
+    font-style: normal;
+    font-size: 1.8rem;
+    color: #fcf4d4;
+    margin-left: 3px;
+  }
   .topbar {
     border-bottom: 1px solid var(--soft-line);
     background: rgba(255, 253, 249, 0.96);
@@ -42,37 +68,28 @@
   .topbar-inner {
     max-width: 720px;
     margin: 0 auto;
-    padding: 12px 18px;
+    padding: 9px 18px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
   }
-  .brand {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 600;
-    font-size: 1.18rem;
-    color: var(--ink);
-  }
-  .brand em {
-    font-family: 'Caveat', cursive;
-    font-style: normal;
-    font-size: 1.45rem;
-    color: var(--cherry);
-    margin-left: 2px;
-  }
-  .nav-links { display: flex; gap: 8px; }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
   .nav-link {
     color: var(--ink);
     text-decoration: none;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 5px 13px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 14px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--ivory);
   }
   .nav-link:hover { background: var(--blush); }
+  .nav-link.pink { background: var(--blush); }
 
   main { max-width: 720px; margin: 0 auto; padding: 24px 16px 56px 16px; }
 
@@ -260,16 +277,40 @@
 
   footer {
     margin-top: 24px;
-    background: #ffffff;
     border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 12px 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .leopard-footer {
+    height: 64px;
+    background-color: #9e846a;
+    background-image: linear-gradient(rgba(28, 16, 12, 0.22), rgba(28, 16, 12, 0.22)), url('./assets/leopard_trim.png');
+    background-size: 320px 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fffdf9;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    text-shadow: 0 2px 10px rgba(18, 10, 8, 0.9);
+  }
+  .leopard-footer em {
+    font-family: 'Caveat', cursive;
+    font-style: normal;
+    font-size: 1.55rem;
+    color: #fcf4d4;
+    margin-left: 5px;
+  }
+  .footer-bar {
+    padding: 11px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
     font-size: 0.8rem;
+    border-top: 1px solid var(--line);
   }
   footer a {
     color: var(--ink);
@@ -285,10 +326,14 @@
 </head>
 <body>
 
+<header class="leopard-header">
+  <div class="brand">research <em>paper</em> &hearts;</div>
+</header>
+
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="brand">research <em>paper</em></div>
     <div class="nav-links">
+      <a class="nav-link pink" href="#rateBox">Quick Vote</a>
       <a class="nav-link" href="./paper/draft_paper.pdf" target="_blank">Read PDF</a>
       <a class="nav-link" href="https://github.com/zvi-py/Research-Paper" target="_blank">GitHub</a>
     </div>
@@ -404,11 +449,14 @@
   </details>
 
   <footer>
-    <div><strong>Zaveriya Salim Mulla</strong> &bull; 3rd Year AI &amp; DS, India</div>
-    <div style="display:flex; gap:7px; flex-wrap:wrap;">
-      <a href="mailto:zaveriya.edu@gmail.com">Email</a>
-      <a href="https://linkedin.com/in/zaveriya" target="_blank">LinkedIn</a>
-      <a href="https://zvi-links.ai.studio/" target="_blank">All Links</a>
+    <div class="leopard-footer">honest research, <em>built with care &hearts;</em></div>
+    <div class="footer-bar">
+      <div><strong>Zaveriya Salim Mulla</strong> &bull; 3rd Year AI &amp; DS, India</div>
+      <div style="display:flex; gap:7px; flex-wrap:wrap;">
+        <a href="mailto:zaveriya.edu@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/zaveriya" target="_blank">LinkedIn</a>
+        <a href="https://zvi-links.ai.studio/" target="_blank">All Links</a>
+      </div>
     </div>
   </footer>
 </main>
