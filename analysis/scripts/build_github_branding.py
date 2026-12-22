@@ -180,13 +180,17 @@ def build_hero() -> None:
     border: 1.5px solid #3b1c20;
   }}
   .leopard-top {{
-    height: 108px;
+    height: 124px;
     background-color: #b4784f;
     background-image: linear-gradient(rgba(48,24,14,0.20), rgba(48,24,14,0.20)), url('{DEER_URI}');
     background-size: 260px 185px;
     border-bottom: 1.5px solid #3b1c20;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center;
+  }}
+  .leopard-top img.fawn {{
+    height: 52px; width: auto; margin-bottom: 2px;
+    filter: drop-shadow(0 2px 6px rgba(255,250,242,0.75)) drop-shadow(0 3px 8px rgba(30,14,8,0.6));
   }}
   .leopard-top .brand-w {{
     font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 600;
@@ -236,6 +240,7 @@ def build_hero() -> None:
 <body>
   <div>
     <div class="leopard-top">
+      <img class="fawn" src="{(ASSETS / 'fawn_icon.png').resolve().as_uri()}" alt="Spotted Fawn Mascot">
       <div class="brand-w">research <em>paper</em></div>
       <div class="sub-w">Zaveriya Salim Mulla &bull; AI &times; Human Psychology</div>
     </div>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Is AI Rewiring the Human Mind? — Research Study</title>
+<link rel="icon" type="image/png" href="./assets/fawn_icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -33,7 +34,7 @@
   }
 
   .leopard-header {
-    height: 82px;
+    height: 112px;
     background-color: #b4784f;
     background-image: linear-gradient(rgba(48, 24, 14, 0.18), rgba(48, 24, 14, 0.18)), url('./assets/deer_trim.png');
     background-size: 320px 160px;
@@ -43,6 +44,61 @@
     align-items: center;
     justify-content: center;
     text-align: center;
+    gap: 2px;
+  }
+  .fawn-mascot {
+    height: 52px;
+    width: auto;
+    cursor: pointer;
+    filter: drop-shadow(0 2px 8px rgba(255, 250, 240, 0.8)) drop-shadow(0 4px 10px rgba(32, 16, 10, 0.55));
+    animation: fawnFloat 4.2s ease-in-out infinite;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .fawn-mascot:hover { transform: scale(1.1) rotate(-3deg); }
+  .fawn-mascot.hop { animation: fawnHop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  @keyframes fawnFloat {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-4px) rotate(1.5deg); }
+  }
+  @keyframes fawnHop {
+    0% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-10px) scale(1.12) rotate(-4deg); }
+    75% { transform: translateY(2px) scale(0.96) rotate(2deg); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  @keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    35% { transform: scale(1.18); }
+    65% { transform: scale(1.04); }
+  }
+  @keyframes bubbleIn {
+    from { opacity: 0; transform: translateY(7px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes starPop {
+    0% { transform: scale(0.85); }
+    55% { transform: scale(1.22) rotate(-6deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+  @keyframes sparkleUp {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -44px) scale(1.25); }
+  }
+  .sparkle-dot {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    font-size: 16px;
+    animation: sparkleUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .hero-heart {
+    display: inline-block;
+    color: var(--cherry);
+    animation: heartPulse 2.1s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fawn-mascot, .hero-heart { animation: none !important; }
   }
   .leopard-header .brand {
     font-family: 'Playfair Display', Georgia, serif;
@@ -87,8 +143,10 @@
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--ivory);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
   }
-  .nav-link:hover { background: var(--blush); }
+  .nav-link:hover { background: var(--blush); transform: translateY(-2px); }
+  .nav-link:active { transform: scale(0.96); }
   .nav-link.pink { background: var(--blush); }
 
   main { max-width: 720px; margin: 0 auto; padding: 24px 16px 56px 16px; }
@@ -152,9 +210,10 @@
     font-size: 0.82rem;
     font-weight: 500;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
   }
-  .chip:hover { background: var(--butter); }
+  .chip:hover { background: var(--butter); transform: translateY(-2px); }
+  .chip:active { transform: scale(0.95); }
   .chip.active { background: var(--blush); font-weight: 700; }
 
   .chat-compare {
@@ -170,6 +229,7 @@
     font-size: 0.94rem;
     line-height: 1.5;
   }
+  .bubble.pop { animation: bubbleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
   .bubble.orig { background: var(--butter); }
   .bubble.ai { background: var(--blush); }
   .bubble-tag {
@@ -226,8 +286,10 @@
     height: 42px;
     border-radius: 10px;
     cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
   }
-  .star-btn.lit { color: var(--cherry); background: var(--butter); }
+  .star-btn:hover { transform: scale(1.08); }
+  .star-btn.lit { color: var(--cherry); background: var(--butter); animation: starPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
   .star-hint { font-size: 0.8rem; font-weight: 600; color: var(--cherry); }
 
   .mcq-grid { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -240,8 +302,10 @@
     font-size: 0.83rem;
     cursor: pointer;
     font-weight: 500;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
   }
-  .mcq-btn:hover { background: var(--butter); }
+  .mcq-btn:hover { background: var(--butter); transform: translateY(-2px); }
+  .mcq-btn:active { transform: scale(0.95); }
   .mcq-btn.selected { background: var(--ice); font-weight: 700; }
 
   .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center; }
@@ -254,8 +318,10 @@
     font-weight: 700;
     font-size: 0.84rem;
     cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s;
   }
-  button.btn:hover { opacity: 0.9; }
+  button.btn:hover { opacity: 0.94; transform: translateY(-2px); }
+  button.btn:active { transform: scale(0.96); }
   button.btn.primary { background: var(--blush); }
   button.btn.butter { background: var(--butter); }
   button.btn.ghost { background: transparent; color: var(--muted); border-color: var(--soft-line); font-weight: 600; }
@@ -333,6 +399,7 @@
 <body>
 
 <header class="leopard-header">
+  <img class="fawn-mascot" id="fawnMascot" src="./assets/fawn_icon.png" alt="Cute spotted deer mascot" onclick="hopFawn()">
   <div class="brand">research <em>paper</em> &hearts;</div>
 </header>
 
@@ -348,7 +415,7 @@
 
 <main>
   <section class="hero">
-    <h1>When AI rewrites your text, does it <em>add</em> feelings you never felt? &hearts;</h1>
+    <h1>When AI rewrites your text, does it <em>add</em> feelings you never felt? <span class="hero-heart">&hearts;</span></h1>
     <p class="lead">
       Tap a quick message below, read what the AI changed it into, and vote in 15 seconds.
     </p>
@@ -590,12 +657,43 @@ function pickStyle(cond) {
   }
 }
 
+function hopFawn() {
+  const fawn = document.getElementById("fawnMascot");
+  if (!fawn) return;
+  fawn.classList.remove("hop");
+  void fawn.offsetWidth;
+  fawn.classList.add("hop");
+}
+
+function burstSparkles(el) {
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const icons = ["♥", "✦", "✿", "♥", "✦"];
+  const colors = ["#8b1e2b", "#f6dfea", "#fcf4d4", "#dcecf6", "#b4784f"];
+  icons.forEach((ch, idx) => {
+    const s = document.createElement("span");
+    s.className = "sparkle-dot";
+    s.textContent = ch;
+    s.style.left = `${r.left + r.width / 2}px`;
+    s.style.top = `${r.top + 6}px`;
+    s.style.color = colors[idx % colors.length];
+    s.style.setProperty("--dx", `${(idx - 2) * 22}px`);
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1100);
+  });
+}
+
 function showOutput(origText, aiText) {
   lastAIOutput = aiText;
   document.getElementById("userMeta").textContent = "Original message";
   document.getElementById("userBubbleTxt").textContent = origText;
   document.getElementById("aiMeta").textContent = "What the AI wrote";
   document.getElementById("aiBubbleTxt").textContent = aiText;
+  document.querySelectorAll(".bubble").forEach(b => {
+    b.classList.remove("pop");
+    void b.offsetWidth;
+    b.classList.add("pop");
+  });
 }
 
 async function runBuiltInBot() {
@@ -635,7 +733,10 @@ async function runBuiltInBot() {
 function setStars(n) {
   curStars = n;
   document.querySelectorAll("#starRow .star-btn").forEach((b, idx) => {
-    b.classList.toggle("lit", idx < n);
+    b.classList.remove("lit");
+    if (idx < n) {
+      setTimeout(() => b.classList.add("lit"), idx * 45);
+    }
   });
   const labels = ["", "1/5 Totally chill", "2/5 A little emotional", "3/5 Clearly hurt", "4/5 Very dramatic", "5/5 Way over the top"];
   document.getElementById("starLabel").textContent = labels[n];
@@ -710,9 +811,14 @@ async function saveAndSend(mode) {
     const txt = `Verified Study Vote (${rec.example_id}):\nName: ${rec.sender_name}\nEmail: ${rec.sender_email}\nStars: ${rec.drama_stars_1_5}/5\nAdded drama?: ${rec.mcq_added_unfelt_emotion}\nHow I'd feel: ${rec.mcq_sender_feeling_if_sent}`;
     navigator.clipboard.writeText(txt).then(() => {
       banner.textContent = "Copied with your name & email! Paste it in WhatsApp to Zaveriya.";
+      burstSparkles(document.getElementById("submitVoteBtn"));
+      hopFawn();
     });
     return;
   }
+
+  burstSparkles(document.getElementById("submitVoteBtn"));
+  hopFawn();
 
   if (SHEET_WEBHOOK_URL) {
     banner.textContent = "Saving your verified vote to the study database...";
