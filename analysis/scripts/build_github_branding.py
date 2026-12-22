@@ -24,73 +24,78 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 from PIL import Image, ImageFilter
 
-def build_leopard_tile(out_path: Path, w: int = 480, h: int = 240, seed: int = 7) -> str:
-    """Create a seamless toroidal muted taupe/espresso leopard-fur tile matching the reference."""
+def build_deer_tile(out_path: Path, w: int = 480, h: int = 240, seed: int = 11) -> str:
+    """Create a seamless toroidal velvety spotted fawn/deer-skin tile."""
     rng = np.random.default_rng(seed)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
 
+    # Warm doe/fawn caramel-tan fur base with subtle mottled sheen
     base = np.zeros((h, w), dtype=np.float32)
     for k in range(1, 5):
         phx, phy = rng.uniform(0, 2 * np.pi, 2)
-        base += (0.55 / k) * np.sin(2 * np.pi * k * xx / w + phx) * np.cos(2 * np.pi * k * yy / h + phy)
+        base += (0.5 / k) * np.sin(2 * np.pi * k * xx / w + phx) * np.cos(2 * np.pi * k * yy / h + phy)
     base = (base - base.min()) / (base.max() - base.min() + 1e-6)
 
-    r = 148 + 64 * base
-    g = 128 + 58 * base
-    b = 104 + 52 * base
+    # Velvety fawn undercoat (#a56a43 -> #c98e62)
+    r = 166 + 38 * base
+    g = 107 + 34 * base
+    b = 67 + 28 * base
     img = np.stack([r, g, b], axis=-1)
 
-    n_spots = 38
-    centers_x = rng.uniform(0, w, n_spots)
-    centers_y = rng.uniform(0, h, n_spots)
-    radii_a = rng.uniform(11.0, 20.0, n_spots)
-    radii_b = radii_a * rng.uniform(0.65, 0.92, n_spots)
-    angles = rng.uniform(0, np.pi, n_spots)
-    gap_angles = rng.uniform(0, 2 * np.pi, n_spots)
+    # Subtle darker warm russet streaks before cream fawn spots
+    n_streaks = 16
+    for sx, sy, sra, srb, sang in zip(
+        rng.uniform(0, w, n_streaks),
+        rng.uniform(0, h, n_streaks),
+        rng.uniform(22, 42, n_streaks),
+        rng.uniform(10, 18, n_streaks),
+        rng.uniform(-0.35, 0.35, n_streaks),
+    ):
+        dx = ((xx - sx + w / 2) % w) - w / 2
+        dy = ((yy - sy + h / 2) % h) - h / 2
+        xr = dx * np.cos(sang) + dy * np.sin(sang)
+        yr = -dx * np.sin(sang) + dy * np.cos(sang)
+        fade = np.exp(-((xr / sra) ** 2 + (yr / srb) ** 2)) * 0.22
+        img[:, :, 0] = img[:, :, 0] * (1 - fade) + 128 * fade
+        img[:, :, 1] = img[:, :, 1] * (1 - fade) + 74 * fade
+        img[:, :, 2] = img[:, :, 2] * (1 - fade) + 42 * fade
 
-    for cx, cy, ra, rb, ang, ga in zip(centers_x, centers_y, radii_a, radii_b, angles, gap_angles):
+    # Scattered organic creamy-ivory fawn spots (slightly elongated along coat direction)
+    n_spots = 62
+    cx_list = rng.uniform(0, w, n_spots)
+    cy_list = rng.uniform(0, h, n_spots)
+    ra_list = rng.uniform(6.2, 13.5, n_spots)
+    rb_list = ra_list * rng.uniform(0.58, 0.85, n_spots)
+    ang_list = rng.uniform(-0.35, 0.35, n_spots)
+    phase_list = rng.uniform(0, 2 * np.pi, n_spots)
+
+    for cx, cy, ra, rb, ang, ph in zip(cx_list, cy_list, ra_list, rb_list, ang_list, phase_list):
         dx = ((xx - cx + w / 2) % w) - w / 2
         dy = ((yy - cy + h / 2) % h) - h / 2
         xr = dx * np.cos(ang) + dy * np.sin(ang)
         yr = -dx * np.sin(ang) + dy * np.cos(ang)
-        norm_r = np.sqrt((xr / ra) ** 2 + (yr / rb) ** 2)
         theta = np.arctan2(yr, xr)
-        wobble = 0.14 * np.sin(3 * theta + ga) + 0.08 * np.cos(5 * theta - ga)
-        nr = norm_r + wobble
+        wobble = 0.12 * np.sin(3 * theta + ph) + 0.06 * np.cos(5 * theta - ph)
+        nr = np.maximum(0.0, np.sqrt((xr / ra) ** 2 + (yr / rb) ** 2) + wobble)
 
-        core = np.clip(1.0 - (nr / 0.72) ** 4, 0, 1)
-        img[:, :, 0] = img[:, :, 0] * (1 - 0.52 * core) + 122 * (0.52 * core)
-        img[:, :, 1] = img[:, :, 1] * (1 - 0.52 * core) + 92 * (0.52 * core)
-        img[:, :, 2] = img[:, :, 2] * (1 - 0.52 * core) + 65 * (0.52 * core)
+        # Soft velvety cream-ivory fawn spot (#faf1e4)
+        spot = np.clip(1.0 - (nr ** 4.2), 0, 1) * 0.92
+        img[:, :, 0] = img[:, :, 0] * (1 - spot) + 250 * spot
+        img[:, :, 1] = img[:, :, 1] * (1 - spot) + 240 * spot
+        img[:, :, 2] = img[:, :, 2] * (1 - spot) + 225 * spot
 
-        ring = np.exp(-((nr - 0.88) ** 2) / 0.042)
-        ang_diff = np.abs(np.arctan2(np.sin(theta - ga), np.cos(theta - ga)))
-        ang_mask = np.clip((ang_diff - 0.48) * 2.5, 0.18, 1.0)
-        ring_alpha = np.clip(ring * ang_mask * 0.94, 0, 0.95)
-        img[:, :, 0] = img[:, :, 0] * (1 - ring_alpha) + 36 * ring_alpha
-        img[:, :, 1] = img[:, :, 1] * (1 - ring_alpha) + 23 * ring_alpha
-        img[:, :, 2] = img[:, :, 2] * (1 - ring_alpha) + 18 * ring_alpha
-
-    for _ in range(28):
-        fx, fy = rng.uniform(0, w), rng.uniform(0, h)
-        fr = rng.uniform(3.2, 6.2)
-        dx = ((xx - fx + w / 2) % w) - w / 2
-        dy = ((yy - fy + h / 2) % h) - h / 2
-        spot = np.clip(1.0 - (dx * dx + dy * dy) / (fr * fr), 0, 1)
-        img[:, :, 0] = img[:, :, 0] * (1 - 0.85 * spot) + 34 * (0.85 * spot)
-        img[:, :, 1] = img[:, :, 1] * (1 - 0.85 * spot) + 22 * (0.85 * spot)
-        img[:, :, 2] = img[:, :, 2] * (1 - 0.85 * spot) + 18 * (0.85 * spot)
-
-    hair = rng.normal(0, 11, (h, w // 2))
+    # Soft fine horizontal-angled fur hair texture
+    hair = rng.normal(0, 8.5, (h, w // 2))
     hair = np.repeat(hair, 2, axis=1)
     img += hair[:, :, None]
+
     pil_img = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), mode="RGB")
-    pil_img = pil_img.filter(ImageFilter.GaussianBlur(radius=0.75))
+    pil_img = pil_img.filter(ImageFilter.GaussianBlur(radius=0.8))
     pil_img.save(out_path, optimize=True)
     return out_path.resolve().as_uri()
 
 
-LEOPARD_URI = ""
+DEER_URI = ""
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 ASSETS = ROOT / "assets"
@@ -176,8 +181,8 @@ def build_hero() -> None:
   }}
   .leopard-top {{
     height: 108px;
-    background-color: #9e846a;
-    background-image: linear-gradient(rgba(32,18,14,0.28), rgba(32,18,14,0.28)), url('{LEOPARD_URI}');
+    background-color: #b4784f;
+    background-image: linear-gradient(rgba(48,24,14,0.20), rgba(48,24,14,0.20)), url('{DEER_URI}');
     background-size: 260px 185px;
     border-bottom: 1.5px solid #3b1c20;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -231,7 +236,7 @@ def build_hero() -> None:
 <body>
   <div>
     <div class="leopard-top">
-      <div class="brand-w">Dear <em>skin</em></div>
+      <div class="brand-w">research <em>paper</em></div>
       <div class="sub-w">Zaveriya Salim Mulla &bull; AI &times; Human Psychology</div>
     </div>
     <div class="pill-nav">
@@ -431,8 +436,8 @@ def build_footer() -> None:
   }}
   .mid {{
     flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px;
-    background-color: #9e846a;
-    background-image: linear-gradient(rgba(32,18,14,0.28), rgba(32,18,14,0.28)), url('{LEOPARD_URI}');
+    background-color: #b4784f;
+    background-image: linear-gradient(rgba(48,24,14,0.20), rgba(48,24,14,0.20)), url('{DEER_URI}');
     background-size: 260px 185px;
   }}
   .mid span {{
@@ -463,14 +468,14 @@ def build_footer() -> None:
 
 
 def main() -> None:
-    global LEOPARD_URI
+    global DEER_URI
     ASSETS.mkdir(parents=True, exist_ok=True)
-    LEOPARD_URI = build_leopard_tile(ASSETS / "leopard_trim.png")
+    DEER_URI = build_deer_tile(ASSETS / "deer_trim.png")
     build_hero()
     build_proof_strip()
     build_aesthetic_chart()
     build_footer()
-    print("Generated seamless leopard tile + 4 Light Editorial GitHub assets in", ASSETS)
+    print("Generated seamless deer-skin tile + 4 Light Editorial GitHub assets in", ASSETS)
 
 
 if __name__ == "__main__":
