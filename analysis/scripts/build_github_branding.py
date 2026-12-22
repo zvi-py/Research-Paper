@@ -164,7 +164,7 @@ def build_hero() -> None:
       Is AI <em>Rewiring</em> the Human Mind?<br>
       <span class="tag-blue">evidence-led</span> <em>Psychological</em> Effects of AI Texts <span class="heart">&hearts;</span>
     </h1>
-    <div class="cta-pill">480 Live LLM Rewrites &bull; Indian Peer Study &bull; Pre-Registered Protocol</div>
+    <div class="cta-pill">480 Live LLM Rewrites &bull; Interactive Peer Study &bull; Pre-Registered Protocol</div>
   </div>
   <div class="ticker">
     AI-Mediated Communication &nbsp;&#10042;&nbsp; Emotional Amplification Audit &nbsp;&#10042;&nbsp; Self-Perception Theory &nbsp;&#10042;&nbsp; Affect Labeling &nbsp;&#10042;&nbsp; Open Data &amp; Code

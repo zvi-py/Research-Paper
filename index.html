@@ -456,7 +456,7 @@
       <div class="badge">(AI &times; HUMAN PSYCHOLOGY RESEARCH STUDY)</div>
       <h1>When AI Rewrites Your Text, <span class="pill-inline">evidence-led</span> Does It <em>Add</em> Feelings You Never Felt? <span style="color:var(--cherry);">&#9829;</span></h1>
       <p class="lead">
-        Ever typed a calm text to a friend, asked ChatGPT to <em>&ldquo;make it sound more emotional&rdquo;</em>, and got back pure drama? Tap any everyday Indian example below to see what AI writes&mdash;and vote in 20 seconds.
+        Ever typed a calm text to a friend, asked ChatGPT to <em>&ldquo;make it sound more emotional&rdquo;</em>, and got back pure drama? Tap any everyday example below to see what AI writes&mdash;and vote in 20 seconds.
       </p>
     </div>
     <div class="hero-ticker">
@@ -464,10 +464,10 @@
     </div>
   </section>
 
-  <!-- SECTION 1: BUILT-IN BOT + INDIAN EXAMPLES -->
+  <!-- SECTION 1: BUILT-IN BOT + EVERYDAY EXAMPLES -->
   <section class="card">
     <div class="card-head">
-      <h2 class="card-title">1. Try an Indian Everyday Example (or Write Your Own Pretend Text)</h2>
+      <h2 class="card-title">1. Try an Everyday Example (or Write Your Own Pretend Text)</h2>
       <span class="step-num" id="botModeTag">INSTANT PRE-TESTED + LIVE BOT READY</span>
     </div>
 
@@ -592,7 +592,7 @@
 </main>
 
 <script>
-// Relatable Indian everyday examples paired with real observed outputs or live /api/rewrite bot calls
+// Relatable everyday examples paired with real observed outputs or live /api/rewrite bot calls
 const EXAMPLES = [
   {
     "id": "IN_ROHAN",
@@ -754,7 +754,7 @@ async function runBuiltInBot() {
     document.getElementById("userMeta").textContent = `READY FOR CHATGPT (${curCond.toUpperCase()})`;
     document.getElementById("userBubbleTxt").textContent = `${COND_PROMPTS[curCond]}\n\nMessage: "${draft}"`;
     document.getElementById("aiMeta").textContent = "STATIC HOST NOTICE";
-    document.getElementById("aiBubbleTxt").textContent = "GitHub Pages does not run a backend API key safely. Pick any preset Indian example above to inspect real outputs immediately, or open 'Power Users' below to paste your ChatGPT reply!";
+    document.getElementById("aiBubbleTxt").textContent = "GitHub Pages does not run a backend API key safely. Pick any preset example above to inspect real outputs immediately, or open 'Power Users' below to paste your ChatGPT reply!";
   }
 }
 

@@ -6,7 +6,7 @@
 
 <br><br>
 
-[![Live Web App](https://img.shields.io/badge/LIVE%20STUDY%20APP-Indian%20Examples%20%26%205--Star%20Vote-3b1c20?style=for-the-badge&labelColor=f6dfea)](https://zvi-py.github.io/Research-Paper/)
+[![Live Web App](https://img.shields.io/badge/LIVE%20STUDY%20APP-Interactive%20Examples%20%26%205--Star%20Vote-3b1c20?style=for-the-badge&labelColor=f6dfea)](https://zvi-py.github.io/Research-Paper/)
 [![Draft Paper PDF](https://img.shields.io/badge/PAPER%20PDF-6%20Pages%20Two--Column-3b1c20?style=for-the-badge&labelColor=fcf4d4)](paper/draft_paper.pdf)
 [![Study 1 Complete](https://img.shields.io/badge/STUDY%201-480%20Live%20AI%20Outputs-3b1c20?style=for-the-badge&labelColor=dcecf6)](study1/data/raw_outputs.jsonl)
 [![Verified Literature](https://img.shields.io/badge/LITERATURE-33%20Verified%20Papers-fffdf9?style=for-the-badge&labelColor=878f2e)](lit/lit_matrix.csv)
@@ -30,7 +30,7 @@ Millions of people now use ChatGPT, Gemini, and AI writing assistants to rewrite
 2. **Does reading "your own" AI-amplified draft change how you feel? (Study 2 — Pre-Registered Protocol):** Under *Self-Perception Theory* (Bem, 1972) and *Anger Rumination* (Bushman, 2002), seeing intensified hurt in first-person voice could escalate negative emotion; under *Affect Labeling* (Lieberman et al., 2007), externalizing distress might calm it. Study 2 sets up a 3-arm human RCT (`N = 471`) to test these competing predictions directly.
 
 > **Interactive Peer Demo (No Coding Needed):**  
-> Try real Indian everyday text examples, test the built-in AI rewrite bot, vote in 20 seconds, or upload real ChatGPT screenshots:  
+> Try real everyday text examples, test the built-in AI rewrite bot, vote in 20 seconds, or upload real ChatGPT screenshots:  
 > **[https://zvi-py.github.io/Research-Paper/](https://zvi-py.github.io/Research-Paper/)**
 
 ---
@@ -77,7 +77,7 @@ We authored **60 balanced fictional conflict drafts** (`friend`, `partner`, `roo
 
 ```text
 Research-Paper/
-├── index.html                           # Light Editorial interactive peer site (Indian examples, bot, 5-star & MCQ vote)
+├── index.html                           # Light Editorial interactive peer site (everyday examples, bot, 5-star & MCQ vote)
 ├── api/rewrite.js                       # Zero-key-exposure Vercel serverless LLM bot endpoint (/api/rewrite)
 ├── vercel.json                          # Clean URL config for live Vercel bot deployment
 ├── PROJECT_BRIEF.md                     # Research charter & 9 non-negotiable integrity rules
