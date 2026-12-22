@@ -1,9 +1,9 @@
 # Literature Review & Novelty Report (Phase 1 / Gate 1)
 
-**Project:** *Words We Never Felt: Does AI Rewriting Change How We Feel About a Conflict?* (Umbrella topic: *Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression*)  
+**Project:** *Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression* (Umbrella topic: *Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression*)  
 **Verification & Search Date:** 2026-12-21  
-**Full Evidence Matrix:** [`lit_matrix.csv`](file:///C:/Users/Zaveriya/.gemini/antigravity/scratch/words-we-never-felt/lit/lit_matrix.csv) (33 verified entries)  
-**Complete Search Log:** [`search_log.md`](file:///C:/Users/Zaveriya/.gemini/antigravity/scratch/words-we-never-felt/logs/search_log.md)
+**Full Evidence Matrix:** [`lit_matrix.csv`](file:///C:/Users/Zaveriya/.gemini/antigravity/scratch/ai-mediated-emotional-expression/lit/lit_matrix.csv) (33 verified entries)  
+**Complete Search Log:** [`search_log.md`](file:///C:/Users/Zaveriya/.gemini/antigravity/scratch/ai-mediated-emotional-expression/logs/search_log.md)
 
 ---
 

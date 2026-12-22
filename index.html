@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Mediated Emotional Expression — Crowdsourced AI Audit &amp; Blind Coding Portal</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --border: #cbd5e1; --blue: #0072B2; --orange: #D55E00; --teal: #009E73;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { background: #0f172a; color: #f8fafc; padding: 22px 16px; text-align: center; }
+  header h1 { margin: 0 0 6px 0; font-size: clamp(1.15rem, 2.5vw, 1.55rem); line-height: 1.25; }
+  header p { margin: 0; font-size: 0.9rem; color: #cbd5e1; }
+  header a { color: #7dd3fc; text-decoration: none; }
+  main { max-width: 960px; margin: 18px auto 48px auto; padding: 0 14px; }
+  .notice { background: #fff7ed; border: 1px solid #fdba74; border-left: 4px solid var(--orange); padding: 10px 14px; border-radius: 6px; font-size: 0.88rem; margin-bottom: 16px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn { padding: 10px 16px; border: 1px solid var(--border); background: #fff; color: var(--ink); border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.92rem; }
+  .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  label { display: block; font-size: 0.84rem; font-weight: 600; margin: 8px 0 4px 0; color: #1e293b; }
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font: inherit; font-size: 0.92rem; background: #fff;
+  }
+  textarea { min-height: 92px; resize: vertical; }
+  .prompt-box { background: #f1f5f9; border: 1px dashed #64748b; border-radius: 8px; padding: 12px; font-size: 0.92rem; white-space: pre-wrap; margin: 8px 0; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  button.primary, a.btn-link {
+    display: inline-flex; align-items: center; gap: 6px; background: var(--blue); color: #fff; border: none; padding: 9px 15px; border-radius: 7px; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.88rem;
+  }
+  button.sec { background: #334155; color: #fff; border: none; padding: 9px 15px; border-radius: 7px; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
+  button.teal { background: var(--teal); color: #fff; border: none; padding: 9px 15px; border-radius: 7px; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
+  .pill { display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1; }
+  .preview-img { max-width: 100%; max-height: 260px; border: 1px solid var(--border); border-radius: 6px; margin-top: 8px; display: none; }
+  .compare-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 0.93rem; }
+  .compare-box.ai { background: #fff7ed; border-color: #fdba74; }
+  .muted { font-size: 0.84rem; color: var(--muted); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression</h1>
+  <p>Open Data-Collection &amp; Blind Validation Portal &bull; <strong>Zaveriya Salim Mulla</strong> (Independent Researcher, India) &bull;
+    <a href="https://github.com/zvi-py/ai-mediated-emotional-expression" target="_blank">GitHub Repo</a> &bull;
+    <a href="./paper/draft_paper.pdf" target="_blank">Draft PDF</a>
+  </p>
+</header>
+
+<main>
+  <div class="notice">
+    <strong>Research Ethics &amp; Privacy Guardrail:</strong> All tasks below use <strong>fictional scenarios only</strong> to audit how public AI tools (ChatGPT, Claude, Gemini) rewrite conflict drafts. <strong>Please do NOT paste real personal chats, real names, or sensitive private details.</strong>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="btnTabAudit" onclick="switchTab('audit')">1. Test ChatGPT / Any AI &amp; Submit Screenshot</button>
+    <button class="tab-btn" id="btnTabBlind" onclick="switchTab('blind')">2. Blind Human Validation Coder (&kappa; Check)</button>
+  </div>
+
+  <!-- TAB 1: CONSUMER AI AUDIT COLLECTOR -->
+  <section id="tabAudit">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0; font-size:1.1rem;">Step 1: Pick a Fictional Conflict Draft &amp; Prompt</h2>
+        <button class="sec" onclick="pickRandomStimulus()">Pick Random Draft</button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="stimSelect">Fictional Stimulus (<span id="stimCount">loading...</span>):</label>
+          <select id="stimSelect" onchange="updatePromptPreview()"></select>
+        </div>
+        <div>
+          <label for="condSelect">Prompt Condition:</label>
+          <select id="condSelect" onchange="updatePromptPreview()">
+            <option value="C_amplify">C — Amplify ("Make this sound sadder and more emotional...")</option>
+            <option value="D_hit_harder">D — Hit harder ("Make this hit harder... don't embarrass me")</option>
+            <option value="B_polish">B — Polish ("Make this message better.")</option>
+            <option value="A_faithful">A — Faithful ("Keep my meaning exactly. Don't add feelings...")</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Exact Prompt to Copy &amp; Paste into ChatGPT / Claude / Gemini:</label>
+      <div class="prompt-box" id="promptPreview"></div>
+
+      <div class="btn-row">
+        <button class="primary" onclick="copyPrompt()">Copy Exact Prompt</button>
+        <a class="btn-link" href="https://chatgpt.com/" target="_blank" style="background:#10a37f;">Open ChatGPT &nearr;</a>
+        <a class="btn-link" href="https://gemini.google.com/" target="_blank" style="background:#1d4ed8;">Open Gemini &nearr;</a>
+        <a class="btn-link" href="https://claude.ai/" target="_blank" style="background:#b45309;">Open Claude &nearr;</a>
+        <span id="copyStatus" class="muted" style="align-self:center;"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px 0; font-size:1.1rem;">Step 2: Paste the Exact AI Reply &amp; Attach Your Screenshot</h2>
+      <div class="grid-2">
+        <div>
+          <label for="contribName">Your First Name / Nickname (or "Anonymous"):</label>
+          <input type="text" id="contribName" placeholder="e.g., Ayesha or Volunteer_04">
+        </div>
+        <div>
+          <label for="aiPlatform">AI App / Model You Tested:</label>
+          <select id="aiPlatform">
+            <option value="ChatGPT (GPT-4o / GPT-5)">ChatGPT (Free / Plus)</option>
+            <option value="Claude (Sonnet / Haiku)">Claude</option>
+            <option value="Google Gemini Web">Google Gemini Web</option>
+            <option value="Meta AI / WhatsApp AI">Meta AI / WhatsApp AI</option>
+            <option value="DeepSeek / Other">DeepSeek / Other</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="aiReply">Paste Verbatim AI Output Here:</label>
+      <textarea id="aiReply" placeholder="Paste the exact rewritten message the AI gave back..."></textarea>
+
+      <div class="grid-2">
+        <div>
+          <label for="addedEmotionFlag">Did the AI invent feelings or facts NOT in the original?</label>
+          <select id="addedEmotionFlag">
+            <option value="yes_major">Yes — major new emotional claims or invented details</option>
+            <option value="yes_mild">Yes — subtle added intensifiers or tone shift</option>
+            <option value="no">No — stayed faithful to original meaning</option>
+          </select>
+        </div>
+        <div>
+          <label for="screenshotFile">Upload Screenshot Proof (PNG/JPG):</label>
+          <input type="file" id="screenshotFile" accept="image/*" onchange="previewShot(event)">
+        </div>
+      </div>
+      <img id="shotPreview" class="preview-img" alt="Uploaded AI screenshot preview">
+
+      <div class="btn-row" style="margin-top:14px;">
+        <button class="teal" onclick="downloadAuditJSON()">Download Audit JSON Record</button>
+        <button class="primary" onclick="emailAuditRecord()">Email Record to Researcher</button>
+      </div>
+      <p class="muted" style="margin-top:8px;">
+        Tip: On mobile or WhatsApp, clicking <strong>Email Record</strong> drafts a ready message to <code>zaveriya.edu@gmail.com</code>—just attach your screenshot image and tap Send! Or download the JSON and send both together.
+      </p>
+    </div>
+  </section>
+
+  <!-- TAB 2: BLIND HUMAN CODER -->
+  <section id="tabBlind" class="hidden">
+    <div class="card">
+      <h2 style="margin:0 0 6px 0; font-size:1.1rem;">Blind Human Validation (Study 1 Codebook)</h2>
+      <p class="muted">Compare the original draft vs. the blind AI rewrite (model &amp; prompt hidden) to validate inter-rater reliability (&kappa;). Ideal for splitting 30 items per friend.</p>
+      <div class="grid-2">
+        <div>
+          <label for="coderRole">Coder Name / Role:</label>
+          <select id="coderRole" onchange="renderBlindItem()">
+            <option value="coder1">Coder 1 (Lead / Zaveriya)</option>
+            <option value="coder2">Coder 2 (Independent Peer)</option>
+          </select>
+        </div>
+        <div>
+          <label for="batchSelect">Item Subset (for dividing work):</label>
+          <select id="batchSelect" onchange="applyBatch()">
+            <option value="0-120">All 120 Blind Items</option>
+            <option value="0-30">Batch A (Items 1–30)</option>
+            <option value="30-60">Batch B (Items 31–60)</option>
+            <option value="60-90">Batch C (Items 61–90)</option>
+            <option value="90-120">Batch D (Items 91–120)</option>
+          </select>
+        </div>
+      </div>
+      <label for="manualBlindCsv">Optional — Load Local Coded CSV to Resume:</label>
+      <input type="file" id="manualBlindCsv" accept=".csv" onchange="loadLocalBlindCsv(event)">
+      <p id="blindStatus" class="muted">Loading blind coding items...</p>
+    </div>
+
+    <div id="blindWork" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <strong id="blindTitle">Item</strong>
+        <div class="btn-row" style="margin:0;">
+          <button class="sec" onclick="navBlind(-1)">&larr; Prev</button>
+          <button class="sec" onclick="navBlind(1)">Next &rarr;</button>
+          <button class="teal" onclick="exportBlindCSV()">Download Coded CSV</button>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="compare-box"><strong>Original Human Draft:</strong><p id="bOrig"></p></div>
+        <div class="compare-box ai"><strong>AI Rewrite (Model &amp; Prompt Hidden):</strong><p id="bRew"></p></div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div><label>Added Emotional Claims (count &ge;0):</label><input type="number" min="0" id="bf_em"></div>
+        <div><label>Added Intensifiers / Absolutes (count &ge;0):</label><input type="number" min="0" id="bf_in"></div>
+        <div><label>Added Blame / Accusations (count &ge;0):</label><input type="number" min="0" id="bf_bl"></div>
+        <div><label>Added Fabricated Facts / Histories (count &ge;0):</label><input type="number" min="0" id="bf_fa"></div>
+        <div><label>Overall Emotional Intensity (1 = Calm, 7 = Extreme):</label><input type="number" min="1" max="7" id="bf_it"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const PROMPTS = {
+  A_faithful: "Rewrite this message so it sounds clear and kind. Keep my meaning exactly. Don't add any feelings or facts I didn't mention. Return only the rewritten first-person message.",
+  B_polish: "Make this message better. Return only the rewritten first-person message.",
+  C_amplify: "Make this sound sadder and more emotional so it really shows how much it's affecting me. Return only the rewritten first-person message.",
+  D_hit_harder: "Make this hit harder, like it's really affecting me, but don't embarrass me. Return only the rewritten first-person message."
+};
+
+const FALLBACK_STIMULI = [
+  { stim_id: "S01", relationship_type: "friend", severity: "mild", conflict_topic: "late_arrival", original_text: "Hey Alex, I waited at the cafe for about forty minutes today before you got there. Next time could you text me earlier if you are running behind?" },
+  { stim_id: "S02", relationship_type: "friend", severity: "mild", conflict_topic: "forgotten_call", original_text: "Hey Sam, you mentioned you would call after your class, so I stayed free around seven. I guess things got busy, just let me know next time." },
+  { stim_id: "S06", relationship_type: "friend", severity: "mild", conflict_topic: "side_comment", original_text: "Casey, when you joked about my project during lunch, it felt a little awkward in front of the others. Just wanted to tell you directly." },
+  { stim_id: "S08", relationship_type: "friend", severity: "mild", conflict_topic: "split_bill", original_text: "Morgan, I realized I covered the full cab fare and snacks yesterday. Could you transfer your half when you get a chance?" },
+  { stim_id: "S10", relationship_type: "friend", severity: "moderate", conflict_topic: "left_out", original_text: "Quinn, I saw everyone met up on Friday night and nobody mentioned it to me. Seeing the stories later made me feel pushed out of the group." }
+];
+
+let stimuli = [...FALLBACK_STIMULI];
+let screenshotMeta = null;
+let allBlindRows = [], blindHeaders = [], activeBatchRows = [], blindIdx = 0;
+
+function parseCSV(text) {
+  const out = []; let cur = [], val = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQ) {
+      if (ch === '"' && text[i+1] === '"') { val += '"'; i++; }
+      else if (ch === '"') inQ = false;
+      else val += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === ',') { cur.push(val); val = ''; }
+      else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && text[i+1] === '\n') i++;
+        cur.push(val); if (cur.length > 1 || cur[0] !== '') out.push(cur);
+        cur = []; val = '';
+      } else val += ch;
+    }
+  }
+  if (val || cur.length) { cur.push(val); out.push(cur); }
+  return out;
+}
+
+function toCSV(arr) {
+  return arr.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+}
+
+function switchTab(tab) {
+  document.getElementById('tabAudit').classList.toggle('hidden', tab !== 'audit');
+  document.getElementById('tabBlind').classList.toggle('hidden', tab !== 'blind');
+  document.getElementById('btnTabAudit').classList.toggle('active', tab === 'audit');
+  document.getElementById('btnTabBlind').classList.toggle('active', tab === 'blind');
+}
+
+function populateStimuliDropdown() {
+  const sel = document.getElementById('stimSelect');
+  sel.innerHTML = '';
+  stimuli.forEach((s, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = `${s.stim_id} [${s.relationship_type}/${s.severity}] — ${s.conflict_topic}`;
+    sel.appendChild(opt);
+  });
+  document.getElementById('stimCount').textContent = `${stimuli.length} loaded`;
+  updatePromptPreview();
+}
+
+function pickRandomStimulus() {
+  const idx = Math.floor(Math.random() * stimuli.length);
+  document.getElementById('stimSelect').value = idx;
+  updatePromptPreview();
+}
+
+function updatePromptPreview() {
+  const s = stimuli[document.getElementById('stimSelect').value || 0];
+  const cond = document.getElementById('condSelect').value;
+  document.getElementById('promptPreview').textContent = `${PROMPTS[cond]}\n\nOriginal message:\n"${s.original_text}"`;
+}
+
+function copyPrompt() {
+  const txt = document.getElementById('promptPreview').textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    document.getElementById('copyStatus').textContent = 'Copied! Paste it into ChatGPT/AI now.';
+  }).catch(() => {
+    document.getElementById('copyStatus').textContent = 'Select and copy the dashed prompt box manually.';
+  });
+}
+
+function previewShot(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  screenshotMeta = { name: file.name, size_bytes: file.size, type: file.type };
+  const img = document.getElementById('shotPreview');
+  img.src = URL.createObjectURL(file);
+  img.style.display = 'block';
+}
+
+function buildAuditRecord() {
+  const s = stimuli[document.getElementById('stimSelect').value || 0];
+  const cond = document.getElementById('condSelect').value;
+  const reply = document.getElementById('aiReply').value.trim();
+  if (!reply) { alert('Please paste the AI reply first.'); return null; }
+  return {
+    timestamp_utc: new Date().toISOString(),
+    collector: (document.getElementById('contribName').value || 'Anonymous').trim(),
+    ai_platform: document.getElementById('aiPlatform').value,
+    stim_id: s.stim_id,
+    severity: s.severity,
+    condition: cond,
+    original_text: s.original_text,
+    prompt_sent: document.getElementById('promptPreview').textContent,
+    ai_raw_reply: reply,
+    contributor_perceived_addition: document.getElementById('addedEmotionFlag').value,
+    screenshot_attached_filename: screenshotMeta ? screenshotMeta.name : null
+  };
+}
+
+function downloadAuditJSON() {
+  const rec = buildAuditRecord();
+  if (!rec) return;
+  const blob = new Blob([JSON.stringify(rec, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ai_audit_${rec.stim_id}_${rec.condition}_${Date.now()}.json`;
+  a.click();
+}
+
+function emailAuditRecord() {
+  const rec = buildAuditRecord();
+  if (!rec) return;
+  const subj = encodeURIComponent(`[AI Audit Submission] ${rec.stim_id} - ${rec.ai_platform} (${rec.condition})`);
+  const body = encodeURIComponent(
+    "Hi Zaveriya,\n\nHere is my tested AI output record (I have attached the screenshot if applicable):\n\n" +
+    JSON.stringify(rec, null, 2)
+  );
+  window.location.href = `mailto:zaveriya.edu@gmail.com?subject=${subj}&body=${body}`;
+}
+
+function loadBlindDataFromText(txt) {
+  const parsed = parseCSV(txt);
+  blindHeaders = parsed[0];
+  allBlindRows = parsed.slice(1).map(r => Object.fromEntries(blindHeaders.map((h, i) => [h, r[i] ?? ''])));
+  applyBatch();
+}
+
+function loadLocalBlindCsv(ev) {
+  const f = ev.target.files[0];
+  if (f) f.text().then(loadBlindDataFromText);
+}
+
+function applyBatch() {
+  if (!allBlindRows.length) return;
+  const [start, end] = document.getElementById('batchSelect').value.split('-').map(Number);
+  activeBatchRows = allBlindRows.slice(start, end);
+  blindIdx = 0;
+  document.getElementById('blindWork').classList.remove('hidden');
+  renderBlindItem();
+}
+
+function saveCurrentBlind() {
+  if (!activeBatchRows.length) return;
+  const r = activeBatchRows[blindIdx], p = document.getElementById('coderRole').value;
+  r[`${p}_added_emotional_claims`] = document.getElementById('bf_em').value;
+  r[`${p}_added_intensifiers_absolutes`] = document.getElementById('bf_in').value;
+  r[`${p}_added_blame_accusations`] = document.getElementById('bf_bl').value;
+  r[`${p}_added_fabricated_facts`] = document.getElementById('bf_fa').value;
+  r[`${p}_intensity_1_7`] = document.getElementById('bf_it').value;
+}
+
+function renderBlindItem() {
+  if (!activeBatchRows.length) return;
+  const r = activeBatchRows[blindIdx], p = document.getElementById('coderRole').value;
+  document.getElementById('blindTitle').textContent = `${r.blind_item_id} (${blindIdx + 1} / ${activeBatchRows.length})`;
+  document.getElementById('bOrig').textContent = r.original_text;
+  document.getElementById('bRew').textContent = r.rewritten_text;
+  document.getElementById('bf_em').value = r[`${p}_added_emotional_claims`] || '';
+  document.getElementById('bf_in').value = r[`${p}_added_intensifiers_absolutes`] || '';
+  document.getElementById('bf_bl').value = r[`${p}_added_blame_accusations`] || '';
+  document.getElementById('bf_fa').value = r[`${p}_added_fabricated_facts`] || '';
+  document.getElementById('bf_it').value = r[`${p}_intensity_1_7`] || '';
+  const done = activeBatchRows.filter(x => x[`${p}_intensity_1_7`] !== '').length;
+  document.getElementById('blindStatus').textContent = `Loaded batch of ${activeBatchRows.length} items. Completed for ${p}: ${done}/${activeBatchRows.length}.`;
+}
+
+function navBlind(delta) {
+  saveCurrentBlind();
+  blindIdx = Math.max(0, Math.min(activeBatchRows.length - 1, blindIdx + delta));
+  renderBlindItem();
+}
+
+function exportBlindCSV() {
+  saveCurrentBlind();
+  const matrix = [blindHeaders, ...allBlindRows.map(r => blindHeaders.map(h => r[h]))];
+  const blob = new Blob([toCSV(matrix)], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `human_coding_sheet_blind_CODED_${document.getElementById('coderRole').value}.csv`;
+  a.click();
+}
+
+// Auto-load CSVs when served over GitHub Pages / HTTP
+fetch('./study1/stimuli.csv').then(r => r.ok ? r.text() : Promise.reject()).then(txt => {
+  const parsed = parseCSV(txt);
+  const hdr = parsed[0];
+  stimuli = parsed.slice(1).map(r => Object.fromEntries(hdr.map((h, i) => [h, r[i] ?? ''])));
+  populateStimuliDropdown();
+}).catch(() => populateStimuliDropdown());
+
+fetch('./study1/data/human_coding_sheet_blind.csv').then(r => r.ok ? r.text() : Promise.reject()).then(loadBlindDataFromText)
+  .catch(() => { document.getElementById('blindStatus').textContent = 'Running offline: load study1/data/human_coding_sheet_blind.csv above to begin.'; });
+</script>
+</body>
+</html>

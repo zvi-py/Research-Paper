@@ -1,6 +1,6 @@
 # Institutional Ethics Application Draft (`ethics_application_draft.md`)
 
-**Project Title:** *Words We Never Felt: Does AI Rewriting Change How We Feel About a Conflict?*  
+**Project Title:** *Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression*  
 **Applicant:** Zaveriya (B.E. Student, Dept. of AI & Data Science, VTU-affiliated institution, India)  
 **Faculty Mentor:** [To be assigned & co-signed before submission]  
 **Study Phase:** Pre-submission draft (**Integrity Rule 7:** Zero human data collected until written approval or official exemption is obtained).

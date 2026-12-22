@@ -1,6 +1,6 @@
 # Participant Information & Informed Consent Form (Draft for Ethics Submission)
 
-**Project Title:** Everyday Messaging and Conflict Appraisal (working cover title during data collection to prevent demand bias; full project: *Words We Never Felt: Does AI Rewriting Change How We Feel About a Conflict?*)  
+**Project Title:** Everyday Messaging and Conflict Appraisal (working cover title during data collection to prevent demand bias; full project: *Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression*)  
 **Lead Student Researcher:** Zaveriya, Department of Artificial Intelligence & Data Science (VTU-affiliated institution, India)  
 **Faculty Mentor:** [To be filled upon mentor sign-off]  
 **Ethics Approval Reference:** [Pending institutional ethics review — do not collect data until approved]

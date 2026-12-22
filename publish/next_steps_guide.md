@@ -8,7 +8,7 @@
 
 ## 1. Free Open-Science Setup (`$0`, No `.edu` Email Needed)
 1. **ORCID (`https://orcid.org/`):** Register your free persistent researcher ID listing affiliation as `Independent Researcher`.
-2. **GitHub + Zenodo DOI (`https://zenodo.org/`):** Link `https://github.com/zvi-py/words-we-never-felt` to Zenodo to mint a permanent citable DOI for your `480`-output Study 1 dataset and code.
+2. **GitHub + Zenodo DOI (`https://zenodo.org/`):** Link `https://github.com/zvi-py/ai-mediated-emotional-expression` to Zenodo to mint a permanent citable DOI for your `480`-output Study 1 dataset and code.
 3. **PsyArXiv / OSF Preprints (`https://www.psyarxiv.org/`):** Free (`$0`) open-access preprint server issuing an immediate DOI with **no university email or author endorsement barrier**. *(Alternative: `arXiv cs.HC/cs.CL`, also `$0`, requires an existing arXiv author endorsement.)*
 
 ---

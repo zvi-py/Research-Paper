@@ -1,8 +1,8 @@
-# Theoretical Framing: *"Words We Never Felt"*
+# Theoretical Framing: *"Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression"*
 
-**Project:** *Words We Never Felt: Does AI Rewriting Change How We Feel About a Conflict?* (Umbrella topic: *Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression*)  
+**Project:** *Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression* (Umbrella topic: *Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression*)  
 **Date:** 2026-12-21  
-**Evidence basis:** Verified metadata, abstracts, and open-access HTML texts inspected on 2026-12-21 (see [`lit_matrix.csv`](file:///C:/Users/Zaveriya/.gemini/antigravity/scratch/words-we-never-felt/lit/lit_matrix.csv) for DOI/URL checks and paywall notes).
+**Evidence basis:** Verified metadata, abstracts, and open-access HTML texts inspected on 2026-12-21 (see [`lit_matrix.csv`](file:///C:/Users/Zaveriya/.gemini/antigravity/scratch/ai-mediated-emotional-expression/lit/lit_matrix.csv) for DOI/URL checks and paywall notes).
 
 ---
 

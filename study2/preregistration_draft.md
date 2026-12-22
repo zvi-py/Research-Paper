@@ -5,7 +5,7 @@
 ---
 
 ## 1. Title
-*Words We Never Felt: Does AI Rewriting Change How We Feel About a Conflict?*
+*Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression*
 
 ## 2. Research Question & Hypotheses
 - **Primary Research Question:** When people use an AI to rewrite their message about an interpersonal conflict and the AI makes it more emotionally intense than their own words (`Amplified AI`), do they afterwards report feeling more hurt and angry, and judge the conflict as more serious, than people who revise their own message (`Own words`) or receive a meaning-preserving AI rewrite (`Faithful AI`)?

@@ -28,4 +28,4 @@
 
 ## Response Plan
 - All wording in `draft_paper.pdf` already respects **every honesty boundary** above: automated counts are explicitly labeled unvalidated pre-screen, single-model coverage due to 429/503 API outages is transparently disclosed, and zero Study 2 results are fabricated.
-- Next hands-on milestones for Zaveriya are tracked in [`publish/timeline.md`](file:///C:/Users/Zaveriya/.gemini/antigravity/scratch/words-we-never-felt/publish/timeline.md) and [`publish/next_steps_guide.md`](file:///C:/Users/Zaveriya/.gemini/antigravity/scratch/words-we-never-felt/publish/next_steps_guide.md).
+- Next hands-on milestones for Zaveriya are tracked in [`publish/timeline.md`](file:///C:/Users/Zaveriya/.gemini/antigravity/scratch/ai-mediated-emotional-expression/publish/timeline.md) and [`publish/next_steps_guide.md`](file:///C:/Users/Zaveriya/.gemini/antigravity/scratch/ai-mediated-emotional-expression/publish/next_steps_guide.md).

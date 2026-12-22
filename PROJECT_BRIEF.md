@@ -1,10 +1,10 @@
-# PROJECT BRIEF: "Words We Never Felt" / "Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression"
+# PROJECT BRIEF: "Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression" / "Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression"
 
 - **Project Start Date:** 2026-12-21
 - **Lead Researcher & Author:** Zaveriya (B.E. AI & Data Science, VTU, India)
 - **Umbrella / Proposed Title:** *Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression*
-- **Working Empirical Title (from Master Brief):** *Words We Never Felt: Does AI Rewriting Change How We Feel About a Conflict?*
-- **Active Workspace:** `C:\Users\Zaveriya\.gemini\antigravity\scratch\words-we-never-felt`
+- **Working Empirical Title (from Master Brief):** *Is AI Rewiring the Human Mind? The Psychological Consequences of AI-Mediated Emotional Expression*
+- **Active Workspace:** `C:\Users\Zaveriya\.gemini\antigravity\scratch\ai-mediated-emotional-expression`
 
 ## Non-Negotiable Integrity Rules
 1. **No fabricated data. Ever.** Any test data lives only in `/demo/` named `DEMO_SYNTHETIC_*` with header `"SYNTHETIC. NOT REAL. NEVER REPORT."`.

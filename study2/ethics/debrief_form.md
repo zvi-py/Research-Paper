@@ -3,7 +3,7 @@
 Thank you for taking part in this study!
 
 ## What This Study Was Really Testing
-Earlier, we told you this study examined everyday messaging tools. Specifically, this experiment (*"Words We Never Felt"*) tests whether **AI-rewritten conflict messages change how the sender feels**.
+Earlier, we told you this study examined everyday messaging tools. Specifically, this experiment tests whether **AI-rewritten conflict messages change how the sender feels**.
 
 Participants were randomly placed into one of three groups after writing their own draft reply to a fictional disagreement:
 1. **Own words:** You revised your own message without AI.
