@@ -15,7 +15,7 @@ I am an independent AI & Data Science researcher from India (`ORCID: [add-your-o
 
 Before completing final blind human-coder validation ($\kappa$) and cross-model checks, I would like to ask whether an empirical **LLM behavioral audit** quantifying how commercial language models inject unrequested emotional claims, intensifiers, blame, and fabricated relational histories into 60 personal conflict drafts across four user instructions (with zero human participants yet tested) falls within the journal's scope as a brief empirical report, or whether you require human experimental data (`Study 2`) for initial consideration.
 
-Manuscript archive & pre-screen code: https://github.com/zvi-py/ai-mediated-emotional-expression
+Manuscript archive & pre-screen code: https://github.com/zvi-py/Research-Paper
 
 Thank you for your guidance,  
 **Zaveriya Salim Mulla**  

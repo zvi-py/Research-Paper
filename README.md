@@ -5,7 +5,7 @@
 ### *An End-to-End Empirical Audit of AI-Added Emotional Claims & a Pre-Registered Human RCT Protocol*
 
 [![Research Status](https://img.shields.io/badge/Study%201%20Audit-480%20Live%20Outputs%20Complete-0072B2?style=for-the-badge)](study1/data/raw_outputs.jsonl)
-[![Live Portal](https://img.shields.io/badge/Shareable%20Audit%20Portal-GitHub%20Pages%20Live-10a37f?style=for-the-badge)](https://zvi-py.github.io/ai-mediated-emotional-expression/)
+[![Live Portal](https://img.shields.io/badge/Shareable%20Audit%20Portal-GitHub%20Pages%20Live-10a37f?style=for-the-badge)](https://zvi-py.github.io/Research-Paper/)
 [![Study 2 Protocol](https://img.shields.io/badge/Study%202%20RCT-Pre--Registered%20(Pending%20Ethics)-D55E00?style=for-the-badge)](study2/preregistration_draft.md)
 [![Literature Verified](https://img.shields.io/badge/Literature-33%20Verified%20Papers%20(2026)-009E73?style=for-the-badge)](lit/lit_matrix.csv)
 [![Preprint Draft](https://img.shields.io/badge/Manuscript-6--Page%20Academic%20PDF-111827?style=for-the-badge)](paper/draft_paper.pdf)
@@ -21,7 +21,7 @@
 
 </div>
 
-> **Contribute / Share With Peers (₹0 Live Portal):** Open **[https://zvi-py.github.io/ai-mediated-emotional-expression/](https://zvi-py.github.io/ai-mediated-emotional-expression/)** (`index.html`) to (1) copy standardized fictional conflict prompts into ChatGPT/Claude/Gemini and export real verbatim AI replies + screenshot proof, or (2) help blind-code Study 1 outputs for Cohen's $\kappa$ validation.
+> **Contribute / Share With Peers (₹0 Live Portal):** Open **[https://zvi-py.github.io/Research-Paper/](https://zvi-py.github.io/Research-Paper/)** (`index.html`) to (1) copy standardized fictional conflict prompts into ChatGPT/Claude/Gemini and export real verbatim AI replies + screenshot proof, or (2) help blind-code Study 1 outputs for Cohen's $\kappa$ validation.
 
 ---
 
@@ -79,7 +79,7 @@ Zero human participant data have been collected or simulated in this repository.
 Everything in this research program—from systematic multi-database literature queries to Study 1 audit scripts, figures, Study 2 ethics forms, synthetic pipeline tests, and the compiled two-column academic manuscript—is organized cleanly below:
 
 ```text
-ai-mediated-emotional-expression/
+Research-Paper/
 ├── index.html                           # Live shareable portal: ChatGPT/AI prompt audit + blind coder UI
 ├── PROJECT_BRIEF.md                     # Research charter & 9 non-negotiable integrity rules
 ├── CITATION.cff                         # Machine-readable academic citation metadata
