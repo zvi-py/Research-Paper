@@ -483,8 +483,7 @@
 <div class="topbar">
   <div class="topbar-inner">
     <a class="nav-link pink" href="#" onclick="resetToLogin(); return false;" id="playerPill">Player Sign-In</a>
-    <a class="nav-link" href="./paper/draft_paper.pdf" target="_blank">Read PDF</a>
-    <a class="nav-link" href="https://github.com/zvi-py/Research-Paper" target="_blank">GitHub</a>
+    <a class="nav-link" href="#" onclick="alert('This 60-second interactive game studies how AI text rewrites affect emotion. Your name & email verify real human responses and stay strictly private.'); return false;">About Study</a>
   </div>
 </div>
 
@@ -519,7 +518,7 @@
 
     <label class="consent-row">
       <input type="checkbox" id="consentCheck">
-      <span>Count my honest taps for Zaveriya&rsquo;s research paper (your name &amp; email stay strictly private&mdash;only anonymous stats go into the paper).</span>
+      <span>Count my honest taps for this research study (your name &amp; email stay strictly private&mdash;only anonymous stats go into the paper).</span>
     </label>
 
     <div class="btn-row">
@@ -655,9 +654,9 @@
 
     <div id="helpMoreBox" style="background:#fff8fb; border:1px solid var(--line); border-radius:14px; padding:16px; margin:14px 0;">
       <div style="font-family:'Playfair Display',Georgia,serif; font-size:1.15rem; font-weight:600; margin-bottom:6px;" id="helpMoreTitle">
-        Got 30 more seconds to help Zaveriya out?
+        Got 30 more seconds to help this research out?
       </div>
-      <div class="muted" id="helpMoreSub" style="margin-bottom:12px;">Playing 3 to 5 quick rounds lets her compare different texts &amp; prove this isn&rsquo;t a one-off fluke&mdash;it genuinely helps her paper!</div>
+      <div class="muted" id="helpMoreSub" style="margin-bottom:12px;">Playing 3 to 5 quick rounds helps compare different texts &amp; prove this isn&rsquo;t a one-off fluke!</div>
       <div class="btn-row" style="margin-top:0;">
         <button class="btn primary" id="playNextBtn" onclick="playNextRound()">Sure, Give Me Round 2! &hearts;</button>
         <button class="btn ghost" onclick="finishAllRounds()">I&rsquo;m Done for Now</button>
@@ -667,8 +666,7 @@
     <div class="recap-pill" id="backupStatusBox" style="font-size:0.8rem; line-height:1.6;"></div>
 
     <div class="btn-row">
-      <button class="btn butter" onclick="sendProofNow('email')">Email All Rounds Backup</button>
-      <button class="btn" onclick="sendProofNow('whatsapp')">Copy for WhatsApp</button>
+      <button class="btn butter" onclick="sendProofNow('whatsapp')">Copy Result for WhatsApp</button>
       <button class="btn ghost" onclick="downloadAllRoundsJson()">Download JSON Backup</button>
     </div>
 
@@ -695,8 +693,7 @@
       <textarea id="extReply" placeholder="Paste the AI's reply here..."></textarea>
       <img id="extImg" class="preview-img" alt="Uploaded AI screenshot preview">
       <div class="btn-row" style="margin-top:10px;">
-        <button class="btn primary" onclick="sendScreenshotProof('email')">Email Screenshot</button>
-        <button class="btn butter" onclick="sendScreenshotProof('download')">Save Copy</button>
+        <button class="btn butter" onclick="sendScreenshotProof('download')">Save Proof Copy</button>
       </div>
     </details>
   </section>
@@ -704,12 +701,8 @@
   <footer>
     <div class="leopard-footer">honest research, <em>built with care &hearts;</em></div>
     <div class="footer-bar">
-      <div><strong>Zaveriya Salim Mulla</strong> &bull; 3rd Year AI &amp; DS, India</div>
-      <div style="display:flex; gap:7px; flex-wrap:wrap;">
-        <a href="mailto:zaveriya.edu@gmail.com">Email</a>
-        <a href="https://linkedin.com/in/zaveriya" target="_blank">LinkedIn</a>
-        <a href="https://zvi-links.ai.studio/" target="_blank">All Links</a>
-      </div>
+      <div><strong>AI &times; Human Psychology Study</strong> &bull; Independent Open Research</div>
+      <div class="muted">Responses remain confidential</div>
     </div>
   </footer>
 </main>
@@ -1105,10 +1098,10 @@ async function finishRound() {
     helpBox.style.display = "block";
     document.getElementById("helpMoreTitle").textContent =
       roundNum === 1
-        ? "Got 30 more seconds to help Zaveriya out?"
+        ? "Got 30 more seconds to help this research out?"
         : `You're on a roll (${roundNum}/${MAX_TARGET_ROUNDS} done)! Play Round ${roundNum + 1}?`;
     document.getElementById("helpMoreSub").textContent =
-      `Every extra round helps prove this isn't a one-off fluke—thank you so much for helping her research!`;
+      `Every extra round helps prove this isn't a one-off fluke—thank you so much for playing!`;
     nextBtn.style.display = "inline-block";
     nextBtn.textContent = `Sure, Give Me Round ${roundNum + 1}! ♥`;
   } else {
@@ -1196,7 +1189,7 @@ function downloadAllRoundsJson() {
   a.click();
 }
 
-function sendProofNow(mode) {
+function sendProofNow() {
   if (!allRounds.length) return;
   const banner = document.getElementById("savedBanner");
   banner.style.display = "block";
@@ -1204,19 +1197,10 @@ function sendProofNow(mode) {
     `Round ${r.round_num} (${r.example_id}, ${r.condition}): ${r.drama_stars_1_5}/5 drama | ${r.mcq_added_unfelt_emotion} | ${r.mcq_sender_feeling_if_sent}${r.mcq_send_willingness ? " | " + r.mcq_send_willingness : ""}`
   ).join("\n");
 
-  if (mode === "whatsapp") {
-    const txt = `Verified Multi-Round Study Proof\nName: ${player.sender_name}\nEmail: ${player.sender_email}\n\n${summaryLines}`;
-    navigator.clipboard.writeText(txt).then(() => {
-      banner.textContent = `Copied all ${allRounds.length} round(s) with your name & email! Paste in WhatsApp to Zaveriya.`;
-    });
-  } else {
-    const sub = encodeURIComponent(`Verified Study Proof (${player.sender_name}, ${allRounds.length} rounds)`);
-    const body = encodeURIComponent(
-      `Hi Zaveriya,\n\nVerified multi-round participant proof:\nName: ${player.sender_name}\nEmail: ${player.sender_email}\nRounds Completed: ${allRounds.length}\n\n${summaryLines}\n\nFull JSON Proof:\n${JSON.stringify({ player, rounds: allRounds }, null, 2)}`
-    );
-    window.location.href = `mailto:zaveriya.edu@gmail.com?subject=${sub}&body=${body}`;
-    banner.textContent = `Email drafted with all ${allRounds.length} verified rounds! Just tap Send.`;
-  }
+  const txt = `Verified Multi-Round Study Proof\nName: ${player.sender_name}\nEmail: ${player.sender_email}\n\n${summaryLines}`;
+  navigator.clipboard.writeText(txt).then(() => {
+    banner.textContent = `Copied all ${allRounds.length} round(s)! Paste and send in WhatsApp.`;
+  });
 }
 
 function playNextRound() {
@@ -1263,17 +1247,11 @@ async function sendScreenshotProof(mode) {
     postJsonSafe(SHEET_WEBHOOK_URL, payload, true),
     postJsonSafe(BACKUP_SHEET_URL, payload, true)
   ]);
-  if (mode === "email") {
-    const sub = encodeURIComponent(`AI Screenshot Proof (${player.sender_name}, ${payload.app_tested})`);
-    const body = encodeURIComponent(`Hi Zaveriya,\n\nAttached is my screenshot + AI reply:\n\n${JSON.stringify(payload, null, 2)}`);
-    window.location.href = `mailto:zaveriya.edu@gmail.com?subject=${sub}&body=${body}`;
-  } else {
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `ai_screenshot_proof_${Date.now()}.json`;
-    a.click();
-  }
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `ai_screenshot_proof_${Date.now()}.json`;
+  a.click();
 }
 
 renderChips();
