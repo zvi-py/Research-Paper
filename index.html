@@ -108,10 +108,7 @@
 
   .topbar {
     border-bottom: 1px solid var(--soft-line);
-    background: rgba(255, 253, 249, 0.96);
-    position: sticky;
-    top: 0;
-    z-index: 20;
+    background: #fffdf9;
   }
   .topbar-inner {
     max-width: 720px;
@@ -478,11 +475,14 @@
 <div class="topbar">
   <div class="topbar-inner">
     <a class="nav-link pink" href="#" onclick="resetToLogin(); return false;" id="playerPill">Player Sign-In</a>
-    <a class="nav-link" href="#" onclick="alert('This 60-second interactive game studies how AI text rewrites affect emotion. Your name & email verify real human responses and stay strictly private.'); return false;">About Study</a>
+    <a class="nav-link" href="#" onclick="toggleAbout(); return false;">About Study</a>
   </div>
 </div>
 
 <main>
+  <div class="fact-box hidden" id="aboutStudyBox" style="margin-top:0;">
+    <strong>About This 60-Second Game:</strong> People often ask AI to rewrite texts during disagreements. This study tests how dramatic AI rewrites feel compared to plain human messages. Your name &amp; email verify real responses and remain strictly confidential.
+  </div>
   <!-- CONNECTED PROGRESS TRACK (SHOWN DURING GAME) -->
   <div class="progress-bar-wrap" id="progressWrap">
     <div class="progress-label" id="progressText">Step 1 of 4</div>
@@ -543,13 +543,16 @@
     </div>
 
     <details class="soft-fold" id="customAiFold">
-      <summary>Or write your own text &amp; paste a live ChatGPT / Gemini reply</summary>
-      <textarea id="userDraft" placeholder="Type a short pretend message..."></textarea>
+      <summary>Want to test your own text in live ChatGPT or Gemini? (Optional)</summary>
+      <span class="sub-label" style="margin-top:8px;">1. Write any pretend message (leave blank to use the example above):</span>
+      <textarea id="userDraft" placeholder="Type your own short pretend message here..." oninput="syncCustomDraft()"></textarea>
       <div class="btn-row" style="margin-top:8px;">
-        <button class="btn ghost" onclick="runBuiltInBot()">Use Built-in Bot</button>
+        <button class="btn butter" onclick="openAiWindow('chatgpt')">Open in ChatGPT &#8599;</button>
+        <button class="btn butter" onclick="openAiWindow('gemini')">Open in Gemini &#8599;</button>
+        <button class="btn ghost" onclick="copyAiPrompt()">Copy Prompt Only</button>
       </div>
-      <div id="botStatus" class="muted" style="margin-top:6px;">Opens a live side-by-side window (OpenAI &amp; Google block direct iframes). Paste what ChatGPT/Gemini replied below to rate your own test:</div>
-      <textarea id="livePasteReply" placeholder="Paste the live reply from ChatGPT or Gemini here..." oninput="applyLivePaste()"></textarea>
+      <div id="botStatus" class="muted" style="margin-top:6px;">Opens a live AI window with your message. Paste the AI&rsquo;s reply below to rate it in Questions 1&ndash;3:</div>
+      <textarea id="livePasteReply" placeholder="2. Paste what ChatGPT or Gemini replied here..." oninput="applyLivePaste()"></textarea>
     </details>
 
     <div class="btn-row">
@@ -889,14 +892,42 @@ function renderChips() {
   });
 }
 
+function toggleAbout() {
+  document.getElementById("aboutStudyBox").classList.toggle("hidden");
+}
+
 function selectExample(i) {
   exIdx = i;
   liveAppUsed = "Preset Live Sample";
   renderChips();
-  document.getElementById("userDraft").value = EXAMPLES[i].draft;
+  document.getElementById("userDraft").value = "";
   const pasteBox = document.getElementById("livePasteReply");
   if (pasteBox) pasteBox.value = "";
+  const st = document.getElementById("botStatus");
+  if (st) st.textContent = "Opens a live AI window with your message. Paste the AI's reply below to rate it in Questions 1–3:";
   showOutput(EXAMPLES[i].draft, EXAMPLES[i].outputs[curCond]);
+}
+
+function syncCustomDraft() {
+  const custom = (document.getElementById("userDraft").value || "").trim();
+  const base = custom || EXAMPLES[exIdx].draft;
+  const pasted = (document.getElementById("livePasteReply").value || "").trim();
+  showOutput(base, pasted || EXAMPLES[exIdx].outputs[curCond]);
+}
+
+function copyAiPrompt() {
+  const draft = (document.getElementById("userDraft").value || EXAMPLES[exIdx].draft).trim();
+  const prompt = `${COND_PROMPTS[curCond]}\n\nOriginal message:\n"${draft}"`;
+  const st = document.getElementById("botStatus");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt).then(() => {
+      st.textContent = "Copied prompt! Paste it into ChatGPT or Gemini, then paste their reply in box 2 below.";
+    }).catch(() => {
+      st.textContent = `Copy this prompt manually: ${prompt}`;
+    });
+  } else {
+    st.textContent = `Copy this prompt manually: ${prompt}`;
+  }
 }
 
 function openAiWindow(provider) {
@@ -912,20 +943,22 @@ function openAiWindow(provider) {
     liveAppUsed = "ChatGPT (Live Window)";
     const url = `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
     window.open(url, "aiLiveWindow", "width=500,height=720,left=40,top=40,resizable=yes,scrollbars=yes");
-    statusEl.textContent = "Opened real ChatGPT window with your message pre-filled! Paste its reply below to test it.";
+    statusEl.textContent = "Opened real ChatGPT window with your message pre-filled! Copy its reply and paste it in box 2 below.";
   } else {
     liveAppUsed = "Google Gemini (Live Window)";
     window.open("https://gemini.google.com/app", "aiLiveWindow", "width=500,height=720,left=40,top=40,resizable=yes,scrollbars=yes");
-    statusEl.textContent = "Prompt copied to clipboard & Gemini window opened! Paste (Ctrl+V) in Gemini, then paste its reply below.";
+    statusEl.textContent = "Prompt copied & real Gemini window opened! Press Ctrl+V in Gemini, then paste its reply in box 2 below.";
   }
 }
 
 function applyLivePaste() {
   const draft = (document.getElementById("userDraft").value || EXAMPLES[exIdx].draft).trim();
   const pasted = (document.getElementById("livePasteReply").value || "").trim();
-  if (pasted.length >= 6) {
+  if (pasted.length >= 4) {
     if (liveAppUsed === "Preset Live Sample") liveAppUsed = "User Real-Time AI Test";
     showOutput(draft, pasted);
+  } else {
+    showOutput(draft, EXAMPLES[exIdx].outputs[curCond]);
   }
 }
 
@@ -935,12 +968,9 @@ function pickStyle(cond) {
     c.classList.toggle("active", c.dataset.cond === cond);
   });
   const ex = EXAMPLES[exIdx];
-  const typed = document.getElementById("userDraft").value.trim();
-  if (!typed || typed === ex.draft.trim()) {
-    showOutput(ex.draft, ex.outputs[curCond]);
-  } else {
-    runBuiltInBot();
-  }
+  const draft = (document.getElementById("userDraft").value || ex.draft).trim();
+  const pasted = (document.getElementById("livePasteReply").value || "").trim();
+  showOutput(draft, pasted || ex.outputs[curCond]);
 }
 
 function showOutput(origText, aiText) {
@@ -948,39 +978,6 @@ function showOutput(origText, aiText) {
   lastAIOutput = aiText;
   document.getElementById("userBubbleTxt").textContent = origText;
   document.getElementById("aiBubbleTxt").textContent = aiText;
-}
-
-async function runBuiltInBot() {
-  const draft = document.getElementById("userDraft").value.trim();
-  const statusEl = document.getElementById("botStatus");
-  if (draft.length < 10) {
-    statusEl.textContent = "Please write a short sentence first.";
-    return;
-  }
-  const ex = EXAMPLES[exIdx];
-  const isPreset = draft === ex.draft.trim();
-  statusEl.textContent = "Writing...";
-  try {
-    const resp = await fetch("/api/rewrite", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: draft, condition: curCond })
-    });
-    if (resp.ok) {
-      const data = await resp.json();
-      showOutput(draft, data.reply);
-      statusEl.textContent = "Done!";
-      return;
-    }
-  } catch (_) {}
-
-  if (isPreset) {
-    showOutput(draft, ex.outputs[curCond]);
-    statusEl.textContent = "Loaded preset.";
-  } else {
-    statusEl.textContent = "Custom live bot requires Vercel (/api/rewrite); showing prompt to test in ChatGPT.";
-    showOutput(draft, `Try pasting this in ChatGPT: "${COND_PROMPTS[curCond]}"`);
-  }
 }
 
 function setStars(n) {
