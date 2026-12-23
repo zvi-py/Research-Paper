@@ -654,8 +654,6 @@
       </div>
     </div>
 
-    <div class="recap-pill" id="backupStatusBox" style="font-size:0.8rem; line-height:1.6;"></div>
-
     <div class="btn-row">
       <button class="btn butter" onclick="sendProofNow('whatsapp')">Copy Result for WhatsApp</button>
       <button class="btn ghost" onclick="downloadAllRoundsJson()">Download JSON Backup</button>
@@ -1095,10 +1093,8 @@ async function finishRound() {
   burstSparkles(triggerBtn);
   hopFawn();
 
-  // Safe Multi-Place Backup Dispatch (Zero FormSubmit quirks)
-  const vaultRes = saveToLocalVault(rec);
-  const statusEl = document.getElementById("backupStatusBox");
-  statusEl.innerHTML = "<strong>Backup Storage Status:</strong> Saving safely...";
+  // Safe silent multi-place backup dispatch in background
+  saveToLocalVault(rec);
 
   async function postSupabase(rowObj) {
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return { ok: false, skipped: true };
@@ -1137,27 +1133,19 @@ async function finishRound() {
     }
   }
 
-  const [apiRes, sbRes, gsRes, gsBakRes] = await Promise.all([
+  await Promise.all([
     postJsonSafe("/api/submit", rec, false),
     postSupabase(rec),
     postJsonSafe(SHEET_WEBHOOK_URL, rec, true),
     postJsonSafe(BACKUP_SHEET_URL, rec, true)
   ]);
-
-  const b1 = vaultRes.ok ? `&#10003; Browser Vault (${vaultRes.count} saved on device)` : "&#9675; Browser Vault unavailable";
-  const b2 = apiRes.ok ? "&#10003; Server Vault (/api/submit)" : (sbRes.ok ? "&#10003; Supabase Postgres Saved" : "&#9675; Cloud DB not yet linked (use Email/WhatsApp or Download JSON below)");
-  const b3 = gsRes.skipped
-    ? "&#9675; Google Sheet Webhook ready to link"
-    : (gsRes.ok ? "&#10003; Logged to Google Sheet" : "&#9675; Google Sheet retry needed");
-  const b4 = gsBakRes.skipped ? "" : (gsBakRes.ok ? " &nbsp;|&nbsp; &#10003; Mirror Sheet" : "");
-  statusEl.innerHTML = `<strong>Backup Status:</strong> ${b1} &nbsp;|&nbsp; ${b2} &nbsp;|&nbsp; ${b3}${b4}`;
 }
 
 function finishAllRounds() {
   document.getElementById("helpMoreBox").style.display = "none";
   const banner = document.getElementById("savedBanner");
   banner.style.display = "block";
-  banner.textContent = `Completed ${allRounds.length} round(s) as ${player.sender_name} (${player.sender_email})! Download a JSON backup or send via Email/WhatsApp below if needed.`;
+  banner.textContent = `Completed ${allRounds.length} round(s) as ${player.sender_name}! Copy for WhatsApp or download your JSON backup below.`;
 }
 
 function downloadAllRoundsJson() {
