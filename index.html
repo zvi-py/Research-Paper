@@ -609,14 +609,31 @@
     </div>
 
     <details class="soft-fold" id="customAiFold">
-      <summary>Want to test your own text in live ChatGPT or Gemini? (Optional)</summary>
-      <span class="sub-label" style="margin-top:8px;">1. Write any pretend message (leave blank to use the example above):</span>
-      <textarea id="userDraft" placeholder="Type your own short pretend message here..." oninput="syncCustomDraft()"></textarea>
+      <summary>Paste &amp; save real ChatGPT / Gemini replies for side-by-side records</summary>
+      <span class="sub-label" style="margin-top:8px;">1. Message you tested (leave blank to use the example above):</span>
+      <textarea id="userDraft" placeholder="Type any short pretend message here..." oninput="syncCustomDraft()"></textarea>
       <div class="btn-row" style="margin-top:8px;">
-        <button class="btn ghost" onclick="copyAiPrompt()">Copy Prompt Only</button>
+        <button class="btn ghost" onclick="copyAiPrompt()">Copy Prompt to Clipboard</button>
+        <span id="botStatus" class="muted"></span>
       </div>
-      <div id="botStatus" class="muted" style="margin-top:6px;">Opens a live AI window with your message. Paste the AI&rsquo;s reply below to rate it in Questions 1&ndash;3:</div>
-      <textarea id="livePasteReply" placeholder="2. Paste what ChatGPT or Gemini replied here..." oninput="applyLivePaste()"></textarea>
+
+      <div class="two-col" style="margin-top:10px;">
+        <div>
+          <span class="sub-label" style="margin-top:4px;">What <strong>ChatGPT</strong> replied:</span>
+          <textarea id="pasteChatGPT" placeholder="Paste ChatGPT's reply here..." oninput="applyModelPaste('ChatGPT', this.value)"></textarea>
+        </div>
+        <div>
+          <span class="sub-label" style="margin-top:4px;">What <strong>Gemini</strong> replied:</span>
+          <textarea id="pasteGemini" placeholder="Paste Gemini's reply here..." oninput="applyModelPaste('Google Gemini', this.value)"></textarea>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn primary" id="saveAiLogBtn" onclick="saveLiveAiRecord()">Save ChatGPT / Gemini Record &hearts;</button>
+        <button class="btn ghost" onclick="downloadLiveAiLogs()">Download AI Records (.json)</button>
+      </div>
+      <div class="status-line" id="liveLogStatus"></div>
+      <div id="liveLogHistory" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
     </details>
 
     <div class="btn-row">
@@ -872,7 +889,9 @@ let lastOrig = "";
 let lastAIOutput = "";
 let liveAppUsed = "Preset Live Sample";
 let allRounds = [];
+let liveAiLogs = [];
 let shotName = null;
+const LIVE_LOGS_KEY = "dearskin_live_ai_logs_v1";
 
 function hopFawn() {
   const fawn = document.getElementById("fawnMascot");
@@ -987,17 +1006,27 @@ function selectExample(i) {
   liveAppUsed = "Preset Live Sample";
   renderChips();
   document.getElementById("userDraft").value = "";
-  const pasteBox = document.getElementById("livePasteReply");
-  if (pasteBox) pasteBox.value = "";
+  const cg = document.getElementById("pasteChatGPT");
+  const gm = document.getElementById("pasteGemini");
+  if (cg) cg.value = "";
+  if (gm) gm.value = "";
   const st = document.getElementById("botStatus");
-  if (st) st.textContent = "Opens a live AI window with your message. Paste the AI's reply below to rate it in Questions 1–3:";
+  if (st) st.textContent = "Click Test Live in ChatGPT or Gemini below, then paste their replies here.";
   showOutput(EXAMPLES[i].draft, EXAMPLES[i].outputs[curCond]);
+}
+
+function getLatestPastedReply() {
+  const cg = (document.getElementById("pasteChatGPT").value || "").trim();
+  const gm = (document.getElementById("pasteGemini").value || "").trim();
+  if (liveAppUsed.includes("Gemini") && gm) return gm;
+  if (liveAppUsed.includes("ChatGPT") && cg) return cg;
+  return cg || gm || "";
 }
 
 function syncCustomDraft() {
   const custom = (document.getElementById("userDraft").value || "").trim();
   const base = custom || EXAMPLES[exIdx].draft;
-  const pasted = (document.getElementById("livePasteReply").value || "").trim();
+  const pasted = getLatestPastedReply();
   showOutput(base, pasted || EXAMPLES[exIdx].outputs[curCond]);
 }
 
@@ -1007,7 +1036,7 @@ function copyAiPrompt() {
   const st = document.getElementById("botStatus");
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(prompt).then(() => {
-      st.textContent = "Copied prompt! Paste it into ChatGPT or Gemini, then paste their reply in box 2 below.";
+      st.textContent = "Copied prompt! Paste it in ChatGPT or Gemini, then paste the reply in either box below.";
     }).catch(() => {
       st.textContent = `Copy this prompt manually: ${prompt}`;
     });
@@ -1029,23 +1058,117 @@ function openAiWindow(provider) {
     liveAppUsed = "ChatGPT (Live Window)";
     const url = `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
     window.open(url, "aiLiveWindow", "width=500,height=720,left=40,top=40,resizable=yes,scrollbars=yes");
-    statusEl.textContent = "Opened real ChatGPT window with your message pre-filled! Copy its reply and paste it in box 2 below.";
+    statusEl.textContent = "Opened real ChatGPT window! Copy what it replies and paste it in the ChatGPT box below.";
   } else {
     liveAppUsed = "Google Gemini (Live Window)";
     window.open("https://gemini.google.com/app", "aiLiveWindow", "width=500,height=720,left=40,top=40,resizable=yes,scrollbars=yes");
-    statusEl.textContent = "Prompt copied & real Gemini window opened! Press Ctrl+V in Gemini, then paste its reply in box 2 below.";
+    statusEl.textContent = "Prompt copied & Gemini opened! Press Ctrl+V in Gemini, then paste what it replies in the Gemini box below.";
   }
 }
 
-function applyLivePaste() {
+function applyModelPaste(appName, textVal) {
   const draft = (document.getElementById("userDraft").value || EXAMPLES[exIdx].draft).trim();
-  const pasted = (document.getElementById("livePasteReply").value || "").trim();
+  const pasted = (textVal || "").trim();
   if (pasted.length >= 4) {
-    if (liveAppUsed === "Preset Live Sample") liveAppUsed = "User Real-Time AI Test";
+    liveAppUsed = `${appName} (Live Paste)`;
     showOutput(draft, pasted);
   } else {
-    showOutput(draft, EXAMPLES[exIdx].outputs[curCond]);
+    const other = getLatestPastedReply();
+    showOutput(draft, other || EXAMPLES[exIdx].outputs[curCond]);
   }
+}
+
+function renderLiveAiLogs() {
+  const wrap = document.getElementById("liveLogHistory");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  liveAiLogs.slice().reverse().slice(0, 6).forEach(item => {
+    const card = document.createElement("div");
+    card.className = "recap-pill";
+    card.style.marginBottom = "0";
+    const cgPart = item.chatgpt_reply ? `<div><strong>ChatGPT:</strong> ${escapeHtml(item.chatgpt_reply)}</div>` : "";
+    const gmPart = item.gemini_reply ? `<div><strong>Gemini:</strong> ${escapeHtml(item.gemini_reply)}</div>` : "";
+    card.innerHTML =
+      `<div style="font-size:0.74rem; font-weight:700; color:var(--cherry); margin-bottom:4px;">RECORD #${item.seq} &bull; ${escapeHtml(item.condition)} &bull; ${escapeHtml(item.timestamp_utc.slice(0, 16).replace("T", " "))} UTC</div>` +
+      `<div style="margin-bottom:3px;"><strong>Original:</strong> ${escapeHtml(item.original_draft)}</div>` +
+      cgPart + gmPart;
+    wrap.appendChild(card);
+  });
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+}
+
+async function saveLiveAiRecord() {
+  const cg = (document.getElementById("pasteChatGPT").value || "").trim();
+  const gm = (document.getElementById("pasteGemini").value || "").trim();
+  if (!cg && !gm) {
+    alert("Paste a reply from ChatGPT, Gemini, or both first!");
+    return;
+  }
+  const draft = (document.getElementById("userDraft").value || EXAMPLES[exIdx].draft).trim();
+  const ts = new Date().toISOString();
+  const seq = liveAiLogs.length + 1;
+  const record = {
+    seq,
+    timestamp_utc: ts,
+    sender_name: player ? player.sender_name : "Anonymous",
+    sender_email: player ? player.sender_email : "",
+    example_id: EXAMPLES[exIdx].id,
+    condition: curCond,
+    original_draft: draft,
+    chatgpt_reply: cg,
+    gemini_reply: gm
+  };
+  liveAiLogs.push(record);
+  try {
+    localStorage.setItem(LIVE_LOGS_KEY, JSON.stringify(liveAiLogs));
+  } catch (_) {}
+
+  renderLiveAiLogs();
+  burstSparkles(document.getElementById("saveAiLogBtn"));
+
+  const statusBox = document.getElementById("liveLogStatus");
+  statusBox.style.display = "block";
+  const countModels = (cg ? 1 : 0) + (gm ? 1 : 0);
+  statusBox.textContent = `Saved comparison #${seq} (${countModels === 2 ? "ChatGPT + Gemini" : (cg ? "ChatGPT" : "Gemini")})! Total saved: ${liveAiLogs.length}.`;
+
+  // Also silently archive each tested model row to backend endpoints
+  const sends = [];
+  if (cg) sends.push({ name: "ChatGPT (Live Paste)", txt: cg });
+  if (gm) sends.push({ name: "Google Gemini (Live Paste)", txt: gm });
+  for (const s of sends) {
+    const payload = {
+      record_type: "live_ai_paste",
+      timestamp_utc: ts,
+      sender_name: player ? player.sender_name : "Anonymous",
+      sender_email: player ? player.sender_email : "not_signed_in@local",
+      consent_verified: true,
+      example_id: EXAMPLES[exIdx].id,
+      condition: curCond,
+      app_tested: s.name,
+      original_draft: draft,
+      ai_reply_rated: s.txt,
+      verbatim_ai_reply: s.txt
+    };
+    saveToLocalVault(payload);
+    postJsonSafe("/api/submit", payload, false);
+    postJsonSafe(SHEET_WEBHOOK_URL, payload, true);
+    postJsonSafe(BACKUP_SHEET_URL, payload, true);
+  }
+}
+
+function downloadLiveAiLogs() {
+  if (!liveAiLogs.length) {
+    alert("Save at least one ChatGPT or Gemini reply first!");
+    return;
+  }
+  const blob = new Blob([JSON.stringify(liveAiLogs, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `live_chatgpt_gemini_records_${Date.now()}.json`;
+  a.click();
 }
 
 function pickStyle(cond) {
@@ -1055,7 +1178,7 @@ function pickStyle(cond) {
   });
   const ex = EXAMPLES[exIdx];
   const draft = (document.getElementById("userDraft").value || ex.draft).trim();
-  const pasted = (document.getElementById("livePasteReply").value || "").trim();
+  const pasted = getLatestPastedReply();
   showOutput(draft, pasted || ex.outputs[curCond]);
 }
 
@@ -1342,6 +1465,14 @@ async function sendScreenshotProof(mode) {
   a.download = `ai_screenshot_proof_${Date.now()}.json`;
   a.click();
 }
+
+try {
+  const savedLogs = JSON.parse(localStorage.getItem(LIVE_LOGS_KEY) || "[]");
+  if (Array.isArray(savedLogs) && savedLogs.length) {
+    liveAiLogs = savedLogs;
+    renderLiveAiLogs();
+  }
+} catch (_) {}
 
 renderChips();
 selectExample(0);
