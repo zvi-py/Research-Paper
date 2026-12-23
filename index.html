@@ -97,6 +97,72 @@
     font-size: 16px;
     animation: sparkleUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
+  @keyframes confettiDrop {
+    0% { opacity: 1; transform: translateY(-12px) rotate(0deg) scale(0.8); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(85vh) rotate(320deg) scale(1.1); }
+  }
+  @keyframes tyPopIn {
+    0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+    65% { opacity: 1; transform: scale(1.015) translateY(-3px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes twinkleStar {
+    0%, 100% { transform: scale(1) rotate(-6deg); opacity: 0.9; }
+    50% { transform: scale(1.22) rotate(8deg); opacity: 1; }
+  }
+  .confetti-piece {
+    position: fixed;
+    top: -10px;
+    pointer-events: none;
+    z-index: 1000;
+    animation: confettiDrop var(--dur, 2.4s) cubic-bezier(0.2, 0.65, 0.3, 1) forwards;
+  }
+  .thankyou-hero {
+    text-align: center;
+    background: radial-gradient(circle at 50% 0%, #fcf4d4 0%, #fff8fb 58%, #ffffff 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 32px 24px;
+    animation: tyPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ty-badge-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .ty-star-deco {
+    display: inline-block;
+    color: #eab308;
+    font-size: 1.55rem;
+    text-shadow: 0 1px 0 #3b1c20;
+    animation: twinkleStar 2s ease-in-out infinite;
+  }
+  .ty-fawn-circle {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1.5px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(59, 28, 32, 0.12);
+    animation: tyPopIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .ty-fawn-circle img { height: 58px; width: auto; }
+  .ty-stat-pill {
+    display: inline-block;
+    background: var(--butter);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin: 10px 0 14px 0;
+  }
   .hero-heart {
     display: inline-block;
     color: var(--cherry);
@@ -655,7 +721,7 @@
     </div>
 
     <div class="btn-row">
-      <button class="btn butter" onclick="sendProofNow('whatsapp')">Copy Result for WhatsApp</button>
+      <button class="btn butter" onclick="sendProofNow('savedBanner')">Copy Result for WhatsApp</button>
       <button class="btn ghost" onclick="downloadAllRoundsJson()">Download JSON Backup</button>
     </div>
 
@@ -685,6 +751,29 @@
         <button class="btn butter" onclick="sendScreenshotProof('download')">Save Proof Copy</button>
       </div>
     </details>
+  </section>
+
+  <!-- STAGE 7: FINAL WARM THANK YOU & CELEBRATION -->
+  <section class="thankyou-hero hidden" id="screenThankYou">
+    <div class="ty-badge-row">
+      <span class="ty-star-deco">&#9733;</span>
+      <div class="ty-fawn-circle">
+        <img src="./assets/fawn_icon.png" alt="Cute fawn saying thank you">
+      </div>
+      <span class="ty-star-deco" style="animation-delay:0.4s;">&#9733;</span>
+    </div>
+    <div class="eyebrow">All Set &bull; Response Recorded</div>
+    <h2>Thank you so much for your time, <em id="tyPlayerName">friend</em>! <span class="hero-heart">&hearts;</span></h2>
+    <div class="ty-stat-pill" id="tyRoundsPill">1 round completed</div>
+    <p class="lead" style="max-width:500px; margin:0 auto 18px auto;">
+      I really appreciate you stopping by to play through this and share your honest reactions. Every round genuinely helps this study understand how AI changes human emotion!
+    </p>
+    <div class="btn-row" style="justify-content:center;">
+      <button class="btn primary" onclick="sendProofNow('tySavedBanner')">Copy Result for WhatsApp</button>
+      <button class="btn butter" onclick="downloadAllRoundsJson()">Download JSON Proof</button>
+      <button class="btn ghost" onclick="playNextRound()">Play Another Round &rarr;</button>
+    </div>
+    <div class="status-line" id="tySavedBanner"></div>
   </section>
 
   <footer>
@@ -834,7 +923,7 @@ function resetToLogin() {
 }
 
 function goStep(stepNum) {
-  const screens = ["screenLogin", "screenRead", "screenQ1", "screenQ2", "screenQ3", "screenQ4", "screenDone"];
+  const screens = ["screenLogin", "screenRead", "screenQ1", "screenQ2", "screenQ3", "screenQ4", "screenDone", "screenThankYou"];
   screens.forEach((id, idx) => {
     document.getElementById(id).classList.toggle("hidden", idx !== stepNum);
   });
@@ -859,13 +948,14 @@ function goStep(stepNum) {
     `Round ${roundNum} • Question 2`,
     `Round ${roundNum} • Question 3`,
     `Round ${roundNum} • Question 4`,
-    `Round ${roundNum} Complete ♥`
+    `Round ${roundNum} Complete ♥`,
+    `Thank You ♥`
   ];
   document.getElementById("progressText").textContent = labels[stepNum];
 
   const dotStep = Math.min(stepNum, 4);
   document.querySelectorAll("#stepDots .step-dot").forEach((dot, idx) => {
-    dot.classList.toggle("done", idx + 1 < dotStep || stepNum === 6);
+    dot.classList.toggle("done", idx + 1 < dotStep || stepNum >= 6);
     dot.classList.toggle("now", idx + 1 === dotStep && stepNum < 6);
   });
 
@@ -1088,10 +1178,14 @@ async function finishRound() {
     nextBtn.style.display = "none";
   }
 
-  goStep(6);
-  const triggerBtn = document.getElementById(roundNum >= 2 ? "finishQ4Btn" : "q3NextBtn");
-  burstSparkles(triggerBtn);
-  hopFawn();
+  if (roundNum >= MAX_TARGET_ROUNDS) {
+    finishAllRounds();
+  } else {
+    goStep(6);
+    const triggerBtn = document.getElementById(roundNum >= 2 ? "finishQ4Btn" : "q3NextBtn");
+    burstSparkles(triggerBtn);
+    hopFawn();
+  }
 
   // Safe silent multi-place backup dispatch in background
   saveToLocalVault(rec);
@@ -1141,11 +1235,33 @@ async function finishRound() {
   ]);
 }
 
+function launchCelebration() {
+  const icons = ["★", "♥", "✦", "★", "✿"];
+  const colors = ["#fde047", "#facc15", "#8b1e2b", "#f6dfea", "#dcecf6"];
+  for (let i = 0; i < 24; i++) {
+    setTimeout(() => {
+      const p = document.createElement("span");
+      p.className = "confetti-piece";
+      p.textContent = icons[i % icons.length];
+      p.style.left = `${4 + Math.random() * 92}vw`;
+      p.style.fontSize = `${14 + Math.floor(Math.random() * 12)}px`;
+      p.style.color = colors[i % colors.length];
+      p.style.setProperty("--dur", `${1.8 + Math.random() * 1.1}s`);
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 3100);
+    }, i * 45);
+  }
+}
+
 function finishAllRounds() {
-  document.getElementById("helpMoreBox").style.display = "none";
-  const banner = document.getElementById("savedBanner");
-  banner.style.display = "block";
-  banner.textContent = `Completed ${allRounds.length} round(s) as ${player.sender_name}! Copy for WhatsApp or download your JSON backup below.`;
+  document.getElementById("tyPlayerName").textContent = player ? player.sender_name : "friend";
+  const count = allRounds.length;
+  document.getElementById("tyRoundsPill").textContent =
+    count === 1 ? "1 round recorded — thank you!" : `${count} rounds recorded — thank you!`;
+  document.getElementById("tySavedBanner").style.display = "none";
+  goStep(7);
+  hopFawn();
+  launchCelebration();
 }
 
 function downloadAllRoundsJson() {
@@ -1157,18 +1273,23 @@ function downloadAllRoundsJson() {
   a.click();
 }
 
-function sendProofNow() {
+function sendProofNow(targetId) {
   if (!allRounds.length) return;
-  const banner = document.getElementById("savedBanner");
+  const banner = document.getElementById(targetId || "savedBanner");
+  if (!banner) return;
   banner.style.display = "block";
   const summaryLines = allRounds.map(r =>
     `Round ${r.round_num} (${r.example_id}, ${r.condition}): ${r.drama_stars_1_5}/5 drama | ${r.mcq_added_unfelt_emotion} | ${r.mcq_sender_feeling_if_sent}${r.mcq_send_willingness ? " | " + r.mcq_send_willingness : ""}`
   ).join("\n");
 
   const txt = `Verified Multi-Round Study Proof\nName: ${player.sender_name}\nEmail: ${player.sender_email}\n\n${summaryLines}`;
-  navigator.clipboard.writeText(txt).then(() => {
-    banner.textContent = `Copied all ${allRounds.length} round(s)! Paste and send in WhatsApp.`;
-  });
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      banner.textContent = `Copied all ${allRounds.length} round(s)! Paste and send in WhatsApp.`;
+    }).catch(() => {
+      banner.textContent = `Please use Download JSON Proof below.`;
+    });
+  }
 }
 
 function playNextRound() {
