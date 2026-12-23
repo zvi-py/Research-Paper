@@ -242,11 +242,6 @@
   textarea { min-height: 70px; resize: vertical; margin-top: 8px; }
   input:focus, textarea:focus { box-shadow: 0 0 0 3px var(--blush); }
   .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-  .consent-row {
-    display: flex; align-items: flex-start; gap: 9px; margin-top: 14px;
-    font-size: 0.82rem; color: var(--muted); cursor: pointer;
-  }
-  .consent-row input { margin-top: 3px; accent-color: var(--cherry); }
 
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   .chip {
@@ -515,11 +510,6 @@
         <input type="email" id="raterEmail" placeholder="you@example.com" autocomplete="email">
       </div>
     </div>
-
-    <label class="consent-row">
-      <input type="checkbox" id="consentCheck">
-      <span>Count my honest taps for this research study (your name &amp; email stay strictly private&mdash;only anonymous stats go into the paper).</span>
-    </label>
 
     <div class="btn-row">
       <button class="btn primary" onclick="startGame()">Let&rsquo;s Play &rarr;</button>
@@ -825,17 +815,12 @@ function burstSparkles(el) {
 function startGame() {
   const name = (document.getElementById("raterName").value || "").trim();
   const email = (document.getElementById("raterEmail").value || "").trim();
-  const consent = document.getElementById("consentCheck").checked;
   if (name.length < 2) {
     alert("Please enter your name so your round counts as real proof.");
     return;
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     alert("Please enter a valid email address so your round counts as real proof.");
-    return;
-  }
-  if (!consent) {
-    alert("Please tick the consent box above before starting.");
     return;
   }
   player = { sender_name: name, sender_email: email, consent_verified: true };
