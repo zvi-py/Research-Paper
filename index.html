@@ -519,20 +519,13 @@
   <div class="brand">research <em>paper</em> &hearts;</div>
 </header>
 
-<div class="topbar">
-  <div class="topbar-inner">
-    <a class="nav-link pink" href="#" onclick="resetToLogin(); return false;" id="playerPill">Player Sign-In</a>
-    <a class="nav-link" href="#" onclick="toggleAbout(); return false;">About Study</a>
-  </div>
-</div>
-
 <main>
-  <div class="fact-box hidden" id="aboutStudyBox" style="margin-top:0;">
-    <strong>About This 60-Second Game:</strong> People often ask AI to rewrite texts during disagreements. This study tests how dramatic AI rewrites feel compared to plain human messages. Your name &amp; email verify real responses and remain strictly confidential.
-  </div>
-  <!-- CONNECTED PROGRESS TRACK (SHOWN DURING GAME) -->
+  <!-- CONNECTED PROGRESS TRACK (SHOWN ONLY DURING GAME) -->
   <div class="progress-bar-wrap" id="progressWrap">
-    <div class="progress-label" id="progressText">Step 1 of 4</div>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <div class="progress-label" id="progressText">Step 1 of 4</div>
+      <a href="#" onclick="resetToLogin(); return false;" id="switchPlayerLink" style="font-size:0.74rem; color:var(--cherry); font-weight:600; text-decoration:underline;">Switch player</a>
+    </div>
     <div class="step-dots" id="stepDots">
       <span class="step-dot now"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5L2.6 9.2l6.5-.9z"/></svg></span>
       <span class="step-dot"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5L2.6 9.2l6.5-.9z"/></svg></span>
@@ -954,7 +947,6 @@ function startGame() {
     curStars = 0;
     mcqState = { invent: "", feel: "", send: "" };
   }
-  document.getElementById("playerPill").textContent = `Player: ${name}`;
   hopFawn();
   selectExample(0);
   goStep(1);
@@ -1021,10 +1013,6 @@ function renderChips() {
     b.onclick = () => selectExample(i);
     wrap.appendChild(b);
   });
-}
-
-function toggleAbout() {
-  document.getElementById("aboutStudyBox").classList.toggle("hidden");
 }
 
 function selectExample(i) {
@@ -1537,7 +1525,6 @@ function restoreSessionState() {
       player = s.player;
       document.getElementById("raterName").value = player.sender_name;
       document.getElementById("raterEmail").value = player.sender_email;
-      document.getElementById("playerPill").textContent = `Player: ${player.sender_name}`;
     }
     if (Array.isArray(s.allRounds)) allRounds = s.allRounds;
     if (typeof s.exIdx === "number" && EXAMPLES[s.exIdx]) exIdx = s.exIdx;
