@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Private Research Vault &bull; Admin Portal</title>
+  <link rel="icon" type="image/png" href="./assets/fawn_icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #fffdf9;
+      --card: #ffffff;
+      --blush: #fdf1f4;
+      --blush-deep: #f4d2da;
+      --butter: #fff8de;
+      --gold: #fde047;
+      --gold-border: #e0a800;
+      --berry: #841c38;
+      --ink: #2c171a;
+      --muted: #6f5257;
+      --line: #3b1c20;
+      --soft-line: #e4d8da;
+      --ok-bg: #eefaf1;
+      --ok-ink: #1e6b38;
+      --err-bg: #fdf0f2;
+      --err-ink: #9c1b37;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--ivory);
+      line-height: 1.5;
+    }
+
+    .deer-header {
+      height: 108px;
+      background-image: linear-gradient(180deg, rgba(24, 12, 8, 0.25), rgba(24, 12, 8, 0.48)), url('./assets/deer_trim.png');
+      background-size: 300px auto;
+      background-repeat: repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .brand em { font-style: italic; font-weight: 500; }
+
+    .sub {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.92;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.4px solid var(--line);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: 0 8px 24px rgba(59, 28, 32, 0.06);
+    }
+
+    .login-card {
+      max-width: 440px;
+      margin: 22px auto;
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--berry);
+      margin-bottom: 6px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 14px 0 6px;
+    }
+
+    input[type="password"], input[type="text"], select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.3px solid var(--line);
+      border-radius: 11px;
+      font: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--berry);
+      box-shadow: 0 0 0 3px var(--blush);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.3px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--blush); }
+    .btn.primary { background: var(--blush); border-color: var(--berry); color: var(--berry); }
+    .btn.gold { background: var(--butter); }
+    .btn.full { width: 100%; margin-top: 18px; }
+
+    .alert {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      border: 1.2px solid var(--soft-line);
+      display: none;
+    }
+
+    .alert.err { background: var(--err-bg); border-color: var(--err-ink); color: var(--err-ink); display: block; }
+    .alert.ok { background: var(--ok-bg); border-color: var(--ok-ink); color: var(--ok-ink); display: block; }
+    .alert.warn { background: var(--butter); border-color: var(--gold-border); color: var(--ink); display: block; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--ivory);
+      border: 1.2px solid var(--soft-line);
+      border-radius: 13px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--berry);
+      margin-top: 2px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.2px solid var(--soft-line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--blush);
+      padding: 10px 12px;
+      border-bottom: 1.2px solid var(--line);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--soft-line);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--soft-line);
+      background: var(--butter);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .clip-cell {
+      max-width: 280px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .muted { color: var(--muted); font-size: 0.82rem; }
+  </style>
+</head>
+
+<body>
+  <header class="deer-header">
+    <div class="brand">research <em>vault</em></div>
+    <div class="sub">Encrypted Server-Side Admin Portal &bull; No Public Access</div>
+  </header>
+
+  <main class="wrap">
+    <!-- LOCKED LOGIN SCREEN -->
+    <section id="loginView" class="card login-card">
+      <div class="kicker">Private Researcher Access</div>
+      <h1>Unlock Study Data</h1>
+      <p class="muted">Server-verified authentication using scrypt hashing, HttpOnly signed cookies, rate-limiting, and optional 2FA.</p>
+
+      <div id="configAlert" class="alert"></div>
+
+      <form id="loginForm">
+        <label for="adminPass">Admin Password</label>
+        <input id="adminPass" type="password" autocomplete="current-password" required placeholder="Enter admin password">
+
+        <div id="totpWrap" style="display:none;">
+          <label for="adminTotp">6-Digit Authenticator Code (2FA)</label>
+          <input id="adminTotp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="123456">
+        </div>
+
+        <button class="btn primary full" id="loginBtn" type="submit">Unlock Vault &rarr;</button>
+      </form>
+      <div id="loginMsg" class="alert"></div>
+    </section>
+
+    <!-- AUTHENTICATED ADMIN DASHBOARD -->
+    <section id="dashView" class="card" style="display:none;">
+      <div class="toolbar">
+        <div>
+          <div class="kicker">Verified Study Database</div>
+          <h2>Participant Responses &amp; Live AI Audits</h2>
+          <div class="muted" id="sessionInfo">Active secure session</div>
+        </div>
+        <div class="toolbar-actions">
+          <select id="filterSel" style="width:auto;" aria-label="Filter records">
+            <option value="all">All records</option>
+            <option value="votes">Round ratings only</option>
+            <option value="live_ai">ChatGPT / Gemini pastes</option>
+          </select>
+          <button class="btn" id="refreshBtn" type="button">Refresh</button>
+          <button class="btn gold" id="csvBtn" type="button">Export CSV</button>
+          <button class="btn" id="jsonBtn" type="button">Export JSON</button>
+          <button class="btn primary" id="logoutBtn" type="button">Lock Vault</button>
+        </div>
+      </div>
+
+      <div id="dashAlert" class="alert"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-label">Total Stored Rows</div><div class="stat-val" id="statRows">0</div></div>
+        <div class="stat-box"><div class="stat-label">Unique Participants</div><div class="stat-val" id="statPeople">0</div></div>
+        <div class="stat-box"><div class="stat-label">Avg Drama Stars</div><div class="stat-val" id="statStars">—</div></div>
+        <div class="stat-box"><div class="stat-label">Live AI Pastes</div><div class="stat-val" id="statLive">0</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time (UTC)</th>
+              <th>Participant</th>
+              <th>Type / Round</th>
+              <th>Scenario &amp; Cond</th>
+              <th>Stars / Rating</th>
+              <th>Pasted AI Reply / Text</th>
+            </tr>
+          </thead>
+          <tbody id="rowsBody">
+            <tr><td colspan="6" class="muted">Loading records...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const loginView = document.getElementById("loginView");
+    const dashView = document.getElementById("dashView");
+    const configAlert = document.getElementById("configAlert");
+    const loginMsg = document.getElementById("loginMsg");
+    const dashAlert = document.getElementById("dashAlert");
+    const totpWrap = document.getElementById("totpWrap");
+    const filterSel = document.getElementById("filterSel");
+
+    function showAlert(el, kind, msg) {
+      el.className = `alert ${kind}`;
+      el.textContent = msg;
+    }
+
+    function clearAlert(el) {
+      el.className = "alert";
+      el.textContent = "";
+    }
+
+    function tdText(tr, text, className) {
+      const td = document.createElement("td");
+      if (className) td.className = className;
+      td.textContent = text || "—";
+      tr.appendChild(td);
+    }
+
+    function renderRows(rows) {
+      const tbody = document.getElementById("rowsBody");
+      tbody.textContent = "";
+      if (!rows || !rows.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 6;
+        td.className = "muted";
+        td.textContent = "No verified responses stored in the database yet.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      for (const r of rows) {
+        const tr = document.createElement("tr");
+        tdText(tr, (r.created_at || r.client_timestamp_utc || "").slice(0, 19).replace("T", " "));
+
+        const tdUser = document.createElement("td");
+        const strongName = document.createElement("strong");
+        strongName.textContent = r.sender_name || "Unknown";
+        const emailDiv = document.createElement("div");
+        emailDiv.className = "muted";
+        emailDiv.textContent = r.sender_email || "";
+        tdUser.appendChild(strongName);
+        tdUser.appendChild(emailDiv);
+        tr.appendChild(tdUser);
+
+        const tdType = document.createElement("td");
+        const pill = document.createElement("span");
+        pill.className = "pill";
+        pill.textContent = r.record_type || "vote";
+        tdType.appendChild(pill);
+        if (r.round_num) {
+          const rd = document.createElement("div");
+          rd.className = "muted";
+          rd.textContent = `Round ${r.round_num}`;
+          tdType.appendChild(rd);
+        }
+        if (r.app_tested) {
+          const ap = document.createElement("div");
+          ap.className = "muted";
+          ap.textContent = r.app_tested;
+          tdType.appendChild(ap);
+        }
+        tr.appendChild(tdType);
+
+        tdText(tr, [r.example_id, r.condition].filter(Boolean).join(" • "));
+
+        const ratingParts = [];
+        if (r.drama_stars_1_5) ratingParts.push(`${r.drama_stars_1_5}/5 stars`);
+        if (r.mcq_added_unfelt_emotion) ratingParts.push(`Added: ${r.mcq_added_unfelt_emotion}`);
+        if (r.mcq_sender_feeling_if_sent) ratingParts.push(`Feel: ${r.mcq_sender_feeling_if_sent}`);
+        if (r.mcq_send_willingness) ratingParts.push(`Send: ${r.mcq_send_willingness}`);
+        tdText(tr, ratingParts.join(" | "), "clip-cell");
+
+        const txt = r.verbatim_ai_reply || r.ai_reply_rated || r.original_draft || "";
+        tdText(tr, txt, "clip-cell");
+
+        tbody.appendChild(tr);
+      }
+    }
+
+    async function loadData() {
+      clearAlert(dashAlert);
+      const filter = encodeURIComponent(filterSel.value);
+      const res = await fetch(`/api/admin?action=data&filter=${filter}&limit=500`, {
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "fetch" }
+      });
+      if (res.status === 401) {
+        dashView.style.display = "none";
+        loginView.style.display = "block";
+        showAlert(loginMsg, "warn", "Session expired. Please sign in again.");
+        return;
+      }
+      const data = await res.json();
+      if (!res.ok) {
+        showAlert(dashAlert, "err", data.error || "Unable to load submissions.");
+        return;
+      }
+      document.getElementById("statRows").textContent = data.summary.total_rows ?? 0;
+      document.getElementById("statPeople").textContent = data.summary.unique_participants ?? 0;
+      document.getElementById("statStars").textContent =
+        data.summary.avg_drama_stars !== null ? `${data.summary.avg_drama_stars}/5` : "—";
+      document.getElementById("statLive").textContent = data.summary.live_ai_rows ?? 0;
+      renderRows(data.rows);
+    }
+
+    async function checkStatus() {
+      try {
+        const res = await fetch("/api/admin?action=status", { credentials: "same-origin" });
+        const st = await res.json();
+        totpWrap.style.display = st.totp_required ? "block" : "none";
+        if (!st.auth_configured) {
+          showAlert(
+            configAlert,
+            "warn",
+            "Server setup incomplete: set ADMIN_PASSWORD_HASH and ADMIN_SESSION_SECRET in Vercel Environment Variables."
+          );
+        } else if (!st.supabase_configured) {
+          showAlert(
+            configAlert,
+            "warn",
+            "Database setup incomplete: set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables."
+          );
+        } else {
+          clearAlert(configAlert);
+        }
+
+        if (st.authenticated) {
+          loginView.style.display = "none";
+          dashView.style.display = "block";
+          if (st.expires_at) {
+            document.getElementById("sessionInfo").textContent =
+              `Active secure session (expires ${new Date(st.expires_at * 1000).toLocaleTimeString()})`;
+          }
+          await loadData();
+        }
+      } catch {
+        showAlert(
+          configAlert,
+          "err",
+          "Cannot reach /api/admin. Deploy this repo on Vercel (static GitHub Pages does not run serverless auth)."
+        );
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAlert(loginMsg);
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+      try {
+        const res = await fetch("/api/admin?action=login", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", "X-Requested-With": "fetch" },
+          body: JSON.stringify({
+            action: "login",
+            password: document.getElementById("adminPass").value,
+            totp: document.getElementById("adminTotp").value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showAlert(loginMsg, "err", data.error || "Sign-in failed.");
+          return;
+        }
+        document.getElementById("adminPass").value = "";
+        document.getElementById("adminTotp").value = "";
+        loginView.style.display = "none";
+        dashView.style.display = "block";
+        document.getElementById("sessionInfo").textContent =
+          `Active secure session (expires ${new Date(data.expires_at * 1000).toLocaleTimeString()})`;
+        await loadData();
+      } catch {
+        showAlert(loginMsg, "err", "Network error reaching /api/admin.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Unlock Vault →";
+      }
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadData);
+    filterSel.addEventListener("change", loadData);
+    document.getElementById("csvBtn").addEventListener("click", () => {
+      const f = encodeURIComponent(filterSel.value);
+      window.location.href = `/api/admin?action=data&filter=${f}&format=csv`;
+    });
+    document.getElementById("jsonBtn").addEventListener("click", () => {
+      const f = encodeURIComponent(filterSel.value);
+      window.location.href = `/api/admin?action=data&filter=${f}&format=json`;
+    });
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await fetch("/api/admin?action=logout", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "X-Requested-With": "fetch" },
+        body: JSON.stringify({ action: "logout" })
+      });
+      dashView.style.display = "none";
+      loginView.style.display = "block";
+      showAlert(loginMsg, "ok", "Vault locked.");
+    });
+
+    checkStatus();
+  </script>
+</body>
+
+</html>
