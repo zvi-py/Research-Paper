@@ -794,8 +794,8 @@
 // 3. Optional public INSERT-only Supabase Postgres (study2/supabase_schema.sql) & Google Sheets webhooks (study2/google_sheets_webhook.gs)
 const SHEET_WEBHOOK_URL = "";
 const BACKUP_SHEET_URL = "";
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+const SUPABASE_URL = "https://stslezpdutqladtezijg.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_hpLci-fUGJsh-t5oXNy8jQ_KeFDm_xi";
 const VAULT_STORAGE_KEY = "dearskin_study_vault_v1";
 const MAX_TARGET_ROUNDS = 5;
 
@@ -1171,12 +1171,9 @@ async function saveLiveAiRecord() {
     };
     saveToLocalVault(payload);
     postJsonSafe("/api/submit", payload, false);
+    postSupabase(payload);
     postJsonSafe(SHEET_WEBHOOK_URL, payload, true);
     postJsonSafe(BACKUP_SHEET_URL, payload, true);
-  }
-}
-
-function downloadLiveAiLogs() {
   if (!liveAiLogs.length) {
     alert("Save at least one ChatGPT or Gemini reply first!");
     return;
@@ -1273,6 +1270,43 @@ function saveToLocalVault(rec) {
   }
 }
 
+async function postSupabase(rowObj) {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return { ok: false, skipped: true };
+  try {
+    const r = await fetch(`${SUPABASE_URL.replace(/\/$/, "")}/rest/v1/verified_peer_submissions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        Prefer: "return=minimal"
+      },
+      body: JSON.stringify({
+        client_timestamp_utc: rowObj.timestamp_utc,
+        record_type: rowObj.record_type,
+        round_num: rowObj.round_num || null,
+        sender_name: rowObj.sender_name,
+        sender_email: rowObj.sender_email,
+        consent_verified: true,
+        example_id: rowObj.example_id || null,
+        condition: rowObj.condition || null,
+        app_tested: rowObj.app_tested || null,
+        original_draft: rowObj.original_draft || null,
+        ai_reply_rated: rowObj.ai_reply_rated || null,
+        drama_stars_1_5: rowObj.drama_stars_1_5 || null,
+        mcq_added_unfelt_emotion: rowObj.mcq_added_unfelt_emotion || null,
+        mcq_sender_feeling_if_sent: rowObj.mcq_sender_feeling_if_sent || null,
+        mcq_send_willingness: rowObj.mcq_send_willingness || null,
+        verbatim_ai_reply: rowObj.verbatim_ai_reply || null,
+        screenshot_filename: rowObj.screenshot_filename || null
+      })
+    });
+    return { ok: r.ok };
+  } catch (_) {
+    return { ok: false };
+  }
+}
+
 async function finishRound() {
   if (roundNum >= 2 && !mcqState.send) { alert("Pick what you would do before sending!"); return; }
   if (!player) { goStep(0); return; }
@@ -1333,43 +1367,6 @@ async function finishRound() {
   // Safe silent multi-place backup dispatch in background
   saveToLocalVault(rec);
   saveSessionState();
-
-  async function postSupabase(rowObj) {
-    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return { ok: false, skipped: true };
-    try {
-      const r = await fetch(`${SUPABASE_URL.replace(/\/$/, "")}/rest/v1/verified_peer_submissions`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-          Prefer: "return=minimal"
-        },
-        body: JSON.stringify({
-          client_timestamp_utc: rowObj.timestamp_utc,
-          record_type: rowObj.record_type,
-          round_num: rowObj.round_num || null,
-          sender_name: rowObj.sender_name,
-          sender_email: rowObj.sender_email,
-          consent_verified: true,
-          example_id: rowObj.example_id || null,
-          condition: rowObj.condition || null,
-          app_tested: rowObj.app_tested || null,
-          original_draft: rowObj.original_draft || null,
-          ai_reply_rated: rowObj.ai_reply_rated || null,
-          drama_stars_1_5: rowObj.drama_stars_1_5 || null,
-          mcq_added_unfelt_emotion: rowObj.mcq_added_unfelt_emotion || null,
-          mcq_sender_feeling_if_sent: rowObj.mcq_sender_feeling_if_sent || null,
-          mcq_send_willingness: rowObj.mcq_send_willingness || null,
-          verbatim_ai_reply: rowObj.verbatim_ai_reply || null,
-          screenshot_filename: rowObj.screenshot_filename || null
-        })
-      });
-      return { ok: r.ok };
-    } catch (_) {
-      return { ok: false };
-    }
-  }
 
   await Promise.all([
     postJsonSafe("/api/submit", rec, false),
@@ -1477,6 +1474,7 @@ async function sendScreenshotProof(mode) {
   saveToLocalVault(payload);
   await Promise.all([
     postJsonSafe("/api/submit", payload, false),
+    postSupabase(payload),
     postJsonSafe(SHEET_WEBHOOK_URL, payload, true),
     postJsonSafe(BACKUP_SHEET_URL, payload, true)
   ]);
