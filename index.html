@@ -1174,6 +1174,10 @@ async function saveLiveAiRecord() {
     postSupabase(payload);
     postJsonSafe(SHEET_WEBHOOK_URL, payload, true);
     postJsonSafe(BACKUP_SHEET_URL, payload, true);
+  }
+}
+
+function downloadLiveAiLogs() {
   if (!liveAiLogs.length) {
     alert("Save at least one ChatGPT or Gemini reply first!");
     return;
@@ -1275,6 +1279,7 @@ async function postSupabase(rowObj) {
   try {
     const r = await fetch(`${SUPABASE_URL.replace(/\/$/, "")}/rest/v1/verified_peer_submissions`, {
       method: "POST",
+      keepalive: true,
       headers: {
         "Content-Type": "application/json",
         apikey: SUPABASE_ANON_KEY,
