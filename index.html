@@ -1023,7 +1023,7 @@ function selectExample(i) {
   if (cg) cg.value = "";
   if (gm) gm.value = "";
   const st = document.getElementById("botStatus");
-  if (st) st.textContent = "Click Test Live in ChatGPT or Gemini below, then paste their replies here.";
+  if (st) st.textContent = "Copy the prompt and paste replies from ChatGPT or Gemini below.";
   showOutput(EXAMPLES[i].draft, EXAMPLES[i].outputs[curCond]);
   saveSessionState();
 }
