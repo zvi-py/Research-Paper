@@ -538,7 +538,7 @@
   <section class="stage-card white" id="screenLogin">
     <div class="eyebrow">Hey Friend &bull; 60-Second Game</div>
     <h1>Why does AI turn a tiny text into full <em>drama</em>? <span class="hero-heart">&hearts;</span></h1>
-    <p class="lead">Ever asked ChatGPT to &ldquo;make a text sound a little nicer&rdquo; or &ldquo;show them it hurt&rdquo;&mdash;and got back a whole movie monologue? Play 2&ndash;5 super fast rounds and help settle it for real research!</p>
+    <p class="lead">Ever asked ChatGPT to &ldquo;make a text sound nicer&rdquo; or &ldquo;show them it hurt&rdquo;&mdash;and got back a long, super dramatic reply? Play 2&ndash;5 quick rounds and help settle it for real research!</p>
 
     <div class="two-col">
       <div>
@@ -618,7 +618,7 @@
   <!-- STAGE 2: QUESTION 1 ALONE -->
   <section class="stage-card hidden" id="screenQ1">
     <div class="eyebrow" id="q1Eyebrow">Question 1 of 3</div>
-    <h2>Be honest&mdash;how <em>over-the-top</em> did the AI go?</h2>
+    <h2>Be honest&mdash;how <em>dramatic</em> did the AI make this reply?</h2>
     <div class="recap-pill"><strong>AI wrote:</strong> <span id="recapQ1"></span></div>
 
     <div class="stars-wrap">
@@ -1212,7 +1212,7 @@ function setStars(n, skipSave) {
     b.classList.remove("lit");
     if (idx < n) setTimeout(() => b.classList.add("lit"), idx * 45);
   });
-  const labels = ["Tap a star (1 to 5)", "1/5 Super chill", "2/5 Just a tiny pinch", "3/5 Getting pretty dramatic", "4/5 Full movie monologue", "5/5 Way too much, calm down!!"];
+  const labels = ["Tap a star (1 to 5)", "1/5 Normal & calm", "2/5 Slightly emotional", "3/5 A bit dramatic", "4/5 Very dramatic", "5/5 Way too dramatic!"];
   document.getElementById("starLabel").textContent = labels[n];
   if (!skipSave) saveSessionState();
 }
